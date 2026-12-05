@@ -9,13 +9,13 @@
 - **`guest`:** Browse curated destinations & sandbox discovery, run quota-limited planners, preview interactive maps, hold temporary local/cookie trip draft (48h TTL). Cannot persist cloud trips/preferences or access checkout/admin.
 - **`demo_user` (Isolated Demo OTP):** Temporary per-visitor demo session (24h TTL). Isolated completely from real users and strictly blocked (`403`) from `/admin`.
 - **`user` (Google OAuth 2.0):** Full access to own trips, saved destinations wishlist (`/saved`), consent-based preferences (`/onboarding`, `/settings/preferences`), revocable share links, and sandbox bookings/payments.
-- **`admin`:** Strictly non-demo authenticated admin. Accesses `/admin`, `/admin/inventory` (20 destinations + sandbox stays/transport), and `/admin/bookings` (read-only bookings, payment transitions, and audit logs). (`/admin/users` deferred to post-MVP.)
+- **`admin`:** Strictly non-demo authenticated admin. Accesses `/admin`, `/admin/inventory` (100+ destinations across Indian states & UTs + sandbox stays/transport), and `/admin/bookings` (read-only bookings, payment transitions, and audit logs). (`/admin/users` deferred to post-MVP.)
 
 ## 3. Core Functional Requirements
-1. **Curated Destination Catalog (`/destinations`, `/destinations/[slug]`):** 20 domestic Indian destinations across *Mountains, Beaches, Heritage, Nature, Spiritual,* and *Metros*, with indicative Stay + Travel cost bands (`*_paise`), ideal seasons, and seeded spots.
+1. **Curated Destination Catalog (`/destinations`, `/destinations/[slug]`):** 100 curated domestic Indian destinations spanning India's regions, states, and union territories across *Mountains, Beaches, Heritage, Nature, Spiritual,* and *Metros* (structured cleanly to scale to 500+), with indicative Stay + Travel cost estimate bands (`*_paise`), ideal seasons, popular attractions (`curated_spots`), activities, verified coordinates, and properly attributed open-licensed Wikimedia Commons photography.
 2. **Dual-Mode Planning (`/plan`):**
    - **Destination-First:** Origin city, destination, dates, travelers -> structured day-by-day **Trip Plan**.
-   - **Budget-First:** Origin city, Stay & Travel INR budget, nights, month -> grounded destination recommendations from the 20 curated destinations with explicit **"Why recommended"** explanations.
+   - **Budget-First:** Origin city, Stay & Travel INR budget, nights, month -> grounded destination recommendations from the 100 curated destinations with explicit **"Why recommended"** explanations.
    - **Budget Honesty Rule:** All budget calculations cover **accommodation and intercity travel only**, explicitly excluding meals, local cabs, and sightseeing tickets.
 3. **Trip Plan Studio (`/trips/[tripId]`):** Manual stop editing (add, edit, reorder, delete), conversational AI suggestions requiring **explicit user approval** (`Apply change` / `Keep mine`), interactive **MapLibre + OpenFreeMap** pin visualization (stop order only, never claimed as verified driving routes) + external **Google Maps URL** direction links, and revocable PII-free share links (`/trips/share/[shareToken]`).
 4. **Sandbox Discovery (`/discover`):** Curated Indian sandbox Hotels, Flights, Trains, and Buses behind a Provider Adapter interface, persistently badged `Sandbox`.

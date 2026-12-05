@@ -1,0 +1,570 @@
+[
+  {
+    "slug": "khajuraho",
+    "name": "Khajuraho",
+    "state": "Madhya Pradesh",
+    "region": "CENTRAL",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "SPIRITUAL"
+    ],
+    "summary": "The Khajuraho Group of Monuments are a group of Hindu and Digambara Jain temples in Chhatarpur district, Madhya Pradesh, India.",
+    "description": "The Khajuraho Group of Monuments are a group of Hindu and Digambara Jain temples in Chhatarpur district, Madhya Pradesh, India. They are about 46 km (28.6 mi) from Chhatarpur city, the district headquarters, 283 km (177 mi) from Gwalior, 175 kilometres (109 mi) southeast of Jhansi, 10 kilometres (6.2 mi) from Khajwa and 9 kilometres (5.6 mi) from Rajnagar. The temples are famous for their Nagara-style architectural symbolism and a few erotic sculptures.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Bhopal",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1650000,
+    "budgetComfortPaise": 3100000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Bhopal only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Western Group Chandela temple complex",
+      "Raneh Canyon basalt waterfalls",
+      "Panna Tiger Reserve drive"
+    ],
+    "lat": 24.85442,
+    "lng": 79.92143,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/1_Khajuraho.jpg/1280px-1_Khajuraho.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:1_Khajuraho.jpg",
+    "imageAttribution": "PLBechly",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "devi-jagadambi-temple",
+        "name": "Devi Jagadambi Temple",
+        "category": "SPIRITUAL",
+        "description": "Temple in India.",
+        "defaultDurationMins": 75,
+        "lat": 24.85339,
+        "lng": 79.91967,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Devi_Jagadambi_Temple"
+      },
+      {
+        "slug": "kandariya-mahadeva-temple",
+        "name": "Kandariya Mahadeva Temple",
+        "category": "SPIRITUAL",
+        "description": "Largest Hindu temple in Khajuraho temple complex, India.",
+        "defaultDurationMins": 75,
+        "lat": 24.853,
+        "lng": 79.9197,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kandariya_Mahadeva_Temple"
+      },
+      {
+        "slug": "varaha-temple-khajuraho",
+        "name": "Varaha Temple, Khajuraho",
+        "category": "SPIRITUAL",
+        "description": "Temple in India.",
+        "defaultDurationMins": 75,
+        "lat": 24.85203,
+        "lng": 79.92222,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Varaha_Temple%2C_Khajuraho"
+      }
+    ]
+  },
+  {
+    "slug": "bhopal",
+    "name": "Bhopal",
+    "state": "Madhya Pradesh",
+    "region": "CENTRAL",
+    "category": "METRO",
+    "secondaryCategories": [
+      "HERITAGE",
+      "NATURE"
+    ],
+    "summary": "Bhopal (Hindi: Bhōpāl, pronounced [bʱoːpaːl] ) is the capital city of the Indian state of Madhya Pradesh and the administrative headquarters of both Bhopal district and Bhopal division.",
+    "description": "Bhopal (Hindi: Bhōpāl, pronounced [bʱoːpaːl] ) is the capital city of the Indian state of Madhya Pradesh and the administrative headquarters of both Bhopal district and Bhopal division. It is known as the City of Lakes, due to presence of various natural and artificial lakes near the city boundary. It is also one of the greenest cities in India.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Bhopal",
+    "budgetLowPaise": 850000,
+    "budgetMidPaise": 1500000,
+    "budgetComfortPaise": 2800000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Bhopal only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Upper Lake & Van Vihar walk",
+      "Bhimbetka UNESCO rock shelters",
+      "Sanchi Stupa Buddhist monument"
+    ],
+    "lat": 23.2589,
+    "lng": 77.4125,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Deewali_New_market.jpg/1280px-Deewali_New_market.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Deewali_New_market.jpg",
+    "imageAttribution": "Deepak sankat",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "van-vihar-national-park",
+        "name": "Van Vihar National Park",
+        "category": "NATURE",
+        "description": "National park in Madhya Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 23.23,
+        "lng": 77.36639,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Van_Vihar_National_Park"
+      },
+      {
+        "slug": "taj-ul-masajid",
+        "name": "Taj-ul-Masajid",
+        "category": "SPIRITUAL",
+        "description": "Mosque in Bhopal, Madhya Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 23.263,
+        "lng": 77.393,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Taj-ul-Masajid"
+      },
+      {
+        "slug": "indira-gandhi-rashtriya-manav-sangrahalaya",
+        "name": "Indira Gandhi Rashtriya Manav Sangrahalaya",
+        "category": "HERITAGE",
+        "description": "Anthropological museum in Bhopal, Madhya Pradesh.",
+        "defaultDurationMins": 90,
+        "lat": 23.23228,
+        "lng": 77.37761,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Indira_Gandhi_Rashtriya_Manav_Sangrahalaya"
+      }
+    ]
+  },
+  {
+    "slug": "ujjain",
+    "name": "Ujjain",
+    "state": "Madhya Pradesh",
+    "region": "CENTRAL",
+    "category": "SPIRITUAL",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Ujjain (, Hindi pronunciation: [ʊ̯d͡ːʑæn] , [əʋən̪t̪ɪkaː]), also known as Ujjayini, is a city in Ujjain district of the Indian state of Madhya Pradesh.",
+    "description": "Ujjain (,  Hindi pronunciation: [ʊ̯d͡ːʑæn] , [əʋən̪t̪ɪkaː]), also known as Ujjayini, is a city in Ujjain district of the Indian state of Madhya Pradesh. It is the fifth-largest city in Madhya Pradesh by population and is the administrative as well as religious centre of Ujjain district and Ujjain division. It is one of the Hindu pilgrimage centres of Sapta Puri famous for the Kumbh Mela (Simhastha) held there every 12 years.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Bhopal",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Bhopal only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Mahakaleshwar Jyotirlinga complex",
+      "Shipra River Ram Ghat",
+      "Ved Shala historic observatory"
+    ],
+    "lat": 23.17,
+    "lng": 75.79,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Mahakaleshwar_Temple%2C_Ujjain.jpg/1280px-Mahakaleshwar_Temple%2C_Ujjain.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mahakaleshwar_Temple,_Ujjain.jpg",
+    "imageAttribution": "Ashverse",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "mahakaleshwar-jyotirlinga",
+        "name": "Mahakaleshwar Jyotirlinga",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in India.",
+        "defaultDurationMins": 75,
+        "lat": 23.18278,
+        "lng": 75.76833,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mahakaleshwar_Jyotirlinga"
+      },
+      {
+        "slug": "chintaman-ganesh-temple-ujjain",
+        "name": "Chintaman Ganesh Temple, Ujjain",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Madhya Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 23.1467,
+        "lng": 75.7391,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chintaman_Ganesh_Temple%2C_Ujjain"
+      }
+    ]
+  },
+  {
+    "slug": "pachmarhi",
+    "name": "Pachmarhi",
+    "state": "Madhya Pradesh",
+    "region": "CENTRAL",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Pachmarhi is a hill station in Madhya Pradesh state of central India.",
+    "description": "Pachmarhi is a hill station in  Madhya Pradesh state of central India. It has been the location of a cantonment (Pachmarhi Cantonment) since the British Raj. The municipality is located in a valley of the Satpura Range and is widely known as Satpura ki Rani.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Bhopal",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Bhopal only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Dhoopgarh Satpura sunset crest",
+      "Bee Falls & Apsara Vihar pools",
+      "Pandav Caves plateau walk"
+    ],
+    "lat": 22.4667,
+    "lng": 78.411,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Pachmarhi_valley_Madhya_Pradesh_INDIA.jpg/1280px-Pachmarhi_valley_Madhya_Pradesh_INDIA.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Pachmarhi_valley_Madhya_Pradesh_INDIA.jpg",
+    "imageAttribution": "Abhayashok",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "pachmarhi-biosphere-reserve",
+        "name": "Pachmarhi Biosphere Reserve",
+        "category": "NATURE",
+        "description": "Biosphere reserve in India, designated in 2009.",
+        "defaultDurationMins": 90,
+        "lat": 22.47,
+        "lng": 78.41,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pachmarhi_Biosphere_Reserve"
+      },
+      {
+        "slug": "jatashankar",
+        "name": "Jatashankar",
+        "category": "SPIRITUAL",
+        "description": "Cave and Hindu shrine in Madhya Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 22.482,
+        "lng": 78.439,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jatashankar"
+      },
+      {
+        "slug": "rajat-prapat",
+        "name": "Rajat Prapat",
+        "category": "NATURE",
+        "description": "Waterfall in Madhya Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 22.452,
+        "lng": 78.445,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Rajat_Prapat"
+      }
+    ]
+  },
+  {
+    "slug": "kanha",
+    "name": "Kanha National Park",
+    "state": "Madhya Pradesh",
+    "region": "CENTRAL",
+    "category": "NATURE",
+    "secondaryCategories": [],
+    "summary": "Kanha Tiger Reserve, also known as Kanha–Kisli National Park, is one of the tiger reserves of India and the largest national park of the state of Madhya Pradesh.",
+    "description": "Kanha Tiger Reserve, also known as Kanha–Kisli National Park, is one of the tiger reserves of India and the largest national park of the state of Madhya Pradesh. It covers  an area of 940 km2 (360 sq mi) in the two districts Mandla and Balaghat.\nThe park hosts Bengal tiger, Indian leopard, sloth bear, barasingha and dhole.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Bhopal",
+    "budgetLowPaise": 1050000,
+    "budgetMidPaise": 1850000,
+    "budgetComfortPaise": 3400000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Bhopal only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Sal forest morning safari zones",
+      "Bamni Dadar meadow viewpoint",
+      "Barasingha conservation grasslands"
+    ],
+    "lat": 22.2275,
+    "lng": 80.645,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Tiger_Kanha_National_Park.jpg/1280px-Tiger_Kanha_National_Park.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Tiger_Kanha_National_Park.jpg",
+    "imageAttribution": "Davidvraju",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "kanha-central-precinct",
+        "name": "Kanha National Park Main Heritage & Viewpoint Area",
+        "category": "NATURE",
+        "description": "Kanha Tiger Reserve, also known as Kanha–Kisli National Park, is one of the tiger reserves of India and the largest national park of the state of Madhya Pradesh.",
+        "defaultDurationMins": 120,
+        "lat": 22.2275,
+        "lng": 80.645,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiger_Kanha_National_Park.jpg"
+      },
+      {
+        "slug": "kanha-tiger-reserve",
+        "name": "Kanha Tiger Reserve",
+        "category": "NATURE",
+        "description": "National park in Madhya Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 22.2275,
+        "lng": 80.645,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kanha_Tiger_Reserve"
+      }
+    ]
+  },
+  {
+    "slug": "orchha",
+    "name": "Orchha",
+    "state": "Madhya Pradesh",
+    "region": "CENTRAL",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "NATURE"
+    ],
+    "summary": "Orchha is a city near the city of Niwari in the Niwari district of Madhya Pradesh state, India.",
+    "description": "Orchha is a city near the city of Niwari in the Niwari district of Madhya Pradesh state, India. The city was established by a Bundela Rajput ruler Rudra Pratap Singh some time after 1501, as the seat of an eponymous former princely state including parts of central and north India, in the Bundelkhand region. Orchha lies on the Betwa River, 126 km from Gwalior, 89 km from Tikamgarh and 18 km from Jhansi in Uttar Pradesh.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Delhi",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Delhi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Jahangir Mahal & Raja Mahal palaces",
+      "Betwa River cenotaph sunset",
+      "Chaturbhuj Temple spire views"
+    ],
+    "lat": 25.35,
+    "lng": 78.64,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Chaturbhuj_Temple%2C_Orchha.jpg/1280px-Chaturbhuj_Temple%2C_Orchha.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Chaturbhuj_Temple,_Orchha.jpg",
+    "imageAttribution": "Yann ( talk )",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "ram-raja-temple",
+        "name": "Ram Raja Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Orchha, Madhya Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 25.35087,
+        "lng": 78.63927,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ram_Raja_Temple"
+      },
+      {
+        "slug": "jahangir-mahal-orchha",
+        "name": "Jahangir Mahal, Orchha",
+        "category": "HERITAGE",
+        "description": "Palace in Orchha, Madhya Pradesh.",
+        "defaultDurationMins": 90,
+        "lat": 25.3507,
+        "lng": 78.64422,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jahangir_Mahal%2C_Orchha"
+      },
+      {
+        "slug": "pravin-rai-mahal",
+        "name": "Pravin Rai Mahal",
+        "category": "HERITAGE",
+        "description": "Historic site in Orchha.",
+        "defaultDurationMins": 90,
+        "lat": 25.35167,
+        "lng": 78.64472,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pravin_Rai_Mahal"
+      },
+      {
+        "slug": "orchha-wildlife-sanctuary",
+        "name": "Orchha Wildlife Sanctuary",
+        "category": "NATURE",
+        "description": "Wildlife sanctuary in India.",
+        "defaultDurationMins": 90,
+        "lat": 25.35,
+        "lng": 78.64,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Orchha_Wildlife_Sanctuary"
+      }
+    ]
+  },
+  {
+    "slug": "chitrakote-falls",
+    "name": "Chitrakote & Bastar",
+    "state": "Chhattisgarh",
+    "region": "CENTRAL",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "The Chitrakote Falls (also spelled Chitrakote, Chitrakot, and Chitrakoot) is a natural waterfall on the Indravati River, located approximately 38 kilometres (24 mi) to the west of Jagdalpur, in Bastar district in the Ind",
+    "description": "The Chitrakote Falls (also spelled Chitrakote, Chitrakot, and Chitrakoot) is a natural waterfall on the Indravati River, located approximately 38 kilometres (24 mi) to the west of Jagdalpur, in Bastar district in the Indian state of Chhattisgarh.\nThe height of the falls is about 29 metres (95 ft). It is the widest waterfall in India, reaching a width of nearly 300 metres (980 ft) during the peak monsoon season.",
+    "bestMonths": [
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Bhubaneswar",
+    "budgetLowPaise": 800000,
+    "budgetMidPaise": 1400000,
+    "budgetComfortPaise": 2550000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Bhubaneswar only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Indravati horseshoe waterfall viewpoints",
+      "Tirathgarh cascading falls",
+      "Kanger Valley limestone caves"
+    ],
+    "lat": 19.2065,
+    "lng": 81.69998,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Chitrakot_waterfalls.JPG/1280px-Chitrakot_waterfalls.JPG",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Chitrakot_waterfalls.JPG",
+    "imageAttribution": "Iamg at English Wikipedia",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "narayanpal-temple",
+        "name": "Narayanpal Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Chhattisgarh, India.",
+        "defaultDurationMins": 75,
+        "lat": 19.19968,
+        "lng": 81.74028,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Narayanpal_Temple"
+      },
+      {
+        "slug": "kanger-valley-national-park",
+        "name": "Kanger Valley National Park",
+        "category": "NATURE",
+        "description": "National Park near Jagdalpur.",
+        "defaultDurationMins": 90,
+        "lat": 18.76667,
+        "lng": 81.98333,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kanger_Valley_National_Park"
+      },
+      {
+        "slug": "danteshwari-temple",
+        "name": "Danteshwari Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Dantewada, Chhattisgarh.",
+        "defaultDurationMins": 75,
+        "lat": 18.8966,
+        "lng": 81.345,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Danteshwari_Temple"
+      },
+      {
+        "slug": "teerathgarh-falls",
+        "name": "Teerathgarh Falls",
+        "category": "NATURE",
+        "description": "Waterfall in Chhattisgarh, India.",
+        "defaultDurationMins": 90,
+        "lat": 18.9142,
+        "lng": 81.8653,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Teerathgarh_Falls"
+      }
+    ]
+  },
+  {
+    "slug": "mainpat",
+    "name": "Mainpat",
+    "state": "Chhattisgarh",
+    "region": "CENTRAL",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE",
+      "SPIRITUAL"
+    ],
+    "summary": "Mainpat is a hill station and small village in the Surguja district in the northern part of the state of Chhattisgarh, India.",
+    "description": "Mainpat is a hill station and small village in the Surguja district in the northern part of the state of Chhattisgarh, India. It lies about 55 kilometres (34 mi) by road from the divisional headquarter of Ambikapur. The hill station is 50 km south of Ambikapur, 160 km northeast of Korba, and 360 km northeast of state capital Raipur.",
+    "bestMonths": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Ranchi",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Ranchi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Surguja plateau mist meadows",
+      "Tibetan Buddhist monastery",
+      "Tiger Point & Mehta Point waterfalls"
+    ],
+    "lat": 22.837,
+    "lng": 83.315,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/MAINPAT%2CAMBIKAPUR_CG.jpg/1280px-MAINPAT%2CAMBIKAPUR_CG.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:MAINPAT,AMBIKAPUR_CG.jpg",
+    "imageAttribution": "Imsbhu2016",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "mainpat-central-precinct",
+        "name": "Mainpat Main Heritage & Viewpoint Area",
+        "category": "MOUNTAINS",
+        "description": "Mainpat is a hill station and small village in the Surguja district in the northern part of the state of Chhattisgarh, India.",
+        "defaultDurationMins": 120,
+        "lat": 22.837,
+        "lng": 83.315,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MAINPAT,AMBIKAPUR_CG.jpg"
+      },
+      {
+        "slug": "mainpat-scenic-walk",
+        "name": "Mainpat Scenic Trail & Local Precinct",
+        "category": "LANDMARK",
+        "description": "Primary walking circuit and local heritage zone in Mainpat, Chhattisgarh.",
+        "defaultDurationMins": 90,
+        "lat": 22.837,
+        "lng": 83.315
+      }
+    ]
+  }
+]

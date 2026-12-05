@@ -1,0 +1,472 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  DEMO_USER
+}
+
+enum AuthProvider {
+  GOOGLE
+}
+
+enum DestinationCategory {
+  MOUNTAINS
+  BEACHES
+  HERITAGE
+  NATURE
+  SPIRITUAL
+  METRO
+}
+
+enum IndiaRegion {
+  NORTH
+  SOUTH
+  EAST
+  WEST
+  CENTRAL
+  NORTHEAST
+  ISLANDS
+}
+
+enum StayTier {
+  BUDGET
+  BALANCED
+  COMFORT
+}
+
+enum TransportMode {
+  FLIGHT
+  TRAIN
+  BUS
+}
+
+enum PlanningMode {
+  DESTINATION_FIRST
+  BUDGET_FIRST
+}
+
+enum BookingStatus {
+  DRAFT
+  HELD
+  CONFIRMED
+  CANCELLED
+  EXPIRED
+}
+
+enum BookingItemType {
+  HOTEL
+  TRANSPORT
+}
+
+enum PaymentOrderStatus {
+  INITIATED
+  PENDING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+model User {
+  id            String    @id @default(uuid()) @db.Uuid
+  email         String?   @unique
+  displayName   String    @map("display_name")
+  role          UserRole  @default(USER)
+  isDemo        Boolean   @default(false) @map("is_demo")
+  demoExpiresAt DateTime? @map("demo_expires_at")
+  isActive      Boolean   @default(true) @map("is_active")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  authIdentities    AuthIdentity[]
+  sessions          Session[]
+  preferences       UserPreference?
+  savedDestinations SavedDestination[]
+  trips             Trip[]
+  bookings          Booking[]
+  auditLogs         AuditLog[]
+
+  @@index([isDemo, demoExpiresAt])
+  @@index([role, isActive])
+  @@map("users")
+}
+
+model AuthIdentity {
+  id                String       @id @default(uuid()) @db.Uuid
+  userId            String       @map("user_id") @db.Uuid
+  provider          AuthProvider
+  providerAccountId String       @map("provider_account_id")
+  createdAt         DateTime     @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("auth_identities")
+}
+
+model Session {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  csrfSecret String    @map("csrf_secret")
+  expiresAt  DateTime  @map("expires_at")
+  revokedAt  DateTime? @map("revoked_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model DemoOtpChallenge {
+  id         String    @id @default(uuid()) @db.Uuid
+  demoPhone  String    @map("demo_phone")
+  visitorKey String    @map("visitor_key")
+  otpHash    String    @map("otp_hash")
+  attempts   Int       @default(0)
+  expiresAt  DateTime  @map("expires_at")
+  consumedAt DateTime? @map("consumed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@index([visitorKey, demoPhone, expiresAt])
+  @@index([expiresAt])
+  @@map("demo_otp_challenges")
+}
+
+model UserPreference {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @unique @map("user_id") @db.Uuid
+  optInConsent  Boolean  @default(false) @map("opt_in_consent")
+  stayTier      StayTier @default(BALANCED) @map("stay_tier")
+  transportMode String   @default("ANY") @map("transport_mode")
+  pace          String   @default("BALANCED")
+  interests     String[] @default([])
+  version       Int      @default(1)
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+model SavedDestination {
+  userId        String   @map("user_id") @db.Uuid
+  destinationId String   @map("destination_id") @db.Uuid
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  destination Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+
+  @@id([userId, destinationId])
+  @@index([destinationId])
+  @@map("saved_destinations")
+}
+
+model Destination {
+  id                  String                @id @default(uuid()) @db.Uuid
+  slug                String                @unique
+  name                String
+  state               String
+  region              IndiaRegion
+  category            DestinationCategory
+  secondaryCategories DestinationCategory[] @default([]) @map("secondary_categories")
+  summary             String
+  description         String
+  bestMonths          String[]              @map("best_months")
+  idealNightsMin      Int                   @default(2) @map("ideal_nights_min")
+  idealNightsMax      Int                   @default(4) @map("ideal_nights_max")
+  nearestHubCity      String                @map("nearest_hub_city")
+  budgetLowPaise      Int                   @map("budget_low_paise")
+  budgetMidPaise      Int                   @map("budget_mid_paise")
+  budgetComfortPaise  Int                   @map("budget_comfort_paise")
+  budgetNotes         String                @map("budget_notes")
+  activities          String[]              @default([])
+  lat                 Float
+  lng                 Float
+  imageUrl            String                @map("image_url")
+  imageSourcePage     String                @map("image_source_page")
+  imageAttribution    String                @map("image_attribution")
+  imageLicense        String                @map("image_license")
+  imageLicenseUrl     String                @map("image_license_url")
+  isFeatured          Boolean               @default(false) @map("is_featured")
+  isActive            Boolean               @default(true) @map("is_active")
+  createdAt           DateTime              @default(now()) @map("created_at")
+  updatedAt           DateTime              @updatedAt @map("updated_at")
+
+  curatedSpots      CuratedSpot[]
+  savedBy           SavedDestination[]
+  sandboxHotels     SandboxHotel[]
+  sandboxTransports SandboxTransport[]
+  trips             Trip[]
+
+  @@index([category, isActive])
+  @@index([region, isActive])
+  @@index([state, isActive])
+  @@index([name])
+  @@index([budgetLowPaise, budgetMidPaise])
+  @@index([isFeatured, isActive])
+  @@map("destinations")
+}
+
+model CuratedSpot {
+  id                  String  @id @default(uuid()) @db.Uuid
+  destinationId       String  @map("destination_id") @db.Uuid
+  slug                String
+  name                String
+  category            String
+  description         String
+  defaultDurationMins Int     @map("default_duration_mins")
+  lat                 Float
+  lng                 Float
+  sourceUrl           String? @map("source_url")
+  isActive            Boolean @default(true) @map("is_active")
+
+  destination Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+
+  @@unique([destinationId, slug])
+  @@index([destinationId, isActive])
+  @@map("curated_spots")
+}
+
+model SandboxHotel {
+  id                 String   @id @default(uuid()) @db.Uuid
+  destinationId      String   @map("destination_id") @db.Uuid
+  code               String   @unique
+  name               String
+  tier               StayTier
+  locality           String
+  pricePerNightPaise Int      @map("price_per_night_paise")
+  amenities          String[] @default([])
+  isSandbox          Boolean  @default(true) @map("is_sandbox")
+  isActive           Boolean  @default(true) @map("is_active")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  destination  Destination   @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  bookingItems BookingItem[]
+
+  @@index([destinationId, tier, isActive])
+  @@index([pricePerNightPaise])
+  @@map("sandbox_hotels")
+}
+
+model SandboxTransport {
+  id                  String        @id @default(uuid()) @db.Uuid
+  destinationId       String        @map("destination_id") @db.Uuid
+  code                String        @unique
+  originCity          String        @map("origin_city")
+  mode                TransportMode
+  carrierName         String        @map("carrier_name")
+  departureTime       String        @map("departure_time")
+  durationMins        Int           @map("duration_mins")
+  pricePerPersonPaise Int           @map("price_per_person_paise")
+  isSandbox           Boolean       @default(true) @map("is_sandbox")
+  isActive            Boolean       @default(true) @map("is_active")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
+
+  destination  Destination   @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  bookingItems BookingItem[]
+
+  @@index([destinationId, originCity, mode, isActive])
+  @@index([originCity, mode, isActive])
+  @@index([pricePerPersonPaise])
+  @@map("sandbox_transports")
+}
+
+model Trip {
+  id                   String       @id @default(uuid()) @db.Uuid
+  userId               String?      @map("user_id") @db.Uuid
+  guestDraftTokenHash  String?      @map("guest_draft_token_hash")
+  guestExpiresAt       DateTime?    @map("guest_expires_at")
+  destinationId        String       @map("destination_id") @db.Uuid
+  originCity           String       @map("origin_city")
+  startDate            DateTime     @map("start_date") @db.Date
+  endDate              DateTime     @map("end_date") @db.Date
+  nights               Int
+  travelersCount       Int          @map("travelers_count")
+  planningMode         PlanningMode @map("planning_mode")
+  estStayTravelPaise   Int          @map("est_stay_travel_paise")
+  recommendationReason String?      @map("recommendation_reason")
+  pendingAiPatch       Json?        @map("pending_ai_patch")
+  createdAt            DateTime     @default(now()) @map("created_at")
+  updatedAt            DateTime     @updatedAt @map("updated_at")
+
+  user        User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  destination Destination @relation(fields: [destinationId], references: [id], onDelete: Restrict)
+  days        TripDay[]
+  shares      TripShare[]
+  bookings    Booking[]
+
+  @@index([userId])
+  @@index([guestDraftTokenHash, guestExpiresAt])
+  @@index([guestExpiresAt])
+  @@index([destinationId])
+  @@map("trips")
+}
+
+model TripDay {
+  id        String   @id @default(uuid()) @db.Uuid
+  tripId    String   @map("trip_id") @db.Uuid
+  dayNumber Int      @map("day_number")
+  tripDate  DateTime @map("trip_date") @db.Date
+
+  trip  Trip       @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  stops TripStop[]
+
+  @@unique([tripId, dayNumber])
+  @@map("trip_days")
+}
+
+model TripStop {
+  id            String  @id @default(uuid()) @db.Uuid
+  tripDayId     String  @map("trip_day_id") @db.Uuid
+  sortOrder     Int     @map("sort_order")
+  timeSlot      String  @map("time_slot")
+  title         String
+  notes         String?
+  lat           Float?
+  lng           Float?
+  isAiGenerated Boolean @default(false) @map("is_ai_generated")
+
+  tripDay TripDay @relation(fields: [tripDayId], references: [id], onDelete: Cascade)
+
+  @@index([tripDayId, sortOrder])
+  @@map("trip_stops")
+}
+
+model TripShare {
+  id         String    @id @default(uuid()) @db.Uuid
+  tripId     String    @map("trip_id") @db.Uuid
+  shareToken String    @unique @map("share_token")
+  revokedAt  DateTime? @map("revoked_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  trip Trip @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  @@index([tripId, revokedAt])
+  @@map("trip_shares")
+}
+
+model Booking {
+  id                     String        @id @default(uuid()) @db.Uuid
+  userId                 String        @map("user_id") @db.Uuid
+  tripId                 String?       @map("trip_id") @db.Uuid
+  idempotencyKey         String        @unique @map("idempotency_key")
+  bookingRef             String        @unique @map("booking_ref")
+  status                 BookingStatus @default(DRAFT)
+  staySubtotalPaise      Int           @map("stay_subtotal_paise")
+  transportSubtotalPaise Int           @map("transport_subtotal_paise")
+  simulatedTaxPaise      Int           @map("simulated_tax_paise")
+  totalPaise             Int           @map("total_paise")
+  leadTravelerName       String        @map("lead_traveler_name")
+  holdExpiresAt          DateTime?     @map("hold_expires_at")
+  createdAt              DateTime      @default(now()) @map("created_at")
+  updatedAt              DateTime      @updatedAt @map("updated_at")
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trip          Trip?          @relation(fields: [tripId], references: [id], onDelete: SetNull)
+  items         BookingItem[]
+  paymentOrders PaymentOrder[]
+
+  @@index([userId, status])
+  @@index([status, holdExpiresAt])
+  @@map("bookings")
+}
+
+model BookingItem {
+  id                 String          @id @default(uuid()) @db.Uuid
+  bookingId          String          @map("booking_id") @db.Uuid
+  itemType           BookingItemType @map("item_type")
+  sandboxHotelId     String?         @map("sandbox_hotel_id") @db.Uuid
+  sandboxTransportId String?         @map("sandbox_transport_id") @db.Uuid
+  titleSnapshot      String          @map("title_snapshot")
+  quantity           Int
+  unitPricePaise     Int             @map("unit_price_paise")
+  lineTotalPaise     Int             @map("line_total_paise")
+
+  booking          Booking           @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  sandboxHotel     SandboxHotel?     @relation(fields: [sandboxHotelId], references: [id], onDelete: SetNull)
+  sandboxTransport SandboxTransport? @relation(fields: [sandboxTransportId], references: [id], onDelete: SetNull)
+
+  @@index([bookingId])
+  @@map("booking_items")
+}
+
+model PaymentOrder {
+  id            String             @id @default(uuid()) @db.Uuid
+  bookingId     String             @map("booking_id") @db.Uuid
+  orderRef      String             @unique @map("order_ref")
+  amountPaise   Int                @map("amount_paise")
+  status        PaymentOrderStatus @default(INITIATED)
+  mockMethod    String             @map("mock_method")
+  hmacSignature String             @map("hmac_signature")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+
+  booking Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  events  PaymentEvent[]
+
+  @@index([bookingId, status])
+  @@map("payment_orders")
+}
+
+model PaymentEvent {
+  id             String   @id @default(uuid()) @db.Uuid
+  paymentOrderId String   @map("payment_order_id") @db.Uuid
+  eventId        String   @unique @map("event_id")
+  eventType      String   @map("event_type")
+  payload        Json
+  processedAt    DateTime @default(now()) @map("processed_at")
+
+  paymentOrder PaymentOrder @relation(fields: [paymentOrderId], references: [id], onDelete: Cascade)
+
+  @@index([paymentOrderId])
+  @@map("payment_events")
+}
+
+model AuditLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  actorUserId  String?  @map("actor_user_id") @db.Uuid
+  actorIsDemo  Boolean  @default(false) @map("actor_is_demo")
+  action       String
+  resourceType String   @map("resource_type")
+  resourceId   String   @map("resource_id")
+  metadata     Json?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  actorUser User? @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([actorUserId, createdAt])
+  @@index([resourceType, resourceId])
+  @@map("audit_logs")
+}
+
+model AiResponseCache {
+  cacheKey  String   @id @map("cache_key")
+  payload   Json
+  expiresAt DateTime @map("expires_at")
+
+  @@index([expiresAt])
+  @@map("ai_response_cache")
+}
+
+model RateLimitAndNonce {
+  key       String   @id
+  count     Int      @default(1)
+  expiresAt DateTime @map("expires_at")
+
+  @@index([expiresAt])
+  @@map("rate_limit_and_nonces")
+}

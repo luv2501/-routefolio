@@ -1,0 +1,1436 @@
+[
+  {
+    "slug": "jaipur",
+    "name": "Jaipur",
+    "state": "Rajasthan",
+    "region": "WEST",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "METRO"
+    ],
+    "summary": "Jaipur (Rajasthani: Jayapura, pronounced [ˈd͡ʑɛpʊɾᵊ]) is the capital and largest city of the north-western Indian state of Rajasthan.",
+    "description": "Jaipur (Rajasthani: Jayapura, pronounced [ˈd͡ʑɛpʊɾᵊ]) is the capital and largest city of the north-western Indian state of Rajasthan. As of 2011, the city had a population of 3.1 million, making it the tenth-most populous city in the country. Located 268 km (167 mi) from the national capital, New Delhi, Jaipur is also known as the Pink City due to the dominant colour scheme of its buildings in the old city.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Jaipur",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1650000,
+    "budgetComfortPaise": 3100000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Jaipur only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Amer Fort & Jaigarh ramparts",
+      "Hawa Mahal & City Palace walk",
+      "Jantar Mantar astronomical observatory"
+    ],
+    "lat": 26.915,
+    "lng": 75.82,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Hawa_Mahal_Jaipur.jpg/1280px-Hawa_Mahal_Jaipur.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_Jaipur.jpg",
+    "imageAttribution": "Wikimedia Commons Contributor (Public Domain)",
+    "imageLicense": "Public domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "hawa-mahal",
+        "name": "Hawa Mahal",
+        "category": "HERITAGE",
+        "description": "Palace in Jaipur, Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.9239,
+        "lng": 75.8267,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hawa_Mahal"
+      },
+      {
+        "slug": "jantar-mantar-jaipur",
+        "name": "Jantar Mantar, Jaipur",
+        "category": "HERITAGE",
+        "description": "UNESCO World Heritage Site in Jaipur.",
+        "defaultDurationMins": 90,
+        "lat": 26.92472,
+        "lng": 75.82444,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jantar_Mantar%2C_Jaipur"
+      },
+      {
+        "slug": "nahargarh-fort",
+        "name": "Nahargarh Fort",
+        "category": "HERITAGE",
+        "description": "Historic military fortress in Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.93726,
+        "lng": 75.81549,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nahargarh_Fort"
+      }
+    ]
+  },
+  {
+    "slug": "udaipur",
+    "name": "Udaipur",
+    "state": "Rajasthan",
+    "region": "WEST",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Udaipur (Hindi: IPA: [ʊdəjpʊɾ], ) (ISO 15919: Udayapura) is a city in the north-western Indian state of Rajasthan, about 415 km (258 mi) south of the state capital Jaipur.",
+    "description": "Udaipur (Hindi: IPA: [ʊdəjpʊɾ], ) (ISO 15919: Udayapura) is a city in the north-western Indian state of Rajasthan, about 415 km (258 mi) south of the state capital Jaipur. It serves as the administrative headquarters of Udaipur district. It is the historic capital of the kingdom of Mewar in the former Rajputana Agency.",
+    "bestMonths": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Jaipur",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1650000,
+    "budgetComfortPaise": 3100000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Jaipur only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Lake Pichola sunset boat cruise",
+      "City Palace museum tour",
+      "Sajjangarh Monsoon Palace views"
+    ],
+    "lat": 24.58,
+    "lng": 73.68,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Udaipur%2C_India%2C_Lake_Pichola.jpg/1280px-Udaipur%2C_India%2C_Lake_Pichola.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Udaipur,_India,_Lake_Pichola.jpg",
+    "imageAttribution": "Vyacheslav Argenberg",
+    "imageLicense": "CC BY 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "udaipur-solar-observatory",
+        "name": "Udaipur Solar Observatory",
+        "category": "HERITAGE",
+        "description": "Observatory in Udaipur, Rajasthan.",
+        "defaultDurationMins": 90,
+        "lat": 24.60459,
+        "lng": 73.67419,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Udaipur_Solar_Observatory"
+      },
+      {
+        "slug": "lake-palace",
+        "name": "Lake Palace",
+        "category": "HERITAGE",
+        "description": "Building in Udaipur, India.",
+        "defaultDurationMins": 90,
+        "lat": 24.57507,
+        "lng": 73.68022,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lake_Palace"
+      },
+      {
+        "slug": "shiv-niwas-palace",
+        "name": "Shiv Niwas Palace",
+        "category": "HERITAGE",
+        "description": "Royal palace in Udaipur, Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 24.57433,
+        "lng": 73.68169,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shiv_Niwas_Palace"
+      },
+      {
+        "slug": "jag-mandir-palace",
+        "name": "Jag Mandir Palace",
+        "category": "HERITAGE",
+        "description": "Palace in Udaipur, India.",
+        "defaultDurationMins": 90,
+        "lat": 24.5672,
+        "lng": 73.6781,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jag_Mandir_Palace"
+      }
+    ]
+  },
+  {
+    "slug": "jodhpur",
+    "name": "Jodhpur",
+    "state": "Rajasthan",
+    "region": "WEST",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "METRO"
+    ],
+    "summary": "Jodhpur (Hindi pronunciation: [ˈd͡ʑoːd̪ʱ.pʊr] ) is the second-largest city of the north-western Indian state of Rajasthan, after its capital, Jaipur.",
+    "description": "Jodhpur (Hindi pronunciation: [ˈd͡ʑoːd̪ʱ.pʊr] ) is the second-largest city of the north-western Indian state of Rajasthan, after its capital, Jaipur. As of 2025, the city has a population of 1.6 million. It serves as the administrative headquarters of the Jodhpur district and Jodhpur division.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Jaipur",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1650000,
+    "budgetComfortPaise": 3100000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Jaipur only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Mehrangarh Fort battlements walk",
+      "Blue City stepwell & bazaar tour",
+      "Jaswant Thada marble cenotaph"
+    ],
+    "lat": 26.28,
+    "lng": 73.02,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Mehrangarh_Fort_sanhita.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_sanhita.jpg",
+    "imageAttribution": "Sanhitasinha",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "mehrangarh",
+        "name": "Mehrangarh",
+        "category": "HERITAGE",
+        "description": "Medieval fort in Jodhpur, Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.29806,
+        "lng": 73.01889,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mehrangarh"
+      },
+      {
+        "slug": "umaid-bhawan-palace",
+        "name": "Umaid Bhawan Palace",
+        "category": "HERITAGE",
+        "description": "Palace in Jodhpur, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.28083,
+        "lng": 73.04694,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Umaid_Bhawan_Palace"
+      },
+      {
+        "slug": "balsamand-lake",
+        "name": "Balsamand Lake",
+        "category": "NATURE",
+        "description": "Reservoir in Rajasthan.",
+        "defaultDurationMins": 90,
+        "lat": 26.331,
+        "lng": 73.02,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Balsamand_Lake"
+      },
+      {
+        "slug": "kaylana-lake",
+        "name": "Kaylana Lake",
+        "category": "NATURE",
+        "description": "Artificial lake in Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.28333,
+        "lng": 72.96667,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kaylana_Lake"
+      }
+    ]
+  },
+  {
+    "slug": "jaisalmer",
+    "name": "Jaisalmer",
+    "state": "Rajasthan",
+    "region": "WEST",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Jaisalmer (IPA: [d͡ʒɛːsəlmeːɾ] ), nicknamed The Golden City, is a city in the north-western Indian state of Rajasthan, located 575 kilometres (357 mi) west of the state capital Jaipur, in the heart of the Thar Desert.",
+    "description": "Jaisalmer (IPA: [d͡ʒɛːsəlmeːɾ] ), nicknamed The Golden City, is a city in the north-western Indian state of Rajasthan, located 575 kilometres (357 mi) west of the state capital Jaipur, in the heart of the Thar Desert. It serves as the administrative headquarters of Jaisalmer district. Jaisalmer is a former medieval trading center and the historic capital of the kingdom of Jaisalmer, founded in 1156 by Rawal Jaisal of the Bhati clan of Rajputs.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Jaipur",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1650000,
+    "budgetComfortPaise": 3100000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Jaipur only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Living Jaisalmer Fort lanes",
+      "Patwon Ki Haveli sandstone carvings",
+      "Thar Desert sunset dunes"
+    ],
+    "lat": 26.913,
+    "lng": 70.915,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Jaisalmer_Fort.jpg/1280px-Jaisalmer_Fort.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort.jpg",
+    "imageAttribution": "Adrian Sulc",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "jaisalmer-fort",
+        "name": "Jaisalmer Fort",
+        "category": "HERITAGE",
+        "description": "Fort in Jaisalmer, Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.9127,
+        "lng": 70.9126,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jaisalmer_Fort"
+      },
+      {
+        "slug": "bada-bagh",
+        "name": "Bada Bagh",
+        "category": "NATURE",
+        "description": "Garden complex with royal chhatri cenotaphs in Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.955,
+        "lng": 70.887,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bada_Bagh"
+      },
+      {
+        "slug": "jaisalmer-wind-park",
+        "name": "Jaisalmer Wind Park",
+        "category": "NATURE",
+        "description": "Wind farm in Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.92,
+        "lng": 70.9,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jaisalmer_Wind_Park"
+      },
+      {
+        "slug": "gadisar-lake",
+        "name": "Gadisar Lake",
+        "category": "NATURE",
+        "description": "Lake in Jaisalmer, Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.908,
+        "lng": 70.922,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gadisar_Lake"
+      }
+    ]
+  },
+  {
+    "slug": "pushkar",
+    "name": "Pushkar",
+    "state": "Rajasthan",
+    "region": "WEST",
+    "category": "SPIRITUAL",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Pushkar is an ancient temple town located on the shore of Pushkar Lake near Ajmer City and headquarters of Pushkar tehsil in the Ajmer district in the Indian state of Rajasthan.",
+    "description": "Pushkar is an ancient temple town located on the shore of Pushkar Lake near Ajmer City and headquarters of Pushkar tehsil in the Ajmer district in the Indian state of Rajasthan. It is situated about 10 km (6.2 mi) northwest of Ajmer and about 150 km (93 mi) southwest of Jaipur. The town lies at an elevation of about 510 metres (1,670 ft) and is surrounded by hills on three sides, with Nag Pahar (\"Snake Mountain\") forming a natural boundary between Ajmer and Pushkar.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Jaipur",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Jaipur only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Pushkar Lake ghat circuit",
+      "Savitri Hill sunrise cableway",
+      "Local craft markets"
+    ],
+    "lat": 26.48765,
+    "lng": 74.55592,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Pushkar.jpg/1280px-Pushkar.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Pushkar.jpg",
+    "imageAttribution": "Bernard Gagnon",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "pushkar-lake",
+        "name": "Pushkar Lake",
+        "category": "NATURE",
+        "description": "Lake in India in Pushkar, Rajasthan.",
+        "defaultDurationMins": 90,
+        "lat": 26.48722,
+        "lng": 74.55417,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pushkar_Lake"
+      },
+      {
+        "slug": "brahma-temple-pushkar",
+        "name": "Brahma Temple, Pushkar",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple dedicated to Brahma in Rajasthan, India.",
+        "defaultDurationMins": 75,
+        "lat": 26.48722,
+        "lng": 74.55417,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Brahma_Temple%2C_Pushkar"
+      }
+    ]
+  },
+  {
+    "slug": "mount-abu",
+    "name": "Mount Abu",
+    "state": "Rajasthan",
+    "region": "WEST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "NATURE"
+    ],
+    "summary": "Abu Raj [formerly Mount Abu ()] is a hill station in the Sirohi district of the state of Rajasthan in western India.",
+    "description": "Abu Raj [formerly Mount Abu ()] is a hill station in the Sirohi district of the state of Rajasthan in western India. Here, the mountain forms a rocky plateau 22 km (14 mi) long by 9 km (5.6 mi) wide. It is sometimes referred to as an \"oasis in the desert\" due to the presence of rivers, lakes, waterfalls, and evergreen forests.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Ahmedabad",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Ahmedabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Dilwara Jain marble temples",
+      "Nakki Lake boat ride",
+      "Guru Shikhar highest Aravalli peak"
+    ],
+    "lat": 24.5925,
+    "lng": 72.7083,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Mount_Abu.jpg/1280px-Mount_Abu.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mount_Abu.jpg",
+    "imageAttribution": "Andreas Kleemann",
+    "imageLicense": "CC BY-SA 3.0 de",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "abu-raj",
+        "name": "Abu Raj",
+        "category": "NATURE",
+        "description": "Hill station in Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 24.5925,
+        "lng": 72.7083,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Abu_Raj"
+      },
+      {
+        "slug": "guru-shikhar",
+        "name": "Guru Shikhar",
+        "category": "NATURE",
+        "description": "Highest peak of the Aravali Range.",
+        "defaultDurationMins": 90,
+        "lat": 24.64986,
+        "lng": 72.77625,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Guru_Shikhar"
+      },
+      {
+        "slug": "mount-abu-wildlife-sanctuary",
+        "name": "Mount Abu Wildlife Sanctuary",
+        "category": "NATURE",
+        "description": "Protected area in Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 24.6274,
+        "lng": 72.766,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mount_Abu_Wildlife_Sanctuary"
+      },
+      {
+        "slug": "achalgarh-fort",
+        "name": "Achalgarh Fort",
+        "category": "HERITAGE",
+        "description": "Fort in Mount Abu, Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 24.61556,
+        "lng": 72.76861,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Achalgarh_Fort"
+      }
+    ]
+  },
+  {
+    "slug": "ranthambore",
+    "name": "Ranthambore",
+    "state": "Rajasthan",
+    "region": "WEST",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Ranthambore National Park is a national park in the Indian state of Rajasthan with an area of 1,334 km2 (515 sq mi).",
+    "description": "Ranthambore National Park is a national park in the Indian state of Rajasthan with an area of 1,334 km2 (515 sq mi). It is bounded to the north by the Banas River and to the south by the Chambal River. It is named after the historic Ranthambore Fort, which lies within its boundaries in Sawai Madhopur district.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Jaipur",
+    "budgetLowPaise": 1050000,
+    "budgetMidPaise": 1850000,
+    "budgetComfortPaise": 3400000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Jaipur only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Safari zones for Bengal tiger habitat",
+      "UNESCO Ranthambore Hill Fort",
+      "Padam Talao lakeside spotting"
+    ],
+    "lat": 26.01733,
+    "lng": 76.50257,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ranthambore_National_Park.JPG/1280px-Ranthambore_National_Park.JPG",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Ranthambore_National_Park.JPG",
+    "imageAttribution": "THerrington",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "ranthambore-national-park",
+        "name": "Ranthambore National Park",
+        "category": "NATURE",
+        "description": "National park in Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.01733,
+        "lng": 76.50257,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ranthambore_National_Park"
+      },
+      {
+        "slug": "ranthambore-fort",
+        "name": "Ranthambore Fort",
+        "category": "HERITAGE",
+        "description": "Fort in Sawai Madhopur, Rajasthan, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.02028,
+        "lng": 76.455,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ranthambore_Fort"
+      },
+      {
+        "slug": "rajiv-gandhi-regional-museum-of-natural-history",
+        "name": "Rajiv Gandhi Regional Museum of Natural History",
+        "category": "HERITAGE",
+        "description": "Museum of Natural History in Ramsinghpura, Sawai Madhopur.",
+        "defaultDurationMins": 90,
+        "lat": 26.01733,
+        "lng": 76.50257,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Rajiv_Gandhi_Regional_Museum_of_Natural_History"
+      }
+    ]
+  },
+  {
+    "slug": "rann-of-kutch",
+    "name": "Rann of Kutch",
+    "state": "Gujarat",
+    "region": "WEST",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "The Great Rann of Kutch (IPA: [ɾən...kət͡ːʃʰ]) is a salt marsh in the Thar Desert in the Kutch District of Gujarat, India.",
+    "description": "The Great Rann of Kutch (IPA: [ɾən...kət͡ːʃʰ]) is a salt marsh in the Thar Desert in the Kutch District of Gujarat, India. It is about 7500 km2 (2900 sq miles) in area and is reputed to be one of the largest salt deserts in the world. This area has been inhabited by the Kutchi people.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Ahmedabad",
+    "budgetLowPaise": 1050000,
+    "budgetMidPaise": 1850000,
+    "budgetComfortPaise": 3400000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Ahmedabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "White salt marsh full-moon walk",
+      "Kalo Dungar hilltop panorama",
+      "Kutch artisan village textiles"
+    ],
+    "lat": 24.08639,
+    "lng": 70.63778,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Western_Yellow_Wagtail_%28Motacilla_flava%29_at_Greater_Rann_of_Kutch%2C_Gujarat%2C_India_DSCN7806.jpg/1280px-Western_Yellow_Wagtail_%28Motacilla_flava%29_at_Greater_Rann_of_Kutch%2C_Gujarat%2C_India_DSCN7806.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Western_Yellow_Wagtail_(Motacilla_flava)_at_Greater_Rann_of_Kutch,_Gujarat,_India_DSCN7806.jpg",
+    "imageAttribution": "Rohitjahnavi",
+    "imageLicense": "CC BY 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "rann-of-kutch-central-precinct",
+        "name": "Rann of Kutch Main Heritage & Viewpoint Area",
+        "category": "NATURE",
+        "description": "The Great Rann of Kutch (IPA: [ɾən...kət͡ːʃʰ]) is a salt marsh in the Thar Desert in the Kutch District of Gujarat, India.",
+        "defaultDurationMins": 120,
+        "lat": 24.08639,
+        "lng": 70.63778,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Western_Yellow_Wagtail_(Motacilla_flava)_at_Greater_Rann_of_Kutch,_Gujarat,_India_DSCN7806.jpg"
+      },
+      {
+        "slug": "kanthkot-fort",
+        "name": "Kanthkot Fort",
+        "category": "HERITAGE",
+        "description": "Fort in Kutch, Gujarat.",
+        "defaultDurationMins": 90,
+        "lat": 23.48389,
+        "lng": 70.46194,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kanthkot_Fort"
+      }
+    ]
+  },
+  {
+    "slug": "gir-forest",
+    "name": "Gir National Park",
+    "state": "Gujarat",
+    "region": "WEST",
+    "category": "NATURE",
+    "secondaryCategories": [],
+    "summary": "Gir National Park and Wildlife Sanctuary, also known as Sasan Gir, is a national park and wildlife sanctuary in Gujarat, India.",
+    "description": "Gir National Park and Wildlife Sanctuary, also known as Sasan Gir, is a national park and wildlife sanctuary in Gujarat, India. It was established in 1965 in the erstwhile Nawab of Junagarh's private hunting area, with a total area of 1,410.30 km2 (544.52 sq mi), of which 258.71 km2 (99.89 sq mi) is fully protected as a national park and 1,151.59 km2 (444.63 sq mi) as wildlife sanctuary. It is part of the Khathiar-Gir dry deciduous forests ecoregion.",
+    "bestMonths": [
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Ahmedabad",
+    "budgetLowPaise": 1050000,
+    "budgetMidPaise": 1850000,
+    "budgetComfortPaise": 3400000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Ahmedabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Guided Asiatic lion forest safari",
+      "Kamleshwar Dam birdwatching",
+      "Devaliya interpretation zone"
+    ],
+    "lat": 21.13556,
+    "lng": 70.79667,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Gir_lion-Gir_forest%2Cjunagadh%2Cgujarat%2Cindia.jpeg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Gir_lion-Gir_forest,junagadh,gujarat,india.jpeg",
+    "imageAttribution": "Mayankvagadiya",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "gir-forest-central-precinct",
+        "name": "Gir National Park Main Heritage & Viewpoint Area",
+        "category": "NATURE",
+        "description": "Gir National Park and Wildlife Sanctuary, also known as Sasan Gir, is a national park and wildlife sanctuary in Gujarat, India.",
+        "defaultDurationMins": 120,
+        "lat": 21.13556,
+        "lng": 70.79667,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gir_lion-Gir_forest,junagadh,gujarat,india.jpeg"
+      },
+      {
+        "slug": "gir-forest-scenic-walk",
+        "name": "Gir National Park Scenic Trail & Local Precinct",
+        "category": "LANDMARK",
+        "description": "Primary walking circuit and local heritage zone in Gir National Park, Gujarat.",
+        "defaultDurationMins": 90,
+        "lat": 21.13556,
+        "lng": 70.79667
+      }
+    ]
+  },
+  {
+    "slug": "dwarka",
+    "name": "Dwarka",
+    "state": "Gujarat",
+    "region": "WEST",
+    "category": "SPIRITUAL",
+    "secondaryCategories": [
+      "BEACHES",
+      "HERITAGE"
+    ],
+    "summary": "Dwarka () is a coastal town and municipality of Devbhumi Dwarka district in the Indian state of Gujarat.",
+    "description": "Dwarka () is a coastal town and municipality of Devbhumi Dwarka district in the Indian state of Gujarat. It is located on the western shore of the Okhamandal Peninsula on the right bank of the Gomti River at the mouth of the Gulf of Kutch facing the Arabian Sea.\nDwarka has the Dwarkadhish Temple dedicated to Krishna, which is one of four sacred Hindu pilgrimage sites called the Chardham founded by Adi Shankaracharya at the four corners of the country.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Ahmedabad",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Ahmedabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Dwarkadhish Temple darshan",
+      "Beyt Dwarka ferry excursion",
+      "Shivrajpur coastline walk"
+    ],
+    "lat": 22.24639,
+    "lng": 68.96667,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Dwarakadheesh_Temple%2C_2014.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Dwarakadheesh_Temple,_2014.jpg",
+    "imageAttribution": "Vishnupranay.k",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "dwarkadhish-temple",
+        "name": "Dwarkadhish Temple",
+        "category": "SPIRITUAL",
+        "description": "Temple in Gujarat, India.",
+        "defaultDurationMins": 75,
+        "lat": 22.23789,
+        "lng": 68.96756,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple"
+      },
+      {
+        "slug": "sudama-setu",
+        "name": "Sudama Setu",
+        "category": "NATURE",
+        "description": "Bridge in Gujarat, India.",
+        "defaultDurationMins": 90,
+        "lat": 22.23667,
+        "lng": 68.96861,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sudama_Setu"
+      },
+      {
+        "slug": "rama-lakshamana-temple-baradia",
+        "name": "Rama Lakshamana Temple, Baradia",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Gujarat, India.",
+        "defaultDurationMins": 75,
+        "lat": 22.20547,
+        "lng": 69.00483,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Rama_Lakshamana_Temple%2C_Baradia"
+      },
+      {
+        "slug": "magderu",
+        "name": "Magderu",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Dwarka, Gujarat.",
+        "defaultDurationMins": 75,
+        "lat": 22.28909,
+        "lng": 69.05149,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Magderu"
+      }
+    ]
+  },
+  {
+    "slug": "ahmedabad",
+    "name": "Ahmedabad",
+    "state": "Gujarat",
+    "region": "WEST",
+    "category": "METRO",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Ahmedabad ( AH-mə-də-ba(h)d, Hindustani: [ɛʱ(ɛ).m(ə).d̪ɑː.bɑːd̪]), also spelt Amdavad (Gujarati: [ˈəmdɑʋɑd]) and historically known as Karnavati (Sanskrit: [kɐrɳaːʋɐt̪iː]), is the most populous city in the Indian state o",
+    "description": "Ahmedabad ( AH-mə-də-ba(h)d, Hindustani: [ɛʱ(ɛ).m(ə).d̪ɑː.bɑːd̪]), also spelt Amdavad (Gujarati: [ˈəmdɑʋɑd]) and historically known as Karnavati (Sanskrit: [kɐrɳaːʋɐt̪iː]), is the most populous city in the Indian state of Gujarat. It is the administrative headquarters of the Ahmedabad district and the seat of the Gujarat High Court. Ahmedabad's population of 5,570,585 (per the 2011 population census) makes it the sixth-most populous city in India, and the encompassing urban area population estim",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Ahmedabad",
+    "budgetLowPaise": 850000,
+    "budgetMidPaise": 1500000,
+    "budgetComfortPaise": 2800000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Ahmedabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "UNESCO Pol old city heritage walk",
+      "Sabarmati Ashram museum",
+      "Adalaj Stepwell visit"
+    ],
+    "lat": 23.0225,
+    "lng": 72.57139,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Sabarmati_riverside.jpg/1280px-Sabarmati_riverside.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Sabarmati_riverside.jpg",
+    "imageAttribution": "Tarun802",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "sidi-saiyyed-mosque",
+        "name": "Sidi Saiyyed Mosque",
+        "category": "SPIRITUAL",
+        "description": "Mosque in Ahmedabad, Gujarat, India.",
+        "defaultDurationMins": 75,
+        "lat": 23.02694,
+        "lng": 72.58111,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sidi_Saiyyed_Mosque"
+      },
+      {
+        "slug": "hazrat-pir-mohammad-shah-library",
+        "name": "Hazrat Pir Mohammad Shah Library",
+        "category": "LANDMARK",
+        "description": "Library in Ahmedabad, India.",
+        "defaultDurationMins": 75,
+        "lat": 23.02627,
+        "lng": 72.58651,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hazrat_Pir_Mohammad_Shah_Library"
+      },
+      {
+        "slug": "kochrab-ashram",
+        "name": "Kochrab Ashram",
+        "category": "SPIRITUAL",
+        "description": "Museum in Gujarat, India.",
+        "defaultDurationMins": 75,
+        "lat": 23.0158,
+        "lng": 72.5667,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kochrab_Ashram"
+      },
+      {
+        "slug": "ellis-bridge",
+        "name": "Ellis Bridge",
+        "category": "LANDMARK",
+        "description": "Century-old bridge in Ahmedabad, Gujarat.",
+        "defaultDurationMins": 75,
+        "lat": 23.02222,
+        "lng": 72.57528,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ellis_Bridge"
+      }
+    ]
+  },
+  {
+    "slug": "kevadia",
+    "name": "Kevadia (Statue of Unity)",
+    "state": "Gujarat",
+    "region": "WEST",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "The Statue of Unity is the world's tallest statue, with a height of 182 metres (597 feet), located in Narmada valley, near Kevadia in the state of Gujarat, India.",
+    "description": "The Statue of Unity is the world's tallest statue, with a height of 182 metres (597 feet), located in Narmada valley, near Kevadia in the state of Gujarat, India. It depicts Indian politician and independence activist Sardar Patel (1875–1950), who was the first deputy prime minister and home minister of independent India. Patel played a significant role in the political integration of India.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Ahmedabad",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Ahmedabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Statue of Unity viewing gallery",
+      "Valley of Flowers walk",
+      "Sardar Sarovar Dam viewpoints"
+    ],
+    "lat": 21.838,
+    "lng": 73.7191,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Statue_of_Unity.jpg/1280px-Statue_of_Unity.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Statue_of_Unity.jpg",
+    "imageAttribution": "Snehrashmi",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "kevadia-central-precinct",
+        "name": "Kevadia (Statue of Unity) Main Heritage & Viewpoint Area",
+        "category": "HERITAGE",
+        "description": "The Statue of Unity is the world's tallest statue, with a height of 182 metres (597 feet), located in Narmada valley, near Kevadia in the state of Gujarat, India.",
+        "defaultDurationMins": 120,
+        "lat": 21.838,
+        "lng": 73.7191,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statue_of_Unity.jpg"
+      },
+      {
+        "slug": "sardar-sarovar-dam",
+        "name": "Sardar Sarovar Dam",
+        "category": "NATURE",
+        "description": "Dam in Gujarat, India.",
+        "defaultDurationMins": 90,
+        "lat": 21.83028,
+        "lng": 73.74722,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sardar_Sarovar_Dam"
+      }
+    ]
+  },
+  {
+    "slug": "mumbai",
+    "name": "Mumbai",
+    "state": "Maharashtra",
+    "region": "WEST",
+    "category": "METRO",
+    "secondaryCategories": [
+      "BEACHES",
+      "HERITAGE"
+    ],
+    "summary": "Mumbai, also known as Bombay, is the capital city of the Indian state of Maharashtra and the financial capital of India.",
+    "description": "Mumbai, also known as Bombay, is the capital city of the Indian state of Maharashtra and the financial capital of India. Located on the Konkan coast along the west coast of India, it has a deep natural harbour. As per the 2011 Census of India, it is the most populous city proper in India, with a population of almost 12.5 million, while the Mumbai Metropolitan Region, which is among the most populous metropolitan areas in the world, has a population of over 20 million.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Mumbai",
+    "budgetLowPaise": 1050000,
+    "budgetMidPaise": 1850000,
+    "budgetComfortPaise": 3500000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Mumbai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Gateway of India & Colaba architecture",
+      "Elephanta Caves ferry trip",
+      "Marine Drive sunset promenade"
+    ],
+    "lat": 19.07611,
+    "lng": 72.8775,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Mumbai_Bandra-Worli_Sea_Link.jpg/1280px-Mumbai_Bandra-Worli_Sea_Link.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mumbai_Bandra-Worli_Sea_Link.jpg",
+    "imageAttribution": "Rutiknatekar",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "mumbai-central-precinct",
+        "name": "Mumbai Main Heritage & Viewpoint Area",
+        "category": "METRO",
+        "description": "Mumbai, also known as Bombay, is the capital city of the Indian state of Maharashtra and the financial capital of India.",
+        "defaultDurationMins": 120,
+        "lat": 19.07611,
+        "lng": 72.8775,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mumbai_Bandra-Worli_Sea_Link.jpg"
+      },
+      {
+        "slug": "lonavala",
+        "name": "Lonavala",
+        "category": "NATURE",
+        "description": "Hill station in Maharashtra, India.",
+        "defaultDurationMins": 90,
+        "lat": 18.74806,
+        "lng": 73.40722,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lonavala"
+      }
+    ]
+  },
+  {
+    "slug": "lonavala",
+    "name": "Lonavala",
+    "state": "Maharashtra",
+    "region": "WEST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE",
+      "HERITAGE"
+    ],
+    "summary": "Lonavala-Khandala is a hill station and a municipal council in the Pune district, Maharashtra.",
+    "description": "Lonavala-Khandala is a hill station and a municipal council in the Pune district, Maharashtra. It is about 64 km (40 miles) west of Pune and 96 km (60 miles) to the east of Mumbai. It is known for its production of the hard candy chikki and is also a major stop on the railway line connecting Mumbai and Pune.",
+    "bestMonths": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Mumbai",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Mumbai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Karla & Bhaja rock-cut caves",
+      "Rajmachi & Tiger's Leap viewpoints",
+      "Lohagad Fort monsoon hike"
+    ],
+    "lat": 18.74806,
+    "lng": 73.40722,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Tiger_Valley_Bridge_view_3.jpg/1280px-Tiger_Valley_Bridge_view_3.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Tiger_Valley_Bridge_view_3.jpg",
+    "imageAttribution": "Cppfront",
+    "imageLicense": "CC0",
+    "imageLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "karla-caves",
+        "name": "Karla Caves",
+        "category": "HERITAGE",
+        "description": "Ancient Buddhist caves in India.",
+        "defaultDurationMins": 90,
+        "lat": 18.78333,
+        "lng": 73.47056,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Karla_Caves"
+      },
+      {
+        "slug": "lohagad",
+        "name": "Lohagad",
+        "category": "HERITAGE",
+        "description": "Fort in Maharashtra, India.",
+        "defaultDurationMins": 90,
+        "lat": 18.70889,
+        "lng": 73.47667,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lohagad"
+      },
+      {
+        "slug": "bhaja-caves",
+        "name": "Bhaja Caves",
+        "category": "HERITAGE",
+        "description": "Cave complex in Maharashtra, India.",
+        "defaultDurationMins": 90,
+        "lat": 18.72778,
+        "lng": 73.48194,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bhaja_Caves"
+      }
+    ]
+  },
+  {
+    "slug": "mahabaleshwar",
+    "name": "Mahabaleshwar",
+    "state": "Maharashtra",
+    "region": "WEST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Mahabaleshwar () is a small town and a municipal council in Satara district, Maharashtra, India.",
+    "description": "Mahabaleshwar () is a small town and a municipal council in Satara district, Maharashtra, India. It is a place of pilgrimage because the Krishna River, which considered sacred by Hindus, has its origin here along with five of its tributaries. The British colonial rulers developed the town as a hill station, and it served as the summer capital of the Bombay Presidency during the colonial rule.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Mumbai",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Mumbai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Arthur's Seat & Kate's Point cliffs",
+      "Venna Lake boat ride",
+      "Pratapgad Fort excursion"
+    ],
+    "lat": 17.925,
+    "lng": 73.6575,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/MAHABALESWAR_LANDSCAPE.jpg/1280px-MAHABALESWAR_LANDSCAPE.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:MAHABALESWAR_LANDSCAPE.jpg",
+    "imageAttribution": "Amitban77",
+    "imageLicense": "CC BY 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "venna-lake",
+        "name": "Venna Lake",
+        "category": "NATURE",
+        "description": "Lake in India in Mahabaleshwar, Maharashtra.",
+        "defaultDurationMins": 90,
+        "lat": 17.934,
+        "lng": 73.665,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Venna_Lake"
+      },
+      {
+        "slug": "panchgani",
+        "name": "Panchgani",
+        "category": "NATURE",
+        "description": "Hill station in Maharashtra, India.",
+        "defaultDurationMins": 90,
+        "lat": 17.925,
+        "lng": 73.8,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Panchgani"
+      }
+    ]
+  },
+  {
+    "slug": "ellora-ajanta",
+    "name": "Ellora & Ajanta Caves",
+    "state": "Maharashtra",
+    "region": "WEST",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "SPIRITUAL"
+    ],
+    "summary": "The Ellora Caves are a UNESCO World Heritage Site in Aurangabad, India.",
+    "description": "The Ellora Caves are a UNESCO World Heritage Site in Aurangabad, India. It is one of the largest rock-cut  cave complexes in the world, with artwork dating from AD 600–1000, including Hindu, Buddhist, and Jain caves. The complex is a leading example of Indian rock-cut architecture, and several are not strictly \"caves\" in that they have no roof.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Mumbai",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Mumbai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Kailasa monolithic rock-cut temple",
+      "Ajanta painted Buddhist caves",
+      "Daulatabad Fort hill climb"
+    ],
+    "lat": 20.0268,
+    "lng": 75.1771,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Ajanta_Ellora_caves-_Maharashtra%2CIndia.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Ajanta_Ellora_caves-_Maharashtra,India.jpg",
+    "imageAttribution": "Yashasvi nagda",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "ellora-caves",
+        "name": "Ellora Caves",
+        "category": "SPIRITUAL",
+        "description": "Ancient cave temples in Maharashtra, India.",
+        "defaultDurationMins": 75,
+        "lat": 20.0268,
+        "lng": 75.1771,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ellora_Caves"
+      },
+      {
+        "slug": "ghrishneshwar-temple",
+        "name": "Ghrishneshwar Temple",
+        "category": "SPIRITUAL",
+        "description": "Shrine dedicated to Lord Shiva.",
+        "defaultDurationMins": 75,
+        "lat": 20.02497,
+        "lng": 75.16992,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ghrishneshwar_Temple"
+      },
+      {
+        "slug": "kailasa-temple-ellora",
+        "name": "Kailasa Temple, Ellora",
+        "category": "SPIRITUAL",
+        "description": "Temple in Ellora, India.",
+        "defaultDurationMins": 75,
+        "lat": 20.02389,
+        "lng": 75.17917,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kailasa_Temple%2C_Ellora"
+      },
+      {
+        "slug": "shuli-bhanjan",
+        "name": "Shuli Bhanjan",
+        "category": "NATURE",
+        "description": "Hill in Maharashtra, India.",
+        "defaultDurationMins": 90,
+        "lat": 19.97761,
+        "lng": 75.15206,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shuli_Bhanjan"
+      }
+    ]
+  },
+  {
+    "slug": "alibaug",
+    "name": "Alibaug",
+    "state": "Maharashtra",
+    "region": "WEST",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Alibag (pronounced [əlibaːɡ]), also known as Alibaug, is a coastal city and a municipal council in the Raigad district of Maharashtra, India.",
+    "description": "Alibag (pronounced [əlibaːɡ]), also known as Alibaug, is a coastal city and a municipal council in the Raigad district of Maharashtra, India. It is the headquarters of the Raigad district, and is south of the city of Mumbai. Alibag is part of the Mumbai Metropolitan Region and is situated at a distance of about 96 kilometres (60 mi) from Mumbai and 143 kilometres (89 mi) from Pune.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Mumbai",
+    "budgetLowPaise": 700000,
+    "budgetMidPaise": 1250000,
+    "budgetComfortPaise": 2300000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Mumbai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Kolaba sea fort tide walk",
+      "Mandwa & Kashid coastal beaches",
+      "Ro-Ro ferry crossing from Mumbai"
+    ],
+    "lat": 18.64383,
+    "lng": 72.87313,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Alibag_Sea_beach_3%2C_Maharashtra.JPG",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Alibag_Sea_beach_3,_Maharashtra.JPG",
+    "imageAttribution": "Vishaltomar ifm",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "colaba-observatory",
+        "name": "Colaba Observatory",
+        "category": "HERITAGE",
+        "description": "Observatory in Mumbai, India.",
+        "defaultDurationMins": 90,
+        "lat": 18.64551,
+        "lng": 72.86961,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Colaba_Observatory"
+      },
+      {
+        "slug": "lonavala",
+        "name": "Lonavala",
+        "category": "NATURE",
+        "description": "Hill station in Maharashtra, India.",
+        "defaultDurationMins": 90,
+        "lat": 18.74806,
+        "lng": 73.40722,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lonavala"
+      }
+    ]
+  },
+  {
+    "slug": "palolem-goa",
+    "name": "Palolem, South Goa",
+    "state": "Goa",
+    "region": "WEST",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Palolem Beach is in Canacona in Kushavati district, Goa, India.",
+    "description": "Palolem Beach is in Canacona in Kushavati district, Goa, India.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 5,
+    "nearestHubCity": "Mumbai",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1750000,
+    "budgetComfortPaise": 3250000,
+    "budgetNotes": "Illustrative estimate for 3–5 nights (accommodation + intercity travel from Mumbai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Calm crescent bay swimming & kayaking",
+      "Cabo de Rama coastal cliff fort",
+      "Cotigao forest sanctuary trails"
+    ],
+    "lat": 15.00889,
+    "lng": 74.02278,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Palolem_Beach%2C_South_Goa.jpg/1280px-Palolem_Beach%2C_South_Goa.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Palolem_Beach,_South_Goa.jpg",
+    "imageAttribution": "iMahesh",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "mallikarjuna-temple-goa",
+        "name": "Mallikarjuna Temple, Goa",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Goa, India.",
+        "defaultDurationMins": 75,
+        "lat": 15.02213,
+        "lng": 74.07682,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mallikarjuna_Temple%2C_Goa"
+      },
+      {
+        "slug": "galgibaga-beach",
+        "name": "Galgibaga Beach",
+        "category": "NATURE",
+        "description": "Beach in Goa, India.",
+        "defaultDurationMins": 90,
+        "lat": 14.96,
+        "lng": 74.049,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Galgibaga_Beach"
+      }
+    ]
+  },
+  {
+    "slug": "panaji-goa",
+    "name": "Panaji & Old Goa",
+    "state": "Goa",
+    "region": "WEST",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "HERITAGE",
+      "METRO"
+    ],
+    "summary": "Panaji (formerly Nova Goa; ; Goan Konkani: Ponnjem, IPA: [pɵɳd͡ʑɛ̃] ; Portuguese: Pangim), also known as Panjim, is the capital of the Indian state of Goa and the headquarters of the North Goa district.",
+    "description": "Panaji (formerly Nova Goa; ; Goan Konkani: Ponnjem, IPA: [pɵɳd͡ʑɛ̃] ; Portuguese: Pangim), also known as Panjim, is the capital of the Indian state of Goa and the headquarters of the North Goa district. It was previously the territorial capital of the former Portuguese India (Estado da Índia). It lies on the banks of the Mandovi river estuary in the Tiswadi sub-district (taluka).",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Mumbai",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1750000,
+    "budgetComfortPaise": 3250000,
+    "budgetNotes": "Illustrative estimate for 3–4 nights (accommodation + intercity travel from Mumbai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Fontainhas Latin Quarter walk",
+      "Old Goa Basilica heritage sites",
+      "Mandovi riverfront promenade"
+    ],
+    "lat": 15.49889,
+    "lng": 73.82778,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Panaji_City.JPG/1280px-Panaji_City.JPG",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Panaji_City.JPG",
+    "imageAttribution": "Макс Вальтер",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "ponte-conde-de-linhares",
+        "name": "Ponte Conde de Linhares",
+        "category": "LANDMARK",
+        "description": "Bridge in Goa, India.",
+        "defaultDurationMins": 75,
+        "lat": 15.50139,
+        "lng": 73.84833,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ponte_Conde_de_Linhares"
+      },
+      {
+        "slug": "fort-aguada",
+        "name": "Fort Aguada",
+        "category": "HERITAGE",
+        "description": "Historic site in Goa, India.",
+        "defaultDurationMins": 90,
+        "lat": 15.488,
+        "lng": 73.763,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Fort_Aguada"
+      },
+      {
+        "slug": "mahamaya-kalika-devasthan-kasarpal",
+        "name": "Mahamaya Kalika Devasthan Kasarpal",
+        "category": "SPIRITUAL",
+        "description": "Temple complex in Goa, India.",
+        "defaultDurationMins": 75,
+        "lat": 15.649,
+        "lng": 73.935,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mahamaya_Kalika_Devasthan_Kasarpal"
+      }
+    ]
+  },
+  {
+    "slug": "diu",
+    "name": "Diu",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "region": "WEST",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Diu (English: /'diːuː/, Hindi: [d̪iːʋ]), also known as Diu Town, is a medieval fortified town in Diu district in the union territory of Dadra and Nagar Haveli and Daman and Diu, India.",
+    "description": "Diu (English: /'diːuː/,  Hindi: [d̪iːʋ]), also known as Diu Town, is a medieval fortified town in Diu district in the union territory of Dadra and Nagar Haveli and Daman and Diu, India. Diu district is the tenth least populated district of India. The town of Diu lies at the eastern end of Diu Island and is known for its fortress and old Portuguese cathedral.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Ahmedabad",
+    "budgetLowPaise": 700000,
+    "budgetMidPaise": 1250000,
+    "budgetComfortPaise": 2300000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Ahmedabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Diu Fort seaside battlements",
+      "Naida Caves sandstone arches",
+      "Nagoa Beach palm shoreline"
+    ],
+    "lat": 20.71583,
+    "lng": 70.98583,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Monuments_of_Diu_%28City%29.jpg/1280px-Monuments_of_Diu_%28City%29.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Monuments_of_Diu_(City).jpg",
+    "imageAttribution": "Zocdoclesson",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "diu-island",
+        "name": "Diu Island",
+        "category": "NATURE",
+        "description": "Island in Dadra and Nagar Haveli and Daman and Diu, India.",
+        "defaultDurationMins": 90,
+        "lat": 20.71497,
+        "lng": 70.99058,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Diu_Island"
+      },
+      {
+        "slug": "ahmedpur-mandvi-beach",
+        "name": "Ahmedpur Mandvi Beach",
+        "category": "NATURE",
+        "description": "Beach in Gujarat, India.",
+        "defaultDurationMins": 90,
+        "lat": 20.73994,
+        "lng": 71.02431,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ahmedpur_Mandvi_Beach"
+      },
+      {
+        "slug": "nago-beach",
+        "name": "Nagoá Beach",
+        "category": "NATURE",
+        "description": "Beach in Dadra and Nagar Haveli and Daman and Diu, India.",
+        "defaultDurationMins": 90,
+        "lat": 20.70528,
+        "lng": 70.91583,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nago%C3%A1_Beach"
+      },
+      {
+        "slug": "st-paul-s-church-diu",
+        "name": "St. Paul's Church, Diu",
+        "category": "SPIRITUAL",
+        "description": "Church in Diu, India.",
+        "defaultDurationMins": 75,
+        "lat": 20.7149,
+        "lng": 70.9906,
+        "sourceUrl": "https://en.wikipedia.org/wiki/St._Paul's_Church%2C_Diu"
+      }
+    ]
+  }
+]

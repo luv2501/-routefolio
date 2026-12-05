@@ -1,20 +1,12 @@
 # Project Rules (`PROJECT_RULES.md`) — `Routefolio.`
 
-## 1. Developer Ownership & Mentoring Workflow
+## 1. Developer Ownership & Batch Implementation Workflow
 - **Developer Personally Owns:** Product scope, branding/logo/typography/colors, architecture sign-off, DB schema & API design approvals, external console setups (Vercel, Render, Neon, Upstash, Google OAuth, Gemini), manual testing, Git/GitHub management, and deployments.
-- **12-Step Major Implementation Loop (Mandatory for M1–M7):**
-  1. Explain what we are building.
-  2. Explain why it is required.
-  3. Explain the underlying engineering concept.
-  4. Present proposed architecture/implementation plan.
-  5. List files to create/modify.
-  6. Explain alternatives and trade-offs.
-  7. **Wait for developer approval.**
-  8. Implement approved changes.
-  9. Explain generated code and request flow.
-  10. Provide manual testing steps.
-  11. Provide interview questions & answers.
-  12. **Stop and wait for review before starting the next feature.**
+- **Batch-Based Implementation Mode (M1–M7):**
+  - Execute approved milestone batches sequentially, verifying each subtask before moving to the next.
+  - Diagnose and fix routine build, lint, or test errors independently without disabling TypeScript strict mode, suppressing errors, or bypassing security checks.
+  - Stop immediately and report any unresolved architectural, security, or credential blocker; mark tasks complete in `TASKS.md` only after observed passing verification.
+  - Report concisely per batch: completed tasks, changed files, observed test results, required manual actions, and important technical decisions.
 
 ## 2. Strict ₹0 Budget & Free-Tier Rules
 - **Zero Spend:** Never activate billing, add credit cards, use paid templates/APIs, or rely on expiring promotional trials.

@@ -6,7 +6,7 @@ Instructions for AI coding assistants working in `d:\Projects\travel_platform`.
 - Follow `PROJECT_RULES.md` and `DESIGN.md` strictly on every task.
 - Do **not** execute `git init`, `git commit`, `git push`, or deployment commands unless explicitly instructed by the developer.
 - Do **not** alter `routefolio-brand-assets/` or overwrite approved files inside `planning/`.
-- Do **not** start a new milestone or major feature without explicit approval from the developer; complete the 12-step mentoring loop for every major implementation.
+- Do **not** start an unapproved milestone batch; implement approved batches sequentially, verify each subtask before advancing, and stop if an unresolved blocker appears.
 
 ## 2. Code & Architecture Standards
 - **Frontend (`frontend/`):** Next.js App Router, TypeScript (`strict`), Tailwind CSS, `shadcn/ui`, Radix UI, Lucide Icons. Keep `Bricolage Grotesque` + `Plus Jakarta Sans` ONLY. Never bypass the BFF proxy (`/api/bff/*`) for authenticated REST calls.

@@ -1,0 +1,782 @@
+[
+  {
+    "slug": "kolkata",
+    "name": "Kolkata",
+    "state": "West Bengal",
+    "region": "EAST",
+    "category": "METRO",
+    "secondaryCategories": [
+      "HERITAGE",
+      "SPIRITUAL"
+    ],
+    "summary": "Kolkata, also known as Calcutta (its official name until 2001), is the capital and largest city of the Indian state of West Bengal.",
+    "description": "Kolkata, also known as Calcutta (its official name until 2001), is the capital and largest city of the Indian state of West Bengal. It lies on the eastern bank of the Hooghly River, 80 km (50 mi) west of the border with Bangladesh. It is the primary financial and commercial centre of eastern India and one of the gateways to northeastern India.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Kolkata",
+    "budgetLowPaise": 850000,
+    "budgetMidPaise": 1500000,
+    "budgetComfortPaise": 2800000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Kolkata only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Victoria Memorial & Maidan walk",
+      "Howrah Bridge & Kumartuli heritage lanes",
+      "Indian Museum & Princep Ghat sunset"
+    ],
+    "lat": 22.5675,
+    "lng": 88.37,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kolkata_maidan.jpg/1280px-Kolkata_maidan.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Kolkata_maidan.jpg",
+    "imageAttribution": "NalGup20",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "dakshineswar-kali-temple",
+        "name": "Dakshineswar Kali Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu Temple in Kolkata, West Bengal.",
+        "defaultDurationMins": 75,
+        "lat": 22.655,
+        "lng": 88.35778,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dakshineswar_Kali_Temple"
+      },
+      {
+        "slug": "rabindra-sarobar",
+        "name": "Rabindra Sarobar",
+        "category": "NATURE",
+        "description": "Lake in South Kolkata, West Bengal.",
+        "defaultDurationMins": 90,
+        "lat": 22.511,
+        "lng": 88.36,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Rabindra_Sarobar"
+      },
+      {
+        "slug": "state-archaeological-museum",
+        "name": "State Archaeological Museum",
+        "category": "HERITAGE",
+        "description": "Museum in Kolkata India.",
+        "defaultDurationMins": 90,
+        "lat": 22.49939,
+        "lng": 88.31797,
+        "sourceUrl": "https://en.wikipedia.org/wiki/State_Archaeological_Museum"
+      }
+    ]
+  },
+  {
+    "slug": "darjeeling",
+    "name": "Darjeeling",
+    "state": "West Bengal",
+    "region": "EAST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "HERITAGE",
+      "NATURE"
+    ],
+    "summary": "Darjeeling (, Nepali: [ˈdard͡ziliŋ], Bengali: [ˈdarˌdʒiliŋ]) is a city in the northernmost region of the Indian state of West Bengal.",
+    "description": "Darjeeling (, Nepali: [ˈdard͡ziliŋ], Bengali: [ˈdarˌdʒiliŋ]) is a city in the northernmost region of the Indian state of West Bengal. Located in the Eastern Himalayas, it has an average elevation of 2,045 metres (6,709 ft). To the west of Darjeeling lies the easternmost province of Nepal, to the east the Kingdom of Bhutan, to the north the Indian state of Sikkim, and farther north the Tibet Autonomous Region of China.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Kolkata",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 3–4 nights (accommodation + intercity travel from Kolkata only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Tiger Hill Kanchenjunga sunrise",
+      "UNESCO Darjeeling Himalayan Railway ride",
+      "Happy Valley tea estate tasting"
+    ],
+    "lat": 27.0375,
+    "lng": 88.26306,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/DarjeelingTrainFruitshop_%282%29.jpg/1280px-DarjeelingTrainFruitshop_%282%29.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:DarjeelingTrainFruitshop_(2).jpg",
+    "imageAttribution": "Arne Hückelheim 2010-09-21 12:41:53 This is a cropped in which the glare has been lessened",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "pattabong-tea-garden",
+        "name": "Pattabong Tea Garden",
+        "category": "NATURE",
+        "description": "Village in West Bengal, India.",
+        "defaultDurationMins": 90,
+        "lat": 27.06762,
+        "lng": 88.25951,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pattabong_Tea_Garden"
+      },
+      {
+        "slug": "senchal-lake",
+        "name": "Senchal Lake",
+        "category": "NATURE",
+        "description": "Reservoir in Darjeeling.",
+        "defaultDurationMins": 90,
+        "lat": 26.9938,
+        "lng": 88.2652,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Senchal_Lake"
+      },
+      {
+        "slug": "north-tukvar-tea-estate",
+        "name": "North Tukvar Tea Estate",
+        "category": "NATURE",
+        "description": "Indian tea garden.",
+        "defaultDurationMins": 90,
+        "lat": 27.0962,
+        "lng": 88.2675,
+        "sourceUrl": "https://en.wikipedia.org/wiki/North_Tukvar_Tea_Estate"
+      }
+    ]
+  },
+  {
+    "slug": "sundarbans",
+    "name": "Sundarbans",
+    "state": "West Bengal",
+    "region": "EAST",
+    "category": "NATURE",
+    "secondaryCategories": [],
+    "summary": "The Sundarbans is a mangrove forest area in the Ganges Delta formed by the confluence of the Ganges, Brahmaputra and Meghna Rivers in the Bay of Bengal, and freshwater swamp forest to the north of the mangrove forest.",
+    "description": "The Sundarbans is a mangrove forest area in the Ganges Delta formed by the confluence of the Ganges, Brahmaputra and Meghna Rivers in the Bay of Bengal, and freshwater swamp forest to the north of the mangrove forest. It spans the area from the Hooghly River in India's state of West Bengal to the Baleswar River in Bangladesh's Khulna Division. It comprises closed and open mangrove forests, land used for agricultural purpose, mudflats and barren land, and is intersected by multiple tidal streams ",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Kolkata",
+    "budgetLowPaise": 1050000,
+    "budgetMidPaise": 1850000,
+    "budgetComfortPaise": 3400000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Kolkata only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Guided tidal mangrove boat safari",
+      "Sajnekhali & Dobanki canopy watchtowers",
+      "Estuarine bird & crocodile spotting"
+    ],
+    "lat": 21.75,
+    "lng": 88.75,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Save_the_sundarbans_20.jpg/1280px-Save_the_sundarbans_20.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Save_the_sundarbans_20.jpg",
+    "imageAttribution": "Shihabur Rahman",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "sundarbans-central-precinct",
+        "name": "Sundarbans Main Heritage & Viewpoint Area",
+        "category": "NATURE",
+        "description": "The Sundarbans is a mangrove forest area in the Ganges Delta formed by the confluence of the Ganges, Brahmaputra and Meghna Rivers in the Bay of Bengal, and freshwater swamp forest to the north of the mangrove forest.",
+        "defaultDurationMins": 120,
+        "lat": 21.75,
+        "lng": 88.75,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Save_the_sundarbans_20.jpg"
+      },
+      {
+        "slug": "sundarbans-national-park",
+        "name": "Sundarbans National Park",
+        "category": "NATURE",
+        "description": "National park and nature reserve in West Bengal, India.",
+        "defaultDurationMins": 90,
+        "lat": 21.838,
+        "lng": 88.8852,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sundarbans_National_Park"
+      }
+    ]
+  },
+  {
+    "slug": "kalimpong",
+    "name": "Kalimpong",
+    "state": "West Bengal",
+    "region": "EAST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE",
+      "SPIRITUAL"
+    ],
+    "summary": "Kalimpong is a town and the headquarters of an eponymous district in the Indian state of West Bengal.",
+    "description": "Kalimpong is a town and the headquarters of an eponymous district in the Indian state of West Bengal. It is located at an average elevation of 1,250 metres (4,101 ft). The town is the headquarters of the Kalimpong district.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Kolkata",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Kolkata only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Deolo Hill panoramic ridge",
+      "Zang Dhok Palri monastery",
+      "Neora Valley pine forest edge"
+    ],
+    "lat": 27.06,
+    "lng": 88.47,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/View_of_Kalimpong%2C_India.jpg/1280px-View_of_Kalimpong%2C_India.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:View_of_Kalimpong,_India.jpg",
+    "imageAttribution": "Bernard Gagnon",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "teesta-bazaar",
+        "name": "Teesta Bazaar",
+        "category": "LANDMARK",
+        "description": "Village in West Bengal, India.",
+        "defaultDurationMins": 75,
+        "lat": 27.06,
+        "lng": 88.43,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Teesta_Bazaar"
+      },
+      {
+        "slug": "deolo-hill",
+        "name": "Deolo Hill",
+        "category": "NATURE",
+        "description": "Hill in West Bengal, India.",
+        "defaultDurationMins": 90,
+        "lat": 27.0888,
+        "lng": 88.5026,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Deolo_Hill"
+      },
+      {
+        "slug": "zang-dhok-palri-phodang",
+        "name": "Zang Dhok Palri Phodang",
+        "category": "SPIRITUAL",
+        "description": "Tibetan Buddhist monastery in Kalimpong, West Bengal, India.",
+        "defaultDurationMins": 75,
+        "lat": 27.03814,
+        "lng": 88.46078,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Zang_Dhok_Palri_Phodang"
+      },
+      {
+        "slug": "tharpa-choling-monastery",
+        "name": "Tharpa Choling Monastery",
+        "category": "SPIRITUAL",
+        "description": "Gelugpa monastery in Kalimpong, India.",
+        "defaultDurationMins": 75,
+        "lat": 27.079,
+        "lng": 88.482,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tharpa_Choling_Monastery"
+      }
+    ]
+  },
+  {
+    "slug": "konark",
+    "name": "Konark",
+    "state": "Odisha",
+    "region": "EAST",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "BEACHES"
+    ],
+    "summary": "Konark Sun Temple is a 13th-century CE Hindu Sun temple at Konark about 35 kilometres (22 mi) northeast from Puri city on the coastline in Puri district, Odisha, India.",
+    "description": "Konark Sun Temple is a 13th-century CE Hindu Sun temple at Konark about 35 kilometres (22 mi) northeast from Puri city on the coastline in Puri district, Odisha, India. The temple is attributed to king Narasingha Deva I of the Eastern Ganga dynasty about 1250 CE. Dedicated to the Hindu Sun-god Surya, it reflects the pinnacle of Kalingan architecture and artistic excellence, what remains of the temple complex has the appearance of a 30-metre (100 ft) high chariot with immense wheels and horses, a",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Bhubaneswar",
+    "budgetLowPaise": 700000,
+    "budgetMidPaise": 1250000,
+    "budgetComfortPaise": 2300000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Bhubaneswar only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "UNESCO Konark Sun Temple chariot stone wheels",
+      "Chandrabhaga coastline drive",
+      "Marine Drive eco corridor"
+    ],
+    "lat": 19.8875,
+    "lng": 86.09472,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/1280px-Konarka_Temple.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg",
+    "imageAttribution": "Subham9423",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "konark-beach",
+        "name": "Konark Beach",
+        "category": "NATURE",
+        "description": "Beach in Odisha, India.",
+        "defaultDurationMins": 90,
+        "lat": 19.8665,
+        "lng": 86.11424,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Konark_Beach"
+      },
+      {
+        "slug": "konark-sun-temple",
+        "name": "Konark Sun Temple",
+        "category": "SPIRITUAL",
+        "description": "13th-century UNESCO world heritage site in Odisha, India.",
+        "defaultDurationMins": 75,
+        "lat": 19.8875,
+        "lng": 86.09472,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Konark_Sun_Temple"
+      },
+      {
+        "slug": "balukhand-konark-wildlife-sanctuary",
+        "name": "Balukhand-Konark Wildlife Sanctuary",
+        "category": "NATURE",
+        "description": "Wildlife sanctuary in the state of Odisha, India.",
+        "defaultDurationMins": 90,
+        "lat": 19.8619,
+        "lng": 86.0477,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Balukhand-Konark_Wildlife_Sanctuary"
+      },
+      {
+        "slug": "chandrabhaga-beach",
+        "name": "Chandrabhaga Beach",
+        "category": "NATURE",
+        "description": "Beach in Odisha, India.",
+        "defaultDurationMins": 90,
+        "lat": 19.85452,
+        "lng": 86.07457,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Chandrabhaga_Beach"
+      }
+    ]
+  },
+  {
+    "slug": "chilika-lake",
+    "name": "Chilika Lake",
+    "state": "Odisha",
+    "region": "EAST",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "BEACHES"
+    ],
+    "summary": "Chilika Lake is the largest brackish water lagoon with estuarine characteristics along the east coast of Indian sub-continent in Asia and second largest coastal lagoon in the world, its area ranges from about 900 to 11,1",
+    "description": "Chilika Lake is the largest brackish water lagoon with estuarine characteristics along the east coast of Indian sub-continent in Asia and second largest coastal lagoon in the world, its area ranges from about 900 to 11,165 sq km during summers and monsoon respectively.  It is spread over the Puri, Khordha and Ganjam districts of Odisha state on the east coast of India, at the mouth of the Daya River, flowing into the Bay of Bengal.\nIt is one of the first two wetlands in India to be designated as",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Bhubaneswar",
+    "budgetLowPaise": 800000,
+    "budgetMidPaise": 1400000,
+    "budgetComfortPaise": 2550000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Bhubaneswar only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Satapada Irrawaddy dolphin boat route",
+      "Mangalajodi migratory wetland birding",
+      "Kalijai Island lagoon ferry"
+    ],
+    "lat": 19.71667,
+    "lng": 85.31667,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Birds_eyeview_of_Chilika_Lake.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Birds_eyeview_of_Chilika_Lake.jpg",
+    "imageAttribution": "Government of Odisha",
+    "imageLicense": "CC BY 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "chilika-lake-central-precinct",
+        "name": "Chilika Lake Main Heritage & Viewpoint Area",
+        "category": "NATURE",
+        "description": "Chilika Lake is the largest brackish water lagoon with estuarine characteristics along the east coast of Indian sub-continent in Asia and second largest coastal lagoon in the world, its area ranges from about 900 to 11,1",
+        "defaultDurationMins": 120,
+        "lat": 19.71667,
+        "lng": 85.31667,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birds_eyeview_of_Chilika_Lake.jpg"
+      },
+      {
+        "slug": "kalijai",
+        "name": "Kalijai",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Odisha, India.",
+        "defaultDurationMins": 75,
+        "lat": 19.66509,
+        "lng": 85.21602,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kalijai"
+      }
+    ]
+  },
+  {
+    "slug": "bodh-gaya",
+    "name": "Bodh Gaya",
+    "state": "Bihar",
+    "region": "EAST",
+    "category": "SPIRITUAL",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Bodh Gayā is a religious site and place of pilgrimage associated with the Mahabodhi Temple complex, situated in the Gaya district in the Indian state of Bihar.",
+    "description": "Bodh Gayā is a religious site and place of pilgrimage associated with the Mahabodhi Temple complex, situated in the Gaya district in the Indian state of Bihar. It is famous for being the place where Gautama Buddha is said to have attained enlightenment (Pali: bodhi) under what became known as the Bodhi Tree. Since antiquity, Bodh Gayā has remained the object of pilgrimage and veneration for Buddhists.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Patna",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Patna only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "UNESCO Mahabodhi Temple & Bodhi Tree",
+      "Great Buddha Statue meditation walk",
+      "International Buddhist monastery lanes"
+    ],
+    "lat": 24.695,
+    "lng": 84.9925,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Mahabodhi_temple_at_Bodhgaya_in_Bihar_21.jpg/1280px-Mahabodhi_temple_at_Bodhgaya_in_Bihar_21.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mahabodhi_temple_at_Bodhgaya_in_Bihar_21.jpg",
+    "imageAttribution": "Amitabha Gupta",
+    "imageLicense": "CC BY 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "mahabodhi-temple",
+        "name": "Mahabodhi Temple",
+        "category": "SPIRITUAL",
+        "description": "Buddhist temple in Bodh Gaya, India.",
+        "defaultDurationMins": 75,
+        "lat": 24.696,
+        "lng": 84.9913,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mahabodhi_Temple"
+      },
+      {
+        "slug": "bodhgaya-inscription-of-mahanaman",
+        "name": "Bodhgaya inscription of Mahanaman",
+        "category": "SPIRITUAL",
+        "description": "Ancient inscription of Buddhist temple in Bodhgaya.",
+        "defaultDurationMins": 75,
+        "lat": 24.6951,
+        "lng": 84.99128,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bodhgaya_inscription_of_Mahanaman"
+      },
+      {
+        "slug": "deo-fort",
+        "name": "Deo Fort",
+        "category": "HERITAGE",
+        "description": "Fort in India in Bodh Gaya, Bihar.",
+        "defaultDurationMins": 90,
+        "lat": 24.6589,
+        "lng": 84.4342,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Deo_Fort"
+      }
+    ]
+  },
+  {
+    "slug": "nalanda-rajgir",
+    "name": "Nalanda & Rajgir",
+    "state": "Bihar",
+    "region": "EAST",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "NATURE"
+    ],
+    "summary": "Nalanda (IAST: Nālandā, pronounced [naːlən̪d̪aː]) was a renowned Buddhist mahavihara (great monastery) in medieval Magadha (modern-day Bihar), eastern India.",
+    "description": "Nalanda (IAST: Nālandā, pronounced [naːlən̪d̪aː]) was a renowned Buddhist mahavihara (great monastery) in medieval Magadha (modern-day Bihar), eastern India. Widely considered to be among the greatest centres of learning in the ancient world and often referred to as \"the world's first residential university\", it was located near the city of Rajagriha (now Rajgir), roughly 90 kilometres (56 mi) southeast of Pataliputra (now Patna). Operating for almost a thousand years from 427 CE until around 14",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Patna",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Patna only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "UNESCO Ancient Nalanda Mahavihara ruins",
+      "Vishwa Shanti Stupa ropeway in Rajgir",
+      "Gridhakuta hill heritage trail"
+    ],
+    "lat": 25.1368,
+    "lng": 85.44383,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg/1280px-Temple_No.-_3%2C_Nalanda_Archaeological_Site.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Temple_No.-_3,_Nalanda_Archaeological_Site.jpg",
+    "imageAttribution": "Odantapuribs",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "jain-temple-kundalpur-bihar",
+        "name": "Jain temple, Kundalpur (Bihar)",
+        "category": "SPIRITUAL",
+        "description": "Jain temple in the state of Bihar.",
+        "defaultDurationMins": 75,
+        "lat": 25.148,
+        "lng": 85.44464,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jain_temple%2C_Kundalpur_(Bihar)"
+      },
+      {
+        "slug": "rajgir-hills",
+        "name": "Rajgir Hills",
+        "category": "NATURE",
+        "description": "Hill range in Bihar state, India.",
+        "defaultDurationMins": 90,
+        "lat": 25.00381,
+        "lng": 85.40156,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Rajgir_Hills"
+      },
+      {
+        "slug": "vishwa-shanti-stupa-rajgir",
+        "name": "Vishwa Shanti Stupa, Rajgir",
+        "category": "SPIRITUAL",
+        "description": "Indian peace pagoda.",
+        "defaultDurationMins": 75,
+        "lat": 25.01222,
+        "lng": 85.74583,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Vishwa_Shanti_Stupa%2C_Rajgir"
+      }
+    ]
+  },
+  {
+    "slug": "ranchi",
+    "name": "Ranchi",
+    "state": "Jharkhand",
+    "region": "EAST",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "METRO"
+    ],
+    "summary": "Ranchi (Hindi: rāñcī, pronounced [ˈɾaːɲt͡ɕiː]) is the capital city and largest district by population in the Indian state of Jharkhand.",
+    "description": "Ranchi (Hindi: rāñcī, pronounced [ˈɾaːɲt͡ɕiː]) is the capital city and largest district by population in the Indian state of Jharkhand. Ranchi was the centre of the Jharkhand movement, which called for a separate state for the tribal regions of South Bihar, northern Odisha, western West Bengal and the eastern area of what is present-day Chhattisgarh. The Jharkhand state was formed on 15 November 2000 by carving out the Bihar divisions of Chota Nagpur and Santhal Parganas.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Ranchi",
+    "budgetLowPaise": 800000,
+    "budgetMidPaise": 1400000,
+    "budgetComfortPaise": 2550000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Ranchi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Hundru & Jonha plateau waterfalls",
+      "Patratu Valley winding ghat drive",
+      "Tagore Hill sunset viewpoint"
+    ],
+    "lat": 23.36,
+    "lng": 85.33,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Ranchi_Cityscape.jpg/1280px-Ranchi_Cityscape.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Ranchi_Cityscape.jpg",
+    "imageAttribution": "Sankara Subramanian",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "jagannath-temple-ranchi",
+        "name": "Jagannath Temple, Ranchi",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Jharkhand, India.",
+        "defaultDurationMins": 75,
+        "lat": 23.31694,
+        "lng": 85.28167,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jagannath_Temple%2C_Ranchi"
+      },
+      {
+        "slug": "rajrappa",
+        "name": "Rajrappa",
+        "category": "NATURE",
+        "description": "Waterfall in Jharkhand, India.",
+        "defaultDurationMins": 90,
+        "lat": 23.63194,
+        "lng": 85.71111,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Rajrappa"
+      },
+      {
+        "slug": "hazaribagh-wildlife-sanctuary",
+        "name": "Hazaribagh Wildlife Sanctuary",
+        "category": "NATURE",
+        "description": "Wildlife sanctuary in Jharkhand, India.",
+        "defaultDurationMins": 90,
+        "lat": 24.1474,
+        "lng": 85.36,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hazaribagh_Wildlife_Sanctuary"
+      }
+    ]
+  },
+  {
+    "slug": "netarhat",
+    "name": "Netarhat",
+    "state": "Jharkhand",
+    "region": "EAST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Netarhat is a hill station in Latehar district in the Indian state of Jharkhand.",
+    "description": "Netarhat is a hill station in Latehar district in the Indian state of Jharkhand. The hill station is among the highest points of the Chotanagpur plateau. It is known for the natural beauty of hills, forest and waterfalls.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Ranchi",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Ranchi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Magnolia Point plateau sunset",
+      "Upper Ghaghri & Lodh Falls excursion",
+      "Pine forest morning ridge walks"
+    ],
+    "lat": 23.47528,
+    "lng": 84.26722,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Pine_trees_of_Netarhat_Hill_station.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Pine_trees_of_Netarhat_Hill_station.jpg",
+    "imageAttribution": "Flashthomsom",
+    "imageLicense": "CC0",
+    "imageLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "lower-ghaghri-falls",
+        "name": "Lower Ghaghri Falls",
+        "category": "NATURE",
+        "description": "Waterfall in Jharkhand, India.",
+        "defaultDurationMins": 90,
+        "lat": 23.53155,
+        "lng": 84.24591,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lower_Ghaghri_Falls"
+      },
+      {
+        "slug": "betla-national-park",
+        "name": "Betla National Park",
+        "category": "NATURE",
+        "description": "National park in Jharkhand, India.",
+        "defaultDurationMins": 90,
+        "lat": 23.87,
+        "lng": 84.19,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Betla_National_Park"
+      }
+    ]
+  },
+  {
+    "slug": "puri",
+    "name": "Puri",
+    "state": "Odisha",
+    "region": "EAST",
+    "category": "SPIRITUAL",
+    "secondaryCategories": [
+      "BEACHES",
+      "HERITAGE"
+    ],
+    "summary": "Puri, also known as Jagannath Puri, (Odia: [ˈpuɾi] ) is a coastal city and a Municipal Corporation in the state of Odisha in eastern India.",
+    "description": "Puri, also known as Jagannath Puri, (Odia: [ˈpuɾi] ) is a coastal city and a Municipal Corporation in the state of Odisha in eastern India. It is the district headquarters of Puri district and is situated on the Bay of Bengal, 60 kilometres (37 mi) south of the state capital of Bhubaneswar. It is home to the 12th-century Jagannath Temple and is one of the original Char Dham pilgrimage sites for Hindus.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Bhubaneswar",
+    "budgetLowPaise": 700000,
+    "budgetMidPaise": 1250000,
+    "budgetComfortPaise": 2300000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Bhubaneswar only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Shree Jagannath heritage precinct",
+      "Golden Beach sunrise walk",
+      "Raghurajpur pattachitra artisan village"
+    ],
+    "lat": 19.81056,
+    "lng": 85.83139,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Shri_Jagannatha_Temple.jpg/1280px-Shri_Jagannatha_Temple.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Shri_Jagannatha_Temple.jpg",
+    "imageAttribution": "Subham9423",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "puri-beach",
+        "name": "Puri Beach",
+        "category": "NATURE",
+        "description": "Beach in Puri, India.",
+        "defaultDurationMins": 90,
+        "lat": 19.81,
+        "lng": 85.83,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Puri_Beach"
+      },
+      {
+        "slug": "jagannath-temple-puri",
+        "name": "Jagannath Temple, Puri",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple at Puri, Odisha, India.",
+        "defaultDurationMins": 75,
+        "lat": 19.80472,
+        "lng": 85.81833,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jagannath_Temple%2C_Puri"
+      },
+      {
+        "slug": "gundicha-temple",
+        "name": "Gundicha Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Puri, Odisha, India.",
+        "defaultDurationMins": 75,
+        "lat": 19.81692,
+        "lng": 85.84036,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gundicha_Temple"
+      }
+    ]
+  }
+]

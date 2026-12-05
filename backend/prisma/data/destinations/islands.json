@@ -1,0 +1,310 @@
+[
+  {
+    "slug": "port-blair",
+    "name": "Sri Vijaya Puram (Port Blair)",
+    "state": "Andaman and Nicobar Islands",
+    "region": "ISLANDS",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "BEACHES",
+      "NATURE"
+    ],
+    "summary": "Port Blair (), officially named Sri Vijaya Puram (Hindi pronunciation: [ˌɕɾˈɨː ˈʋɪ̯ˌd͡ʑʌjᵊ pʊˈɾ.əm]), is the capital city of the Indian union territory of Andaman and Nicobar Islands.",
+    "description": "Port Blair (), officially named Sri Vijaya Puram (Hindi pronunciation: [ˌɕɾˈɨː ˈʋɪ̯ˌd͡ʑʌjᵊ pʊˈɾ.əm]), is the capital city of the Indian union territory of Andaman and Nicobar Islands. It is located on the South Andaman Island situated between the Bay of Bengal to the west and the Andaman Sea to the east. It is located approximately 1,190 km (740 mi) from Chennai and 1,255 km (780 mi) from Kolkata in mainland India.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Chennai",
+    "budgetLowPaise": 1950000,
+    "budgetMidPaise": 3100000,
+    "budgetComfortPaise": 5200000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Chennai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Cellular Jail National Memorial",
+      "Netaji Subhas Chandra Bose Island ruins",
+      "Chidiya Tapu coastal sunset trail"
+    ],
+    "lat": 11.66833,
+    "lng": 92.73778,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/View_from_South_Point%2C_%28Port_Blair%2C_India%29.jpg/1280px-View_from_South_Point%2C_%28Port_Blair%2C_India%29.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:View_from_South_Point,_(Port_Blair,_India).jpg",
+    "imageAttribution": "(WT-en) Prateek4 at English Wikivoyage",
+    "imageLicense": "Public domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "mount-harriet-national-park",
+        "name": "Mount Harriet National Park",
+        "category": "NATURE",
+        "description": "National park in the Andaman Islands, India.",
+        "defaultDurationMins": 90,
+        "lat": 11.71639,
+        "lng": 92.73389,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mount_Harriet_National_Park"
+      },
+      {
+        "slug": "south-andaman-island",
+        "name": "South Andaman Island",
+        "category": "NATURE",
+        "description": "Indian island in the Indian Ocean.",
+        "defaultDurationMins": 90,
+        "lat": 11.78333,
+        "lng": 92.65,
+        "sourceUrl": "https://en.wikipedia.org/wiki/South_Andaman_Island"
+      },
+      {
+        "slug": "havelock-island",
+        "name": "Havelock Island",
+        "category": "NATURE",
+        "description": "Island of the Andaman Islands.",
+        "defaultDurationMins": 90,
+        "lat": 11.96,
+        "lng": 93,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Havelock_Island"
+      },
+      {
+        "slug": "neil-island",
+        "name": "Neil Island",
+        "category": "NATURE",
+        "description": "Island in the Andaman Islands of India.",
+        "defaultDurationMins": 90,
+        "lat": 11.83,
+        "lng": 93.04,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Neil_Island"
+      }
+    ]
+  },
+  {
+    "slug": "havelock-island",
+    "name": "Havelock Island (Swaraj Dweep)",
+    "state": "Andaman and Nicobar Islands",
+    "region": "ISLANDS",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Havelock Island, officially known as Swaraj Dweep (transl.",
+    "description": "Havelock Island, officially known as Swaraj Dweep (transl. Independence Island), is one of the largest islands in Ritchie's Archipelago, to the east of Great Andaman within the Andaman Islands of India. It belongs to the South Andaman administrative district, part of the Indian union territory of Andaman and Nicobar Islands. The island is 41 km (25 mi) northeast of the capital city, Port Blair.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Chennai",
+    "budgetLowPaise": 1950000,
+    "budgetMidPaise": 3100000,
+    "budgetComfortPaise": 5200000,
+    "budgetNotes": "Illustrative estimate for 3–4 nights (accommodation + intercity travel from Chennai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Radhanagar white-sand shoreline",
+      "Elephant Beach coral reef snorkeling",
+      "Kalapathar turquoise coast walk"
+    ],
+    "lat": 11.96,
+    "lng": 93,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Havelock%2C_Andaman_%26_Nicobar_Islands.JPG/1280px-Havelock%2C_Andaman_%26_Nicobar_Islands.JPG",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Havelock,_Andaman_%26_Nicobar_Islands.JPG",
+    "imageAttribution": "Dr. K. Vedhagiri",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "havelock-island",
+        "name": "Havelock Island",
+        "category": "NATURE",
+        "description": "Island of the Andaman Islands.",
+        "defaultDurationMins": 90,
+        "lat": 11.96,
+        "lng": 93,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Havelock_Island"
+      },
+      {
+        "slug": "radhanagar-beach",
+        "name": "Radhanagar Beach",
+        "category": "NATURE",
+        "description": "Beach on Havelock Island, India.",
+        "defaultDurationMins": 90,
+        "lat": 11.982,
+        "lng": 92.964,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Radhanagar_Beach"
+      },
+      {
+        "slug": "neil-island",
+        "name": "Neil Island",
+        "category": "NATURE",
+        "description": "Island in the Andaman Islands of India.",
+        "defaultDurationMins": 90,
+        "lat": 11.83,
+        "lng": 93.04,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Neil_Island"
+      }
+    ]
+  },
+  {
+    "slug": "neil-island",
+    "name": "Neil Island (Shaheed Dweep)",
+    "state": "Andaman and Nicobar Islands",
+    "region": "ISLANDS",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Neil Island, officially known as Shaheed Dweep (transl.",
+    "description": "Neil Island, officially known as Shaheed Dweep (transl. Martyr's Island), is an island of the Andaman Islands, located in Ritchie's Archipelago.  It belongs to the South Andaman administrative district, part of the Indian union territory of Andaman and Nicobar Islands. The island is located 36 km (22 mi) northeast from Port Blair.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Chennai",
+    "budgetLowPaise": 1950000,
+    "budgetMidPaise": 3100000,
+    "budgetComfortPaise": 5200000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Chennai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Natural Bridge coral arch low-tide walk",
+      "Bharatpur shallow coral bay",
+      "Laxmanpur limestone sunset point"
+    ],
+    "lat": 11.83,
+    "lng": 93.04,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Keshet_neal_island_india.jpg/1280px-Keshet_neal_island_india.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Keshet_neal_island_india.jpg",
+    "imageAttribution": "Dorhodor",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "neil-island",
+        "name": "Neil Island",
+        "category": "NATURE",
+        "description": "Island in the Andaman Islands of India.",
+        "defaultDurationMins": 90,
+        "lat": 11.83,
+        "lng": 93.04,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Neil_Island"
+      },
+      {
+        "slug": "sir-hugh-rose-island",
+        "name": "Sir Hugh Rose Island",
+        "category": "NATURE",
+        "description": "Island in India.",
+        "defaultDurationMins": 90,
+        "lat": 11.78447,
+        "lng": 93.08192,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sir_Hugh_Rose_Island"
+      },
+      {
+        "slug": "havelock-island",
+        "name": "Havelock Island",
+        "category": "NATURE",
+        "description": "Island of the Andaman Islands.",
+        "defaultDurationMins": 90,
+        "lat": 11.96,
+        "lng": 93,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Havelock_Island"
+      }
+    ]
+  },
+  {
+    "slug": "agatti-island",
+    "name": "Agatti Island",
+    "state": "Lakshadweep",
+    "region": "ISLANDS",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Agatti Island (Malayalam: [ɐɡɐt̪ːi]) is a 7.6 km long island, situated on a coral atoll called Agatti atoll in the Union Territory of Lakshadweep, India.",
+    "description": "Agatti Island (Malayalam: [ɐɡɐt̪ːi]) is a 7.6 km long island, situated on a coral atoll called Agatti atoll in the Union Territory of Lakshadweep, India. It is 459 km (285 mi) west of the city of Kochi.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Kochi",
+    "budgetLowPaise": 1950000,
+    "budgetMidPaise": 3100000,
+    "budgetComfortPaise": 5200000,
+    "budgetNotes": "Illustrative estimate for 3–4 nights (accommodation + intercity travel from Kochi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Turquoise coral lagoon swimming",
+      "Bangaram sandbank boat excursion",
+      "Reef snorkeling & kayaking"
+    ],
+    "lat": 10.85,
+    "lng": 72.19,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Agatti_Airstrip.jpg/1280px-Agatti_Airstrip.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Agatti_Airstrip.jpg",
+    "imageAttribution": "Julio",
+    "imageLicense": "CC BY-SA 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "kalpati",
+        "name": "Kalpati",
+        "category": "NATURE",
+        "description": "Island in Lakshadweep, India.",
+        "defaultDurationMins": 90,
+        "lat": 10.813,
+        "lng": 72.167,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kalpati"
+      },
+      {
+        "slug": "laccadive-islands",
+        "name": "Laccadive Islands",
+        "category": "NATURE",
+        "description": "Island subgroup in Lakshadweep, India.",
+        "defaultDurationMins": 90,
+        "lat": 11,
+        "lng": 72.5,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Laccadive_Islands"
+      },
+      {
+        "slug": "kavaratti",
+        "name": "Kavaratti",
+        "category": "NATURE",
+        "description": "Island capital of Lakshadweep, India.",
+        "defaultDurationMins": 90,
+        "lat": 10.57,
+        "lng": 72.64,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kavaratti"
+      },
+      {
+        "slug": "kadmat-island",
+        "name": "Kadmat Island",
+        "category": "NATURE",
+        "description": "Coral island of the Lakshadweep archipelago in India.",
+        "defaultDurationMins": 90,
+        "lat": 11.223,
+        "lng": 72.776,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kadmat_Island"
+      }
+    ]
+  }
+]

@@ -22,7 +22,7 @@ Routefolio separates the **Next.js Frontend & BFF Proxy** (Vercel Hobby) from th
 
 ## 4. Maps & Sandbox Travel Architecture
 - **Maps:** Client-side `MapLibre GL JS` + `OpenFreeMap` vector tiles display numbered stop pins (never labelled as verified driving routes); external navigation links open `Google Maps URLs`. Missing coordinates or tile failures fall back cleanly to tabular day lists.
-- **Discovery & Payments:** `Provider Adapter` serves 20 curated Indian destinations + simulated stays/flights/trains/buses (`SANDBOX`). Separate Booking FSM and Payment FSM transition atomically inside `prisma.$transaction` with `Idempotency-Key` and HMAC-signed simulated webhooks.
+- **Discovery & Payments:** `Provider Adapter` serves 100 curated Indian destinations (scalable to 500+) + clearly badged sandbox stays/flights/trains/buses (`isSandbox: true`). Separate Booking FSM and Payment FSM transition atomically inside `prisma.$transaction` with `Idempotency-Key` and HMAC-signed simulated webhooks.
 
 ## 5. Cold-Start Resilience
 Landing page triggers a silent `GET /api/bff/health` ping to wake Render Free (15m idle spin-down) and Neon Free (5m auto-suspend); user actions exceeding 2.5s surface a calm non-blocking waking message without losing form state.

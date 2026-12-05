@@ -1,0 +1,837 @@
+[
+  {
+    "slug": "gangtok",
+    "name": "Gangtok",
+    "state": "Sikkim",
+    "region": "NORTHEAST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "NATURE"
+    ],
+    "summary": "Gangtok (Sikkimese: [ɡaŋt̪ʰòk]) is the capital and the most populous city of the Indian state of Sikkim.",
+    "description": "Gangtok (Sikkimese: [ɡaŋt̪ʰòk]) is the capital and the most populous city of the Indian state of Sikkim. The seat of eponymous district, Gangtok is in the eastern Himalayan range, at an elevation of 1,650 m (5,410 ft). The city's population of 100,000 consists of the three Sikkimese ethnicities: the Bhutias, Lepchas, Indian Gorkhas as well as plainsmen from other states of India.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 3–4 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "MG Marg pedestrian promenade",
+      "Rumtek Monastery mountain drive",
+      "Tsomgo glacial lake excursion"
+    ],
+    "lat": 27.33,
+    "lng": 88.62,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Kangch-Goechala.jpg/1280px-Kangch-Goechala.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Kangch-Goechala.jpg",
+    "imageAttribution": "Ashinpt at enwiki",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "rumtek-monastery",
+        "name": "Rumtek Monastery",
+        "category": "SPIRITUAL",
+        "description": "Tibetan Buddhist gompa near Gangtok, Sikkim, India.",
+        "defaultDurationMins": 75,
+        "lat": 27.28861,
+        "lng": 88.56139,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Rumtek_Monastery"
+      },
+      {
+        "slug": "enchey-monastery",
+        "name": "Enchey Monastery",
+        "category": "SPIRITUAL",
+        "description": "Monastery in India.",
+        "defaultDurationMins": 75,
+        "lat": 27.33583,
+        "lng": 88.61917,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Enchey_Monastery"
+      },
+      {
+        "slug": "do-drul-chorten",
+        "name": "Do-drul Chorten",
+        "category": "SPIRITUAL",
+        "description": "Stupa in Gangtok, Sikkim, India.",
+        "defaultDurationMins": 75,
+        "lat": 27.326,
+        "lng": 88.6108,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Do-drul_Chorten"
+      },
+      {
+        "slug": "namgyal-institute-of-tibetology",
+        "name": "Namgyal Institute of Tibetology",
+        "category": "HERITAGE",
+        "description": "Tibet museum in Gangtok, Sikkim, India.",
+        "defaultDurationMins": 90,
+        "lat": 27.3159,
+        "lng": 88.6047,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Namgyal_Institute_of_Tibetology"
+      }
+    ]
+  },
+  {
+    "slug": "pelling",
+    "name": "Pelling",
+    "state": "Sikkim",
+    "region": "NORTHEAST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "NATURE"
+    ],
+    "summary": "Pelling (པད་གླིང་། ) is a hill station in ( རྒྱལ་ཤིང་རྫོང་།) Gyalshing district of Sikkim, India.",
+    "description": "Pelling (པད་གླིང་། ) is a hill station in ( རྒྱལ་ཤིང་རྫོང་།) Gyalshing district of Sikkim, India. Pelling is nestled at an altitude of 2,150 m (7,050 ft). The town is located at a distance of 10 km from Gyalshing city, the district headquarters and 131 km from Gangtok.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Pemayangtse monastery heritage tour",
+      "Rabdentse palace forest ruins",
+      "Kanchenjunga snow-wall sunrise"
+    ],
+    "lat": 27.18,
+    "lng": 88.14,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Sunrise_over_Kangchenjunga.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Sunrise_over_Kangchenjunga.jpg",
+    "imageAttribution": "Santanu Paul",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "varsey-rhododendron-sanctuary",
+        "name": "Varsey Rhododendron Sanctuary",
+        "category": "NATURE",
+        "description": "Wildlife protection area in India.",
+        "defaultDurationMins": 90,
+        "lat": 27.19417,
+        "lng": 88.11833,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Varsey_Rhododendron_Sanctuary"
+      },
+      {
+        "slug": "khecheopalri-lake",
+        "name": "Khecheopalri Lake",
+        "category": "NATURE",
+        "description": "Lake in West Sikkim, India.",
+        "defaultDurationMins": 90,
+        "lat": 27.35,
+        "lng": 88.1886,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Khecheopalri_Lake"
+      }
+    ]
+  },
+  {
+    "slug": "kaziranga",
+    "name": "Kaziranga National Park",
+    "state": "Assam",
+    "region": "NORTHEAST",
+    "category": "NATURE",
+    "secondaryCategories": [],
+    "summary": "Kaziranga National Park is a national park and World Heritage Site in the Golaghat, Sonitpur, Biswanath and Nagaon districts of the Indian state of Assam.",
+    "description": "Kaziranga National Park is a national park and World Heritage Site in the Golaghat, Sonitpur, Biswanath and Nagaon districts of the Indian state of Assam. Located on the edge of the Brahmaputra River, it encompasses dense tropical moist broadleaf forests interspersed with tall elephant grass and marshland surrounding numerous beels. This habitat hosts populations of the Indian rhinoceros, Asian elephant, wild water buffalo, swamp deer, tiger and fishing cat.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 1050000,
+    "budgetMidPaise": 1850000,
+    "budgetComfortPaise": 3400000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Central & Western Range jeep safaris",
+      "One-horned rhinoceros wetland viewing",
+      "Assam tea estate cultural stop"
+    ],
+    "lat": 26.66667,
+    "lng": 93.35,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Beauty_of_Kaziranga_National_Park.jpg/1280px-Beauty_of_Kaziranga_National_Park.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Beauty_of_Kaziranga_National_Park.jpg",
+    "imageAttribution": "Diganta Talukdar",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "kaziranga-central-precinct",
+        "name": "Kaziranga National Park Main Heritage & Viewpoint Area",
+        "category": "NATURE",
+        "description": "Kaziranga National Park is a national park and World Heritage Site in the Golaghat, Sonitpur, Biswanath and Nagaon districts of the Indian state of Assam.",
+        "defaultDurationMins": 120,
+        "lat": 26.66667,
+        "lng": 93.35,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beauty_of_Kaziranga_National_Park.jpg"
+      },
+      {
+        "slug": "nameri-national-park",
+        "name": "Nameri National Park",
+        "category": "NATURE",
+        "description": "National park in Assam, India.",
+        "defaultDurationMins": 90,
+        "lat": 27.01,
+        "lng": 92.79,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nameri_National_Park"
+      }
+    ]
+  },
+  {
+    "slug": "majuli",
+    "name": "Majuli",
+    "state": "Assam",
+    "region": "NORTHEAST",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "HERITAGE",
+      "SPIRITUAL"
+    ],
+    "summary": "Majuli (also spelled Majoli) is the largest river island in Assam, a state in Northeast India.",
+    "description": "Majuli (also spelled Majoli) is the largest river island in Assam, a state in Northeast India. It is bordered by the Brahmaputra River to the south and east, the Subansiri River to the west, and an anabranch of the Brahmaputra to the north.\nThe island is inhabited by members of the Mising, Deori, and Sonowal Kachari tribes, and serves as a hub of Assamese neo-Vaishnavite culture.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 800000,
+    "budgetMidPaise": 1400000,
+    "budgetComfortPaise": 2550000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Brahmaputra river ferry crossing",
+      "Vaishnavite Satra mask-making centers",
+      "Rural cycling across river wetlands"
+    ],
+    "lat": 27,
+    "lng": 94.21667,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Doriya_River_of_Majuli.jpg/1280px-Doriya_River_of_Majuli.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Doriya_River_of_Majuli.jpg",
+    "imageAttribution": "Dhrubazaan Photography",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "majuli-central-precinct",
+        "name": "Majuli Main Heritage & Viewpoint Area",
+        "category": "NATURE",
+        "description": "Majuli (also spelled Majoli) is the largest river island in Assam, a state in Northeast India.",
+        "defaultDurationMins": 120,
+        "lat": 27,
+        "lng": 94.21667,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doriya_River_of_Majuli.jpg"
+      },
+      {
+        "slug": "majuli-scenic-walk",
+        "name": "Majuli Scenic Trail & Local Precinct",
+        "category": "LANDMARK",
+        "description": "Primary walking circuit and local heritage zone in Majuli, Assam.",
+        "defaultDurationMins": 90,
+        "lat": 27,
+        "lng": 94.21667
+      }
+    ]
+  },
+  {
+    "slug": "shillong",
+    "name": "Shillong",
+    "state": "Meghalaya",
+    "region": "NORTHEAST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE",
+      "METRO"
+    ],
+    "summary": "Shillong (English: , Khasi: [ʃɨlːɔːŋ]), the capital of Meghalaya, India, is a hill station and the headquarters of the East Khasi Hills district.",
+    "description": "Shillong (English:  , Khasi: [ʃɨlːɔːŋ]), the capital of Meghalaya, India, is a hill station and the headquarters of the East Khasi Hills district. It is the 330th most populous city in India, with a population of 143,229 according to the 2011 census. The rolling hills around the town reminded the British of Scotland.",
+    "bestMonths": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Umiam Lake & Ward's Lake walks",
+      "Laitlum Canyons misty cliffs",
+      "Police Bazaar & Khasi music culture"
+    ],
+    "lat": 25.58222,
+    "lng": 91.89444,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Elephant_Falls_II%2C_Shillong.jpg/1280px-Elephant_Falls_II%2C_Shillong.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Elephant_Falls_II,_Shillong.jpg",
+    "imageAttribution": "Prasanta Kr Dutta",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "shillong-central-precinct",
+        "name": "Shillong Main Heritage & Viewpoint Area",
+        "category": "MOUNTAINS",
+        "description": "Shillong (English: , Khasi: [ʃɨlːɔːŋ]), the capital of Meghalaya, India, is a hill station and the headquarters of the East Khasi Hills district.",
+        "defaultDurationMins": 120,
+        "lat": 25.58222,
+        "lng": 91.89444,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephant_Falls_II,_Shillong.jpg"
+      },
+      {
+        "slug": "shillong-scenic-walk",
+        "name": "Shillong Scenic Trail & Local Precinct",
+        "category": "LANDMARK",
+        "description": "Primary walking circuit and local heritage zone in Shillong, Meghalaya.",
+        "defaultDurationMins": 90,
+        "lat": 25.58222,
+        "lng": 91.89444
+      }
+    ]
+  },
+  {
+    "slug": "cherrapunji",
+    "name": "Cherrapunji (Sohra)",
+    "state": "Meghalaya",
+    "region": "NORTHEAST",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "MOUNTAINS"
+    ],
+    "summary": "Cherrapunji ( ), also known as Sohra, is a sub-divisional town (Proposed District) in the East Khasi Hills district in the Indian state of Meghalaya.",
+    "description": "Cherrapunji ( ), also known as Sohra, is a sub-divisional town (Proposed District) in the East Khasi Hills district in the Indian state of Meghalaya. It was the traditional capital of ka hima Sohra (Khasi tribal kingdom).\nSohra has often been credited as being the wettest place on Earth, but currently, nearby Mawsynram holds that distinction.",
+    "bestMonths": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Nongriat double-decker living root bridge",
+      "Nohkalikai gorge waterfall views",
+      "Mawsmai limestone caves"
+    ],
+    "lat": 25.284,
+    "lng": 91.721,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Cherrapunji.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Cherrapunji.jpg",
+    "imageAttribution": "No machine-readable author provided. RMehra~commonswiki assumed (based on copyright claims).",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "nohkalikai-falls",
+        "name": "Nohkalikai Falls",
+        "category": "NATURE",
+        "description": "Waterfall in Meghalaya, India.",
+        "defaultDurationMins": 90,
+        "lat": 25.27556,
+        "lng": 91.68667,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nohkalikai_Falls"
+      },
+      {
+        "slug": "nohsngithiang-falls",
+        "name": "Nohsngithiang Falls",
+        "category": "NATURE",
+        "description": "Waterfall in Meghalaya, India.",
+        "defaultDurationMins": 90,
+        "lat": 25.243,
+        "lng": 91.743,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nohsngithiang_Falls"
+      },
+      {
+        "slug": "kynrem-falls",
+        "name": "Kynrem Falls",
+        "category": "NATURE",
+        "description": "Waterfall in Meghalaya, India.",
+        "defaultDurationMins": 90,
+        "lat": 25.227,
+        "lng": 91.716,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kynrem_Falls"
+      },
+      {
+        "slug": "umshiang-double-decker-root-bridge",
+        "name": "Umshiang Double-Decker Root Bridge",
+        "category": "LANDMARK",
+        "description": "Living root bridge in Meghalya, India.",
+        "defaultDurationMins": 75,
+        "lat": 25.25126,
+        "lng": 91.67195,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Umshiang_Double-Decker_Root_Bridge"
+      }
+    ]
+  },
+  {
+    "slug": "tawang",
+    "name": "Tawang",
+    "state": "Arunachal Pradesh",
+    "region": "NORTHEAST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "HERITAGE"
+    ],
+    "summary": "Tawang (Tibetan: རྟ་དབང་, Wylie: Rta-dbang) is a town and administrative headquarter of Tawang district in the Indian state of Arunachal Pradesh.",
+    "description": "Tawang (Tibetan: རྟ་དབང་, Wylie: Rta-dbang) is a town and administrative headquarter of Tawang district in the Indian state of Arunachal Pradesh. It lies on NH-13 section of Trans-Arunachal Highway. The town was once the headquarter of the Tawang Tract, which is now divided into the Tawang district and the West Kameng district.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Oct",
+      "Nov"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 5,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 1350000,
+    "budgetMidPaise": 2250000,
+    "budgetComfortPaise": 3900000,
+    "budgetNotes": "Illustrative estimate for 3–5 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Tawang Monastery hilltop complex",
+      "Sela Pass high-altitude glacial lakes",
+      "Nuranang Waterfall stop"
+    ],
+    "lat": 27.58833,
+    "lng": 91.86528,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_buddist_monastry.jpg/1280px-The_buddist_monastry.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:The_buddist_monastry.jpg",
+    "imageAttribution": "Kthatapalli",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "tawang-monastery",
+        "name": "Tawang Monastery",
+        "category": "SPIRITUAL",
+        "description": "Tibetan Buddhist monastery in Tawang, Arunachal Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 27.58639,
+        "lng": 91.8575,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tawang_Monastery"
+      },
+      {
+        "slug": "urgelling-monastery",
+        "name": "Urgelling Monastery",
+        "category": "SPIRITUAL",
+        "description": "Buddhist monastery in Arunachal Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 27.5883,
+        "lng": 91.8653,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Urgelling_Monastery"
+      },
+      {
+        "slug": "tsangyang-gyatso-peak",
+        "name": "Tsangyang Gyatso peak",
+        "category": "NATURE",
+        "description": "Geographic feature in Arunachal Pradesh.",
+        "defaultDurationMins": 90,
+        "lat": 27.58333,
+        "lng": 91.85,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tsangyang_Gyatso_peak"
+      }
+    ]
+  },
+  {
+    "slug": "ziro-valley",
+    "name": "Ziro Valley",
+    "state": "Arunachal Pradesh",
+    "region": "NORTHEAST",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "MOUNTAINS",
+      "HERITAGE"
+    ],
+    "summary": "Ziro is a town in and the district headquarters of the Lower Subansiri district of the Indian state of Arunachal Pradesh.",
+    "description": "Ziro is a town in and the district headquarters of the Lower Subansiri district of the Indian state of Arunachal Pradesh. The part of the town which is the centre of economic activities and where the administrative offices are located is called Hapoli, or locally known by the Apatanis as \"Hao-Polyang\". Ziro is home to the Apatani tribe.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 1350000,
+    "budgetMidPaise": 2250000,
+    "budgetComfortPaise": 3900000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Apatani terraced wet-rice valley walks",
+      "Talley Valley wildlife pine trails",
+      "Hong bamboo village crafts"
+    ],
+    "lat": 27.54167,
+    "lng": 93.81611,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/A_cross_section_of_luch_green_valley_of_Ziro.jpg/1280px-A_cross_section_of_luch_green_valley_of_Ziro.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:A_cross_section_of_luch_green_valley_of_Ziro.jpg",
+    "imageAttribution": "Arunachal2007",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "ziro-valley-central-precinct",
+        "name": "Ziro Valley Main Heritage & Viewpoint Area",
+        "category": "NATURE",
+        "description": "Ziro is a town in and the district headquarters of the Lower Subansiri district of the Indian state of Arunachal Pradesh.",
+        "defaultDurationMins": 120,
+        "lat": 27.54167,
+        "lng": 93.81611,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_cross_section_of_luch_green_valley_of_Ziro.jpg"
+      },
+      {
+        "slug": "talle-valley-wildlife-sanctuary",
+        "name": "Talle Valley Wildlife Sanctuary",
+        "category": "NATURE",
+        "description": "Protected area in Arunachal Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 27.54768,
+        "lng": 93.89755,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Talle_Valley_Wildlife_Sanctuary"
+      }
+    ]
+  },
+  {
+    "slug": "kohima",
+    "name": "Kohima",
+    "state": "Nagaland",
+    "region": "NORTHEAST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "HERITAGE",
+      "NATURE"
+    ],
+    "summary": "Kohima ( ; Tenyidie: Kewhira (IPA: [ˈkɛʍɪɻə])) is the capital of the North East Indian state of Nagaland.",
+    "description": "Kohima ( ; Tenyidie: Kewhira (IPA: [ˈkɛʍɪɻə])) is the capital of the North East Indian state of Nagaland. With a resident population of almost 100,000, it is the second largest city in the state. Kohima constitutes both a district and a municipality.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 1350000,
+    "budgetMidPaise": 2250000,
+    "budgetComfortPaise": 3900000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Dzukou Valley alpine lily trek",
+      "Khonoma Green Village heritage walk",
+      "Kohima War Cemetery memorial"
+    ],
+    "lat": 25.67,
+    "lng": 94.1,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Capital_Cultural_Hall.jpg/1280px-Capital_Cultural_Hall.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Capital_Cultural_Hall.jpg",
+    "imageAttribution": "The Anonymous Earthling",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "angami-baptist-church-council",
+        "name": "Angami Baptist Church Council",
+        "category": "SPIRITUAL",
+        "description": "Association in the Nagaland Baptist Church Council.",
+        "defaultDurationMins": 75,
+        "lat": 25.676,
+        "lng": 94.111,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Angami_Baptist_Church_Council"
+      },
+      {
+        "slug": "dzukou-valley",
+        "name": "Dzukou Valley",
+        "category": "NATURE",
+        "description": "Valley on the Nagaland–Manipur border, India.",
+        "defaultDurationMins": 90,
+        "lat": 25.55333,
+        "lng": 94.06706,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dzukou_Valley"
+      }
+    ]
+  },
+  {
+    "slug": "loktak-lake",
+    "name": "Loktak Lake",
+    "state": "Manipur",
+    "region": "NORTHEAST",
+    "category": "NATURE",
+    "secondaryCategories": [],
+    "summary": "Loktak Lake (Meitei: Loktak Pat) is the largest freshwater lake in Northeast India.",
+    "description": "Loktak Lake (Meitei: Loktak Pat) is the largest freshwater lake in Northeast India. It is a pulsating lake, with a surface area varying from 250 km2 to 500 km2 during the rainy season with a typical area of 287 km2. The lake is located at Moirang in Manipur state, India.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 1650000,
+    "budgetMidPaise": 2650000,
+    "budgetComfortPaise": 4500000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Keibul Lamjao floating phumdis park",
+      "Sendra Hilltop island panorama",
+      "INA Moirang historic museum"
+    ],
+    "lat": 24.55,
+    "lng": 93.78333,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/The_Loktak_Lake.jpg/1280px-The_Loktak_Lake.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:The_Loktak_Lake.jpg",
+    "imageAttribution": "Sudiptorana",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "keibul-lamjao-national-park",
+        "name": "Keibul Lamjao National Park",
+        "category": "NATURE",
+        "description": "National park in Manipur, India.",
+        "defaultDurationMins": 90,
+        "lat": 24.5,
+        "lng": 93.76667,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Keibul_Lamjao_National_Park"
+      },
+      {
+        "slug": "pumlenpat",
+        "name": "Pumlenpat",
+        "category": "NATURE",
+        "description": "Freshwater lake in Manipur.",
+        "defaultDurationMins": 90,
+        "lat": 24.42,
+        "lng": 93.87,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pumlenpat"
+      },
+      {
+        "slug": "thangjing-temple-moirang",
+        "name": "Thangjing Temple, Moirang",
+        "category": "SPIRITUAL",
+        "description": "Meitei temple in Manipur, India.",
+        "defaultDurationMins": 75,
+        "lat": 24.4975,
+        "lng": 93.7791,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Thangjing_Temple%2C_Moirang"
+      },
+      {
+        "slug": "loktak-folklore-museum",
+        "name": "Loktak Folklore Museum",
+        "category": "HERITAGE",
+        "description": "Folklore museum in Manipur.",
+        "defaultDurationMins": 90,
+        "lat": 24.51767,
+        "lng": 93.81375,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Loktak_Folklore_Museum"
+      }
+    ]
+  },
+  {
+    "slug": "agartala",
+    "name": "Agartala & Unakoti",
+    "state": "Tripura",
+    "region": "NORTHEAST",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "NATURE",
+      "SPIRITUAL"
+    ],
+    "summary": "Agartala (, Bengali: [ˈagɔɾˌtɔla] , Kok Borok: [aguli]) is the capital and the largest city of the Indian state of Tripura, situated on the banks of Haora/Saidra River, about 2 kilometres (1.2 mi) east of the border with",
+    "description": "Agartala (, Bengali: [ˈagɔɾˌtɔla] , Kok Borok: [aguli]) is the capital and the largest city of the Indian state of Tripura, situated on the banks of Haora/Saidra River, about 2 kilometres (1.2 mi) east of the border with Bangladesh and about 2,499 km (1,552 mi) from the national capital, New Delhi. According to 2022 AMC data, Agartala is the second most populous city after Guwahati in Northeast India. It is India's third international internet gateway and being developed under the Smart Cities M",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Kolkata",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Kolkata only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Ujjayanta Palace museum grounds",
+      "Neermahal water palace excursion",
+      "Sepahijala cloud sanctuary"
+    ],
+    "lat": 23.83139,
+    "lng": 91.28694,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg/1280px-Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg",
+    "imageAttribution": "Sharada Prasad CS",
+    "imageLicense": "CC BY 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "agartala-central-precinct",
+        "name": "Agartala & Unakoti Main Heritage & Viewpoint Area",
+        "category": "HERITAGE",
+        "description": "Agartala (, Bengali: [ˈagɔɾˌtɔla] , Kok Borok: [aguli]) is the capital and the largest city of the Indian state of Tripura, situated on the banks of Haora/Saidra River, about 2 kilometres (1.2 mi) east of the border with",
+        "defaultDurationMins": 120,
+        "lat": 23.83139,
+        "lng": 91.28694,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ujjayanta_palace_Tripura_State_Museum_Agartala_India.jpg"
+      },
+      {
+        "slug": "agartala-scenic-walk",
+        "name": "Agartala & Unakoti Scenic Trail & Local Precinct",
+        "category": "LANDMARK",
+        "description": "Primary walking circuit and local heritage zone in Agartala & Unakoti, Tripura.",
+        "defaultDurationMins": 90,
+        "lat": 23.83139,
+        "lng": 91.28694
+      }
+    ]
+  },
+  {
+    "slug": "aizawl",
+    "name": "Aizawl",
+    "state": "Mizoram",
+    "region": "NORTHEAST",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Aizawl (English: EYE-zawl; Mizo: [ˈaɪ̯.ˈzɔːl] ), formerly known as Aijal, is the capital city and the most populous city of Mizoram, India.",
+    "description": "Aizawl (English:   EYE-zawl; Mizo: [ˈaɪ̯.ˈzɔːl] ), formerly known as Aijal, is the capital city and the most populous city of Mizoram, India. It is also the third largest city in northeast India. It is situated atop a series of ridges, with an average elevation of around 1,132 metres (3,714 feet) above sea level.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Guwahati",
+    "budgetLowPaise": 1650000,
+    "budgetMidPaise": 2650000,
+    "budgetComfortPaise": 4500000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Guwahati only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Reiek Heritage Village & Tlang crest",
+      "Solomon's Temple marble grounds",
+      "Durtlang Hills evening ridge views"
+    ],
+    "lat": 23.733,
+    "lng": 92.718,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/DowntownAizawl.png/1280px-DowntownAizawl.png",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:DowntownAizawl.png",
+    "imageAttribution": "The Crazy Biker",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "mizoram-presbyterian-church-synod",
+        "name": "Mizoram Presbyterian Church Synod",
+        "category": "SPIRITUAL",
+        "description": "Largest Christian Denomination in Mizoram.",
+        "defaultDurationMins": 75,
+        "lat": 23.7203,
+        "lng": 92.7222,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mizoram_Presbyterian_Church_Synod"
+      },
+      {
+        "slug": "murlen-national-park",
+        "name": "Murlen National Park",
+        "category": "NATURE",
+        "description": "Indian national park.",
+        "defaultDurationMins": 90,
+        "lat": 23.61694,
+        "lng": 93.3,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Murlen_National_Park"
+      },
+      {
+        "slug": "tam-dil",
+        "name": "Tam Dil",
+        "category": "NATURE",
+        "description": "Lake in India in Aizawl, Mizoram.",
+        "defaultDurationMins": 90,
+        "lat": 23.7389,
+        "lng": 92.9528,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tam_Dil"
+      },
+      {
+        "slug": "solomon-s-temple-aizawl",
+        "name": "Solomon's Temple, Aizawl",
+        "category": "SPIRITUAL",
+        "description": "Church in Mizoram, India.",
+        "defaultDurationMins": 75,
+        "lat": 23.7479,
+        "lng": 92.6884,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Solomon's_Temple%2C_Aizawl"
+      }
+    ]
+  }
+]

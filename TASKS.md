@@ -14,8 +14,14 @@
 
 ## Milestone 1 — Repository, Frontend & Backend Foundations (`IN PROGRESS`)
 - [x] `M1.1` Git & GitHub repository (`routefolio`), root `.gitignore`, initial documentation commit, `main` and `develop` branches ready
-- [ ] `M1.2` *(In Progress — Planning Phase)* Next.js frontend scaffold inside `frontend/` (`TypeScript`, `App Router`, `Tailwind CSS`, `ESLint`, `src/`, `@/*` alias, approved `Bricolage Grotesque` & `Plus Jakarta Sans` fonts)
-- [ ] `M1.3` Express Modular Monolith backend scaffold inside `backend/`, Prisma schema (`*_paise`) & 20-destination seed data
+- [x] `M1.2` Next.js frontend scaffold inside `frontend/` (`TypeScript`, `App Router`, `Tailwind CSS`, `ESLint`, `src/`, `@/*` alias, approved `Bricolage Grotesque` & `Plus Jakarta Sans` local SIL OFL fonts, `DESIGN.md` tokens; verified lint, `tsc --noEmit`, build & dev server)
+- [x] `M1.3` Express + strict TypeScript backend setup inside `backend/` (`express`, `helmet`, `cors`, `dotenv`, `zod`, `tsx`), scripts & `.env.example`
+- [x] `M1.4` Modular frontend (`src/components`, `lib`, `types`, `api/bff`) and backend (`config`, `middlewares`, `shared`, 9 domain `modules`) folder structure
+- [x] `M1.5` `GET /api/v1/health` endpoint, centralized error handling (`AppError`, `404`, `ZodError`, malformed JSON) & startup security guard
+- [x] `M1.6` Neon PostgreSQL config, Prisma `7.10.1` (`@prisma/adapter-pg`), 21-table schema (`*_paise`), constraints, indexes & tracked initial migration (`20261205181500_init`) applied cleanly
+- [x] `M1.7` Expand catalog from 20 to 100 curated Indian destinations across 36 States/UTs (`curated_spots`: 308, verified Wikimedia Commons open-licensed photos & attributions, scalable regional shards)
+- [x] `M1.8` Deterministic sandbox hotel (`300`) & transport (`641`) inventory + idempotent `prisma/seed.ts` (verified across 2 consecutive runs with zero duplicates)
+- [ ] `M1.9` Frontend & backend shared utilities (`*_paise` INR formatter, health warmup check, error handling polish) *(Do not start until approved)*
 - [ ] **M2:** Next.js BFF cookie/CSRF/HMAC+nonce bridge, Google OAuth, isolated Demo OTP, RBAC & consent preferences
 - [ ] **M3:** Design system tokens, `Routefolio.` layout shell, landing page, `/destinations`, `/saved`, `/how-it-works`
 - [ ] **M4:** Quota-governed AI planner (Gemini -> Groq -> Deterministic), Budget-First recommendations & Copilot approval diff

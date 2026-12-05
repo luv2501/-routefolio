@@ -1,0 +1,1705 @@
+[
+  {
+    "slug": "srinagar",
+    "name": "Srinagar",
+    "state": "Jammu and Kashmir",
+    "region": "NORTH",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "MOUNTAINS",
+      "HERITAGE"
+    ],
+    "summary": "Srinagar is a city in Indian-administered Jammu and Kashmir in the disputed Kashmir region.",
+    "description": "Srinagar is a city in Indian-administered  Jammu and Kashmir in the disputed Kashmir region. It is the largest city and summer capital of Jammu and Kashmir, which is an Indian-administered union territory. It lies in the Kashmir Valley along the banks of the Jhelum River, and the shores of Dal Lake and Anchar Lakes, between the Hari Parbat and Shankaracharya hills.",
+    "bestMonths": [
+      "Apr",
+      "May",
+      "Jun",
+      "Sep",
+      "Oct"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 5,
+    "nearestHubCity": "Srinagar",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 3–5 nights (accommodation + intercity travel from Srinagar only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Shikara ride on Dal Lake",
+      "Mughal Gardens walk",
+      "Old City heritage craft tour"
+    ],
+    "lat": 34.09,
+    "lng": 74.79,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Red_and_Yellow_Tulips.JPG/1280px-Red_and_Yellow_Tulips.JPG",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Red_and_Yellow_Tulips.JPG",
+    "imageAttribution": "Abdars",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "roza-bal",
+        "name": "Roza Bal",
+        "category": "SPIRITUAL",
+        "description": "Shrine located in the Khanyar quarter in downtown area of Srinagar in Kashmir.",
+        "defaultDurationMins": 75,
+        "lat": 34.09417,
+        "lng": 74.81639,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Roza_Bal"
+      },
+      {
+        "slug": "jamia-masjid-srinagar",
+        "name": "Jamia Masjid, Srinagar",
+        "category": "SPIRITUAL",
+        "description": "Mosque in Srinagar, Kashmir.",
+        "defaultDurationMins": 75,
+        "lat": 34.09835,
+        "lng": 74.80918,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jamia_Masjid%2C_Srinagar"
+      },
+      {
+        "slug": "hari-parbat",
+        "name": "Hari Parbat",
+        "category": "NATURE",
+        "description": "Prominent hill in Srinagar, India.",
+        "defaultDurationMins": 90,
+        "lat": 34.10528,
+        "lng": 74.81611,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hari_Parbat"
+      }
+    ]
+  },
+  {
+    "slug": "gulmarg",
+    "name": "Gulmarg",
+    "state": "Jammu and Kashmir",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Gulmarg (also known as Gulmarag, lit. 'meadow of flowers' in Kashmiri) is a hill station and a notified area committee in Baramulla district of the Indian union territory of Jammu and Kashmir.",
+    "description": "Gulmarg (also known as Gulmarag, lit. 'meadow of flowers' in Kashmiri) is a hill station and a notified area committee in Baramulla district of the Indian union territory of Jammu and Kashmir. It is located in the Indian-administered part of Kashmir, close to the Line of Control that serves as the de facto border between India and Pakistan. It is in the Pir Panjal Range in the Western Himalayas within the boundaries of the Gulmarg Wildlife Sanctuary.",
+    "bestMonths": [
+      "Dec",
+      "Jan",
+      "Feb",
+      "Apr",
+      "May",
+      "Jun"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Srinagar",
+    "budgetLowPaise": 1300000,
+    "budgetMidPaise": 2300000,
+    "budgetComfortPaise": 4200000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Srinagar only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Gulmarg Gondola cable car",
+      "Alpine meadow walk",
+      "Winter snow activities"
+    ],
+    "lat": 34.05,
+    "lng": 74.38,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Ancient_Temple%2C_Gulmarg.jpg/1280px-Ancient_Temple%2C_Gulmarg.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Ancient_Temple,_Gulmarg.jpg",
+    "imageAttribution": "Anurag Kumar",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "khilanmarg",
+        "name": "Khilanmarg",
+        "category": "NATURE",
+        "description": "Small valley in Jammu and Kashmir, India.",
+        "defaultDurationMins": 90,
+        "lat": 34.048,
+        "lng": 74.385,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Khilanmarg"
+      },
+      {
+        "slug": "apharwat-peak",
+        "name": "Apharwat Peak",
+        "category": "NATURE",
+        "description": "Summit in Gulmarg, India.",
+        "defaultDurationMins": 90,
+        "lat": 33.99954,
+        "lng": 74.32552,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Apharwat_Peak"
+      },
+      {
+        "slug": "dal-lake",
+        "name": "Dal Lake",
+        "category": "NATURE",
+        "description": "Lake in Srinagar, India.",
+        "defaultDurationMins": 90,
+        "lat": 34.12,
+        "lng": 74.87,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dal_Lake"
+      },
+      {
+        "slug": "dachigam-national-park",
+        "name": "Dachigam National Park",
+        "category": "NATURE",
+        "description": "National park in Jammu and Kashmir.",
+        "defaultDurationMins": 90,
+        "lat": 34.13722,
+        "lng": 75.03778,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dachigam_National_Park"
+      }
+    ]
+  },
+  {
+    "slug": "pahalgam",
+    "name": "Pahalgam",
+    "state": "Jammu and Kashmir",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Pahalgam (Urdu pronunciation: [pɛɦɛlɡɑːm]) or Pahalgom (Kashmiri pronunciation: [pəhəlʲɡoːm]) is a town in Anantnag district of the Indian union territory of Jammu and Kashmir.",
+    "description": "Pahalgam (Urdu pronunciation: [pɛɦɛlɡɑːm]) or Pahalgom (Kashmiri pronunciation: [pəhəlʲɡoːm]) is a town in Anantnag district of the Indian union territory of Jammu and Kashmir. It is located on the banks of Lidder River at an altitude of 2,200 m (7,200 ft) in the Vale of Kashmir. Pahalgam is the headquarters of the Pahalgam tehsil, one of the eleven tehsils in Anantnag district.",
+    "bestMonths": [
+      "Apr",
+      "May",
+      "Jun",
+      "Sep",
+      "Oct"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Srinagar",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Srinagar only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Lidder River trail",
+      "Betaab Valley excursion",
+      "Baisaran meadow pony ride"
+    ],
+    "lat": 34.01,
+    "lng": 75.19,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/LiddarRiverJhelum.jpeg/1280px-LiddarRiverJhelum.jpeg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:LiddarRiverJhelum.jpeg",
+    "imageAttribution": "Wikimedia Commons Contributor (Public Domain)",
+    "imageLicense": "CC0",
+    "imageLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "amarnath-temple",
+        "name": "Amarnath Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu shrine in Kashmir, India.",
+        "defaultDurationMins": 75,
+        "lat": 34.2149,
+        "lng": 75.5008,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Amarnath_Temple"
+      },
+      {
+        "slug": "sonamarg",
+        "name": "Sonamarg",
+        "category": "NATURE",
+        "description": "Hill station in Jammu and Kashmir, India.",
+        "defaultDurationMins": 90,
+        "lat": 34.30146,
+        "lng": 75.29252,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sonamarg"
+      },
+      {
+        "slug": "tulian-lake",
+        "name": "Tulian Lake",
+        "category": "NATURE",
+        "description": "Lake in Jammu and Kashmir, India.",
+        "defaultDurationMins": 90,
+        "lat": 33.99,
+        "lng": 75.39,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tulian_Lake"
+      },
+      {
+        "slug": "sheshnag-lake",
+        "name": "Sheshnag Lake",
+        "category": "NATURE",
+        "description": "Lake in Jammu and Kashmir, India.",
+        "defaultDurationMins": 90,
+        "lat": 34.0937,
+        "lng": 75.49669,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sheshnag_Lake"
+      }
+    ]
+  },
+  {
+    "slug": "sonamarg",
+    "name": "Sonamarg",
+    "state": "Jammu and Kashmir",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Sonamarg or Sonmarg (Urdu pronunciation: [soːnɑːməɾɡ]), known as Sonamarag (Kashmiri pronunciation: [sɔnɨmarɨɡ]; lit. 'meadow of gold') in Kashmiri, is a hill station located in the Ganderbal District of Jammu and Kashmi",
+    "description": "Sonamarg or Sonmarg (Urdu pronunciation: [soːnɑːməɾɡ]), known as Sonamarag (Kashmiri pronunciation: [sɔnɨmarɨɡ]; lit. 'meadow of gold') in Kashmiri, is a hill station located in the Ganderbal District of Jammu and Kashmir, India in the disputed Kashmir region. It is located about 62 kilometers from Ganderbal Town and 80 kilometres (50 mi) northeast of the capital city, Srinagar.",
+    "bestMonths": [
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Srinagar",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Srinagar only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Thajiwas Glacier walk",
+      "Sindh River valley drive",
+      "Zoji La pass viewpoint"
+    ],
+    "lat": 34.30146,
+    "lng": 75.29252,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/A_view_from_Zoji_La.jpg/1280px-A_view_from_Zoji_La.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:A_view_from_Zoji_La.jpg",
+    "imageAttribution": "Wikimedia Commons Contributor (Public Domain)",
+    "imageLicense": "Public domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "sirbal-peak",
+        "name": "Sirbal Peak",
+        "category": "NATURE",
+        "description": "Mountain in Jammu and Kashmir, India.",
+        "defaultDurationMins": 90,
+        "lat": 34.31528,
+        "lng": 75.39556,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sirbal_Peak"
+      },
+      {
+        "slug": "amarnath-temple",
+        "name": "Amarnath Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu shrine in Kashmir, India.",
+        "defaultDurationMins": 75,
+        "lat": 34.2149,
+        "lng": 75.5008,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Amarnath_Temple"
+      },
+      {
+        "slug": "vishansar-lake",
+        "name": "Vishansar Lake",
+        "category": "NATURE",
+        "description": "Lake in Jammu and Kashmir, India.",
+        "defaultDurationMins": 90,
+        "lat": 34.38812,
+        "lng": 75.11875,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Vishansar_Lake"
+      },
+      {
+        "slug": "krishansar-lake",
+        "name": "Krishansar Lake",
+        "category": "NATURE",
+        "description": "Lake in Jammu and Kashmir, India.",
+        "defaultDurationMins": 90,
+        "lat": 34.39707,
+        "lng": 75.10045,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Krishansar_Lake"
+      }
+    ]
+  },
+  {
+    "slug": "leh",
+    "name": "Leh",
+    "state": "Ladakh",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "HERITAGE"
+    ],
+    "summary": "Leh (Ladakhi: སླེ་) is a city in Indian-administered Ladakh in the disputed Kashmir region.",
+    "description": "Leh (Ladakhi: སླེ་) is a city in Indian-administered Ladakh in the disputed Kashmir region. It is the largest city and the joint capital of Ladakh. Leh, located in the Leh district, has been the capital of Ladakh since the medieval period and was historically capital of the Kingdom of Ladakh.",
+    "bestMonths": [
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 5,
+    "nearestHubCity": "Leh",
+    "budgetLowPaise": 1650000,
+    "budgetMidPaise": 2650000,
+    "budgetComfortPaise": 4500000,
+    "budgetNotes": "Illustrative estimate for 3–5 nights (accommodation + intercity travel from Leh only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Leh Palace & Shanti Stupa sunset",
+      "Indus Valley monastery circuit",
+      "Hall of Fame museum"
+    ],
+    "lat": 34.15287,
+    "lng": 77.57726,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Leh_City_seen_from_Shanti_Stupa.JPG/1280px-Leh_City_seen_from_Shanti_Stupa.JPG",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Leh_City_seen_from_Shanti_Stupa.JPG",
+    "imageAttribution": "Anirvan Shukla",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "leh-palace",
+        "name": "Leh Palace",
+        "category": "HERITAGE",
+        "description": "Former royal palace in Ladakh.",
+        "defaultDurationMins": 90,
+        "lat": 34.16628,
+        "lng": 77.58639,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Leh_Palace"
+      },
+      {
+        "slug": "phyang-monastery",
+        "name": "Phyang Monastery",
+        "category": "SPIRITUAL",
+        "description": "Monastery in Ladakh, India.",
+        "defaultDurationMins": 75,
+        "lat": 34.18639,
+        "lng": 77.48944,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Phyang_Monastery"
+      },
+      {
+        "slug": "sankar-monastery",
+        "name": "Sankar Monastery",
+        "category": "SPIRITUAL",
+        "description": "Buddhist monastery in Ladakh, India.",
+        "defaultDurationMins": 75,
+        "lat": 34.17417,
+        "lng": 77.58528,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sankar_Monastery"
+      },
+      {
+        "slug": "namgyal-tsemo-monastery",
+        "name": "Namgyal Tsemo Monastery",
+        "category": "SPIRITUAL",
+        "description": "Buddhist monastery in Leh, Ladakh, India.",
+        "defaultDurationMins": 75,
+        "lat": 34.1675,
+        "lng": 77.59,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Namgyal_Tsemo_Monastery"
+      }
+    ]
+  },
+  {
+    "slug": "nubra-valley",
+    "name": "Nubra Valley",
+    "state": "Ladakh",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE",
+      "SPIRITUAL"
+    ],
+    "summary": "Nubra, also called Dumra, is a historical region of Ladakh, India in the Nubra district.",
+    "description": "Nubra, also called Dumra, is a historical region of Ladakh, India in the Nubra district. Its inhabited areas form a tri-armed valley cut by the Nubra and Shyok rivers. Its Tibetan name Dumra means \"valley of flowers\".",
+    "bestMonths": [
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Leh",
+    "budgetLowPaise": 1650000,
+    "budgetMidPaise": 2650000,
+    "budgetComfortPaise": 4500000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Leh only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Khardung La pass crossing",
+      "Hunder sand dunes walk",
+      "Diskit Monastery visit"
+    ],
+    "lat": 34.6,
+    "lng": 77.7,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/5_Nubra_valley.jpg/1280px-5_Nubra_valley.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:5_Nubra_valley.jpg",
+    "imageAttribution": "Addy6697",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "khardung-la",
+        "name": "Khardung La",
+        "category": "NATURE",
+        "description": "Mountain pass in Ladakh, India.",
+        "defaultDurationMins": 90,
+        "lat": 34.27833,
+        "lng": 77.60417,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Khardung_La"
+      },
+      {
+        "slug": "saser-la",
+        "name": "Saser La",
+        "category": "NATURE",
+        "description": "Mountain pass in Ladakh, India.",
+        "defaultDurationMins": 90,
+        "lat": 35.03333,
+        "lng": 77.73333,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Saser_La"
+      },
+      {
+        "slug": "diskit-monastery",
+        "name": "Diskit Monastery",
+        "category": "SPIRITUAL",
+        "description": "Buddhist monastery in Ladakh, India.",
+        "defaultDurationMins": 75,
+        "lat": 34.54111,
+        "lng": 77.56028,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Diskit_Monastery"
+      },
+      {
+        "slug": "hundur-monastery",
+        "name": "Hundur Monastery",
+        "category": "SPIRITUAL",
+        "description": "Buddhist monastery in Ladakh, India.",
+        "defaultDurationMins": 75,
+        "lat": 34.58285,
+        "lng": 77.45887,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hundur_Monastery"
+      }
+    ]
+  },
+  {
+    "slug": "pangong-tso",
+    "name": "Pangong Tso",
+    "state": "Ladakh",
+    "region": "NORTH",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "MOUNTAINS"
+    ],
+    "summary": "Pangong Tso or Pangong Lake is an endorheic lake spanning eastern Ladakh in India and Ngari Prefecture in Tibet.",
+    "description": "Pangong Tso or Pangong Lake is an endorheic lake spanning eastern Ladakh in India and Ngari Prefecture in Tibet. Situated at an elevation of 14,200 ft (4,300 m), it occupies an area of approximately 604 km2 (233 sq mi). It stretches for 134 km (83 mi) and is 5 km (3.1 mi) wide at its broadest point.",
+    "bestMonths": [
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Leh",
+    "budgetLowPaise": 1650000,
+    "budgetMidPaise": 2650000,
+    "budgetComfortPaise": 4500000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Leh only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Chang La high-pass drive",
+      "High-altitude lakeside photography",
+      "Stargazing camps"
+    ],
+    "lat": 33.71794,
+    "lng": 78.8968,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/ISS054-E-7809_-_View_of_Earth_%28cropped%29.jpg/1280px-ISS054-E-7809_-_View_of_Earth_%28cropped%29.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:ISS054-E-7809_-_View_of_Earth_(cropped).jpg",
+    "imageAttribution": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+    "imageLicense": "Public domain",
+    "imageLicenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "khurnak-fort",
+        "name": "Khurnak Fort",
+        "category": "HERITAGE",
+        "description": "Ruined fort in eastern Ladakh.",
+        "defaultDurationMins": 90,
+        "lat": 33.765,
+        "lng": 78.98889,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Khurnak_Fort"
+      },
+      {
+        "slug": "spanggur-tso",
+        "name": "Spanggur Tso",
+        "category": "NATURE",
+        "description": "Lake in Tibet, China.",
+        "defaultDurationMins": 90,
+        "lat": 33.53639,
+        "lng": 78.90889,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Spanggur_Tso"
+      }
+    ]
+  },
+  {
+    "slug": "manali",
+    "name": "Manali",
+    "state": "Himachal Pradesh",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Manali (Hindi: manālī, pronounced [mənaːliː]) is a resort town, near Kullu town in the Kullu district in the Indian state of Himachal Pradesh.",
+    "description": "Manali (Hindi: manālī, pronounced [mənaːliː]) is a resort town, near Kullu town in the Kullu district in the Indian state of Himachal Pradesh. It is situated at the northern end of the Kullu Valley, formed by the Beas River. The town is located in the Kullu district, approximately 270 kilometres (170 mi) north of the state capital of Shimla and 544 kilometres (338 mi) northeast of the national capital of New Delhi.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Oct",
+      "Dec"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 5,
+    "nearestHubCity": "Chandigarh",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 3–5 nights (accommodation + intercity travel from Chandigarh only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Solang Valley excursions",
+      "Hadimba Devi cedar forest walk",
+      "Old Manali riverside cafes"
+    ],
+    "lat": 32.24318,
+    "lng": 77.18925,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Peaceful_Beas_River_in_Manali.jpg/1280px-Peaceful_Beas_River_in_Manali.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Peaceful_Beas_River_in_Manali.jpg",
+    "imageAttribution": "Nidhi.1994",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "hidimba-devi-temple",
+        "name": "Hidimba Devi Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Himachal Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 32.24228,
+        "lng": 77.18737,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hidimba_Devi_Temple"
+      },
+      {
+        "slug": "manali-sanctuary",
+        "name": "Manali Sanctuary",
+        "category": "NATURE",
+        "description": "Wildlife sanctuary in Himachal Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 32.247,
+        "lng": 77.19,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Manali_Sanctuary"
+      },
+      {
+        "slug": "solang-valley",
+        "name": "Solang Valley",
+        "category": "NATURE",
+        "description": "Valley in Himachal Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 32.316,
+        "lng": 77.157,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Solang_Valley"
+      },
+      {
+        "slug": "bhrigu-lake",
+        "name": "Bhrigu Lake",
+        "category": "NATURE",
+        "description": "Lake in Himachal Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 32.29342,
+        "lng": 77.24249,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bhrigu_Lake"
+      }
+    ]
+  },
+  {
+    "slug": "shimla",
+    "name": "Shimla",
+    "state": "Himachal Pradesh",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Shimla is the summer capital and largest city of northern Indian state Himachal Pradesh.",
+    "description": "Shimla is the summer capital and largest city of northern Indian state Himachal Pradesh. It is the state's most developed city and its centre of commerce, culture and education. Formerly Simla, the city was built across seven spurs in the southwestern Himalayas during Company rule.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Oct",
+      "Dec"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Chandigarh",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Chandigarh only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "The Ridge & Mall Road promenade",
+      "Kalka-Shimla heritage toy train",
+      "Jakhoo Hill trek"
+    ],
+    "lat": 31.10333,
+    "lng": 77.17222,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Landscape_of_Shimla_%2C_Himachal_Pradesh.jpg/1280px-Landscape_of_Shimla_%2C_Himachal_Pradesh.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Landscape_of_Shimla_,_Himachal_Pradesh.jpg",
+    "imageAttribution": "Navneet Sharma",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "shimla-central-precinct",
+        "name": "Shimla Main Heritage & Viewpoint Area",
+        "category": "MOUNTAINS",
+        "description": "Shimla is the summer capital and largest city of northern Indian state Himachal Pradesh.",
+        "defaultDurationMins": 120,
+        "lat": 31.10333,
+        "lng": 77.17222,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Landscape_of_Shimla_,_Himachal_Pradesh.jpg"
+      },
+      {
+        "slug": "kufri-india",
+        "name": "Kufri, India",
+        "category": "NATURE",
+        "description": "Hill Station in Himachal Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 31.0979,
+        "lng": 77.2678,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kufri%2C_India"
+      }
+    ]
+  },
+  {
+    "slug": "dharamshala",
+    "name": "Dharamshala",
+    "state": "Himachal Pradesh",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "NATURE"
+    ],
+    "summary": "Dharamshala (, Hindi: [d̪ʱərmʃaːlaː]; also spelled Dharamsala) is a town in the Indian state of Himachal Pradesh.",
+    "description": "Dharamshala (, Hindi: [d̪ʱərmʃaːlaː]; also spelled Dharamsala) is a town in the Indian state of Himachal Pradesh. It serves as the winter capital of the state and the administrative headquarters of the Kangra district since 1855. Since 1960, the town has hosted the 14th Dalai Lama and the Tibetan government-in-exile.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "idealNightsMin": 3,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Chandigarh",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 3–4 nights (accommodation + intercity travel from Chandigarh only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "McLeod Ganj monastery walk",
+      "Triund ridge day hike",
+      "Kangra tea estate tour"
+    ],
+    "lat": 32.21528,
+    "lng": 76.31861,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Dharamshala_03_%28Cropped%29.jpg/1280px-Dharamshala_03_%28Cropped%29.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Dharamshala_03_(Cropped).jpg",
+    "imageAttribution": "Amit Phulera",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "namgyal-monastery",
+        "name": "Namgyal Monastery",
+        "category": "SPIRITUAL",
+        "description": "Tibetan Buddhist monastery in Dharamsala, Himachal Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 32.23252,
+        "lng": 76.32439,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Namgyal_Monastery"
+      },
+      {
+        "slug": "dal-lake-himachal-pradesh",
+        "name": "Dal Lake (Himachal Pradesh)",
+        "category": "NATURE",
+        "description": "Lake in Himachal Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 32.24715,
+        "lng": 76.31072,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dal_Lake_(Himachal_Pradesh)"
+      },
+      {
+        "slug": "mcleod-ganj",
+        "name": "McLeod Ganj",
+        "category": "NATURE",
+        "description": "Hill station and suburb in Himachal Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 32.23861,
+        "lng": 76.32361,
+        "sourceUrl": "https://en.wikipedia.org/wiki/McLeod_Ganj"
+      }
+    ]
+  },
+  {
+    "slug": "spiti-valley",
+    "name": "Spiti Valley",
+    "state": "Himachal Pradesh",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "NATURE"
+    ],
+    "summary": "Spiti (pronounced as piti in Bhoti language) is a high-altitude region of the Himalayas, located in the north-eastern part of the northern Indian state of Himachal Pradesh.",
+    "description": "Spiti (pronounced as piti in Bhoti language) is a high-altitude region of the Himalayas, located in the north-eastern part of the northern Indian state of Himachal Pradesh. The name \"Spiti\" means \"The middle land\", i.e. the land between Tibet in China and India.",
+    "bestMonths": [
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "idealNightsMin": 4,
+    "idealNightsMax": 7,
+    "nearestHubCity": "Chandigarh",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 4–7 nights (accommodation + intercity travel from Chandigarh only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Key Monastery heritage tour",
+      "High-altitude village circuit",
+      "Pin Valley wildlife spotting"
+    ],
+    "lat": 32.24694,
+    "lng": 78.05222,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg/1280px-Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg",
+    "imageAttribution": "Tagooty",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "spiti",
+        "name": "Spiti",
+        "category": "NATURE",
+        "description": "River valley in Himachal Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 32.24694,
+        "lng": 78.05222,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Spiti"
+      },
+      {
+        "slug": "key-monastery",
+        "name": "Key Monastery",
+        "category": "SPIRITUAL",
+        "description": "Tibetan Buddhist monastery in Spiti, Himachal Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 32.29778,
+        "lng": 78.01194,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Key_Monastery"
+      },
+      {
+        "slug": "tangyud-monastery",
+        "name": "Tangyud Monastery",
+        "category": "SPIRITUAL",
+        "description": "Tibetan Buddhist monastery near Hikkim, Himachal Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 32.23528,
+        "lng": 78.11111,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tangyud_Monastery"
+      },
+      {
+        "slug": "kibber-wildlife-sanctuary",
+        "name": "Kibber Wildlife Sanctuary",
+        "category": "NATURE",
+        "description": "Wildlife sanctuary in Himachal Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 32.2096,
+        "lng": 78.0765,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kibber_Wildlife_Sanctuary"
+      }
+    ]
+  },
+  {
+    "slug": "rishikesh",
+    "name": "Rishikesh",
+    "state": "Uttarakhand",
+    "region": "NORTH",
+    "category": "SPIRITUAL",
+    "secondaryCategories": [
+      "NATURE",
+      "MOUNTAINS"
+    ],
+    "summary": "Rishikesh or Hrishikesh is a municipal corporation and tehsil of the Dehradun district of the Indian state Uttarakhand.",
+    "description": "Rishikesh or Hrishikesh is a municipal corporation and tehsil of the Dehradun district of the Indian state Uttarakhand.  It is situated on the right bank of the Ganges river and is a pilgrimage town for Hindus associated with famous sages and yogis. There are numerous temples and ashrams built along the banks of the river.",
+    "bestMonths": [
+      "Feb",
+      "Mar",
+      "Apr",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Delhi",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Delhi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Ganga Aarti at Triveni Ghat",
+      "Ganges suspension bridge walk",
+      "Guided river rafting"
+    ],
+    "lat": 30.10833,
+    "lng": 78.29722,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Trayambakeshwar_Temple_VK.jpg/1280px-Trayambakeshwar_Temple_VK.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Trayambakeshwar_Temple_VK.jpg",
+    "imageAttribution": "VK1983",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "parmarth-niketan",
+        "name": "Parmarth Niketan",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Uttarakhand, India.",
+        "defaultDurationMins": 75,
+        "lat": 30.11923,
+        "lng": 78.31221,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Parmarth_Niketan"
+      },
+      {
+        "slug": "nilkanth-mahadev",
+        "name": "Nilkanth Mahadev",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple dedicated to Nilkanth.",
+        "defaultDurationMins": 75,
+        "lat": 30.0807,
+        "lng": 78.3409,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nilkanth_Mahadev"
+      },
+      {
+        "slug": "pashulok-barrage",
+        "name": "Pashulok Barrage",
+        "category": "NATURE",
+        "description": "Dam in Rishikesh.",
+        "defaultDurationMins": 90,
+        "lat": 30.07417,
+        "lng": 78.28833,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pashulok_Barrage"
+      },
+      {
+        "slug": "ram-jhula",
+        "name": "Ram Jhula",
+        "category": "LANDMARK",
+        "description": "Bridge in Rishikesh.",
+        "defaultDurationMins": 75,
+        "lat": 30.1233,
+        "lng": 78.3145,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ram_Jhula"
+      }
+    ]
+  },
+  {
+    "slug": "nainital",
+    "name": "Nainital",
+    "state": "Uttarakhand",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Nainital (Kumaoni: Naintāl; pronounced [nɛnːtaːl]), formerly anglicized as Naini Tal, is a town and headquarters of Nainital district of Kumaon division, Uttarakhand, India.",
+    "description": "Nainital (Kumaoni: Naintāl; pronounced [nɛnːtaːl]), formerly anglicized as Naini Tal, is a town and headquarters of Nainital district of Kumaon division, Uttarakhand, India. It is the judicial capital of Uttarakhand, the High Court of the state being located there and is the headquarters of an eponymous district. It also houses the Governor of Uttarakhand, who resides in the Raj Bhavan.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Oct",
+      "Nov"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Delhi",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Delhi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Boating on Naini Lake",
+      "Snow View Point cable car",
+      "Naina Peak trail"
+    ],
+    "lat": 29.39194,
+    "lng": 79.45417,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Nainital_metro.jpg/1280px-Nainital_metro.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Nainital_metro.jpg",
+    "imageAttribution": "Skalvanov",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "jim-corbett-national-park",
+        "name": "Jim Corbett National Park",
+        "category": "NATURE",
+        "description": "National park in India.",
+        "defaultDurationMins": 90,
+        "lat": 29.54861,
+        "lng": 78.93528,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jim_Corbett_National_Park"
+      },
+      {
+        "slug": "bhimtal-lake",
+        "name": "Bhimtal Lake",
+        "category": "NATURE",
+        "description": "Lake in Uttarakhand, India.",
+        "defaultDurationMins": 90,
+        "lat": 29.34306,
+        "lng": 79.55917,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bhimtal_Lake"
+      }
+    ]
+  },
+  {
+    "slug": "mussoorie",
+    "name": "Mussoorie",
+    "state": "Uttarakhand",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Mussoorie (Garhwali: [məsuːɾiː]) is a hill station and a municipal board in the Dehradun district of the Indian state of Uttarakhand.",
+    "description": "Mussoorie (Garhwali: [məsuːɾiː]) is a hill station and a municipal board in the Dehradun district of the Indian state of Uttarakhand. It is about 26 kilometres (16 mi) from the state Winter capital Dehradun and 289 km (180 mi) north of the national capital of New Delhi. The hill station is in the foothills of the Garhwal Himalayan range.",
+    "bestMonths": [
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Sep",
+      "Oct"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Delhi",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Delhi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Landour bakehouse & heritage walk",
+      "Camel's Back Road stroll",
+      "Kempty Falls excursion"
+    ],
+    "lat": 30.45,
+    "lng": 78.08,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Mussoorie_Snow_Over_Dehradun_%2814831297545%29.jpg/1280px-Mussoorie_Snow_Over_Dehradun_%2814831297545%29.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mussoorie_Snow_Over_Dehradun_(14831297545).jpg",
+    "imageAttribution": "Paul Hamilton",
+    "imageLicense": "CC BY-SA 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "robber-s-cave-india",
+        "name": "Robber's Cave, India",
+        "category": "HERITAGE",
+        "description": "Himalayan cave.",
+        "defaultDurationMins": 90,
+        "lat": 30.37541,
+        "lng": 78.05976,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Robber's_Cave%2C_India"
+      },
+      {
+        "slug": "kempty-falls",
+        "name": "Kempty Falls",
+        "category": "NATURE",
+        "description": "Waterfall in Ram Gaon, Uttarakhand, India.",
+        "defaultDurationMins": 90,
+        "lat": 30.48732,
+        "lng": 78.03621,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kempty_Falls"
+      },
+      {
+        "slug": "asan-barrage",
+        "name": "Asan Barrage",
+        "category": "NATURE",
+        "description": "Dam in Dakpathar, Uttarakhand.",
+        "defaultDurationMins": 90,
+        "lat": 30.43583,
+        "lng": 77.66556,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Asan_Barrage"
+      },
+      {
+        "slug": "doon-valley",
+        "name": "Doon Valley",
+        "category": "NATURE",
+        "description": "Valley in Mussoorie, Uttarakhand.",
+        "defaultDurationMins": 90,
+        "lat": 30.361,
+        "lng": 77.992,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Doon_Valley"
+      }
+    ]
+  },
+  {
+    "slug": "auli",
+    "name": "Auli",
+    "state": "Uttarakhand",
+    "region": "NORTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Auli is in Chamoli district in the Himalayan mountains of Uttarakhand, India.",
+    "description": "Auli is in Chamoli district in the Himalayan mountains of Uttarakhand, India. Auli, also known as Auli Bugyal, in Garhwali, which means \"meadow\", is located at an elevation of 2,800 metres (9,200 ft) above sea level. Between June and October, the valley has one of the highest numbers of flower species found anywhere in the world, with 520 species of high-altitude plants, 498 of which are flowering plants with significant populations of endangered species.",
+    "bestMonths": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "May",
+      "Jun",
+      "Dec"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Delhi",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Delhi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Joshimath-Auli ropeway ride",
+      "Gorson Bugyal alpine trek",
+      "Nanda Devi panoramic views"
+    ],
+    "lat": 30.52892,
+    "lng": 79.57026,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Auli_Himalayas.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Auli_Himalayas.jpg",
+    "imageAttribution": "Vaibhav 369",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "auli-india",
+        "name": "Auli, India",
+        "category": "NATURE",
+        "description": "Hill station in Uttarakhand, India.",
+        "defaultDurationMins": 90,
+        "lat": 30.52892,
+        "lng": 79.57026,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Auli%2C_India"
+      },
+      {
+        "slug": "jyotir-math",
+        "name": "Jyotir Math",
+        "category": "SPIRITUAL",
+        "description": "Hindu Temple in Uttarakhand, India.",
+        "defaultDurationMins": 75,
+        "lat": 30.55537,
+        "lng": 79.56067,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jyotir_Math"
+      }
+    ]
+  },
+  {
+    "slug": "jim-corbett",
+    "name": "Jim Corbett National Park",
+    "state": "Uttarakhand",
+    "region": "NORTH",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "MOUNTAINS"
+    ],
+    "summary": "Jim Corbett National Park is a national park in the Nainital district of the state of Uttarakhand, India.",
+    "description": "Jim Corbett National Park is a national park in the Nainital district of the state of Uttarakhand, India. It was established in 1936 as the country's first national park and is named in honour of Jim Corbett, who had played a leading role in its establishment. It was the first to come under the Project Tiger initiative and encompasses an area of 520.8 km2 (201.1 sq mi) consisting of hills, riverine belts, marshy depressions, grasslands and a large lake at an elevation range of 400–1,220 m (1,300",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Delhi",
+    "budgetLowPaise": 1050000,
+    "budgetMidPaise": 1850000,
+    "budgetComfortPaise": 3400000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Delhi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Regulated forest safari zones",
+      "Kosi River birding walk",
+      "Corbett Museum visit"
+    ],
+    "lat": 29.54861,
+    "lng": 78.93528,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Bengal-Tiger_Corbett_Uttarakhand_Dec-2013.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Bengal-Tiger_Corbett_Uttarakhand_Dec-2013.jpg",
+    "imageAttribution": "Soumyajit Nandy",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "jim-corbett-central-precinct",
+        "name": "Jim Corbett National Park Main Heritage & Viewpoint Area",
+        "category": "NATURE",
+        "description": "Jim Corbett National Park is a national park in the Nainital district of the state of Uttarakhand, India.",
+        "defaultDurationMins": 120,
+        "lat": 29.54861,
+        "lng": 78.93528,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bengal-Tiger_Corbett_Uttarakhand_Dec-2013.jpg"
+      },
+      {
+        "slug": "jim-corbett-scenic-walk",
+        "name": "Jim Corbett National Park Scenic Trail & Local Precinct",
+        "category": "LANDMARK",
+        "description": "Primary walking circuit and local heritage zone in Jim Corbett National Park, Uttarakhand.",
+        "defaultDurationMins": 90,
+        "lat": 29.54861,
+        "lng": 78.93528
+      }
+    ]
+  },
+  {
+    "slug": "amritsar",
+    "name": "Amritsar",
+    "state": "Punjab",
+    "region": "NORTH",
+    "category": "SPIRITUAL",
+    "secondaryCategories": [
+      "HERITAGE",
+      "METRO"
+    ],
+    "summary": "Amritsar, also known as Ambarsar, is the second-largest city in the Indian state of Punjab, after Ludhiana.",
+    "description": "Amritsar, also known as Ambarsar, is the second-largest city in the Indian state of Punjab, after Ludhiana. Located in the Majha region, it is a major cultural, transportation and economic centre. The city is the administrative headquarters of the Amritsar district.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Delhi",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Delhi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Golden Temple visit",
+      "Jallianwala Bagh memorial",
+      "Partition Museum tour"
+    ],
+    "lat": 31.64,
+    "lng": 74.86,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Golden_Temple_Amritsar_Gurudwara_%28cropped%29.jpg/1280px-Golden_Temple_Amritsar_Gurudwara_%28cropped%29.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Golden_Temple_Amritsar_Gurudwara_(cropped).jpg",
+    "imageAttribution": "Shubhashish",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "jallianwala-bagh",
+        "name": "Jallianwala Bagh",
+        "category": "HERITAGE",
+        "description": "Garden and memorial in Punjab, India.",
+        "defaultDurationMins": 90,
+        "lat": 31.62052,
+        "lng": 74.88057,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jallianwala_Bagh"
+      },
+      {
+        "slug": "gurdwara-baba-atal",
+        "name": "Gurdwara Baba Atal",
+        "category": "SPIRITUAL",
+        "description": "Sikh temple in Amritsar, India.",
+        "defaultDurationMins": 75,
+        "lat": 31.61722,
+        "lng": 74.87722,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Gurdwara_Baba_Atal"
+      },
+      {
+        "slug": "golden-temple",
+        "name": "Golden Temple",
+        "category": "SPIRITUAL",
+        "description": "Sikh religious site in Punjab, India.",
+        "defaultDurationMins": 75,
+        "lat": 31.62,
+        "lng": 74.87639,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Golden_Temple"
+      }
+    ]
+  },
+  {
+    "slug": "kurukshetra",
+    "name": "Kurukshetra",
+    "state": "Haryana",
+    "region": "NORTH",
+    "category": "SPIRITUAL",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Kurukshetra (Hindi: kurukṣetra, pronounced [kʊrʊkʃeːtɾə]) is a historical region in India, also known as Dharmakshetra (\"Realm of duty\") and as the \"Land of the Bhagavad Gita\".",
+    "description": "Kurukshetra (Hindi: kurukṣetra, pronounced [kʊrʊkʃeːtɾə]) is a historical region in India, also known as Dharmakshetra (\"Realm of duty\") and as the \"Land of the Bhagavad Gita\". It also refers to the city Kurukshetra, situated in the area and administrative headquarters of Kurukshetra district in the Indian state of Haryana.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Delhi",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Delhi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Brahma Sarovar promenade",
+      "Jyotisar heritage complex",
+      "Sri Krishna Museum"
+    ],
+    "lat": 29.96572,
+    "lng": 76.83701,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Kurukshetra_junction_kkde.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Kurukshetra_junction_kkde.jpg",
+    "imageAttribution": "Sid Sharma5911",
+    "imageLicense": "CC BY 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "brahma-sarovar",
+        "name": "Brahma Sarovar",
+        "category": "NATURE",
+        "description": "Lake in India in Kurukshetra, Haryana.",
+        "defaultDurationMins": 90,
+        "lat": 29.96,
+        "lng": 76.83,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Brahma_Sarovar"
+      },
+      {
+        "slug": "sthaneshwar-mahadev-temple",
+        "name": "Sthaneshwar Mahadev Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Haryana, India.",
+        "defaultDurationMins": 75,
+        "lat": 29.981,
+        "lng": 76.828,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sthaneshwar_Mahadev_Temple"
+      },
+      {
+        "slug": "sannihit-sarovar",
+        "name": "Sannihit Sarovar",
+        "category": "NATURE",
+        "description": "Lake in India in Kurukshetra, Haryana.",
+        "defaultDurationMins": 90,
+        "lat": 29.96667,
+        "lng": 76.83583,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sannihit_Sarovar"
+      }
+    ]
+  },
+  {
+    "slug": "chandigarh",
+    "name": "Chandigarh",
+    "state": "Chandigarh",
+    "region": "NORTH",
+    "category": "METRO",
+    "secondaryCategories": [
+      "NATURE",
+      "HERITAGE"
+    ],
+    "summary": "Chandigarh is a city and union territory in northwestern India, serving as a shared capital for the states of Punjab and Haryana.",
+    "description": "Chandigarh is a city and union territory in northwestern India, serving as a shared capital for the states of Punjab and Haryana. Situated near the foothills of the Shivalik range of Himalayas, it borders Haryana to the east and Punjab in the remaining directions. Chandigarh constitutes the bulk of the Chandigarh Capital Region or Greater Chandigarh, which also includes the adjacent satellite cities of Panchkula in Haryana and Mohali in Punjab.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Chandigarh",
+    "budgetLowPaise": 850000,
+    "budgetMidPaise": 1500000,
+    "budgetComfortPaise": 2800000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Chandigarh only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Rock Garden sculpture walk",
+      "Sukhna Lake morning promenade",
+      "Capitol Complex architecture tour"
+    ],
+    "lat": 30.7333,
+    "lng": 76.7797,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Open_Hand_monument%2C_Chandigarh.jpg/1280px-Open_Hand_monument%2C_Chandigarh.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Open_Hand_monument,_Chandigarh.jpg",
+    "imageAttribution": "Raakesh Blokhra",
+    "imageLicense": "CC BY-SA 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "chandigarh-central-precinct",
+        "name": "Chandigarh Main Heritage & Viewpoint Area",
+        "category": "METRO",
+        "description": "Chandigarh is a city and union territory in northwestern India, serving as a shared capital for the states of Punjab and Haryana.",
+        "defaultDurationMins": 120,
+        "lat": 30.7333,
+        "lng": 76.7797,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Open_Hand_monument,_Chandigarh.jpg"
+      },
+      {
+        "slug": "sukhna-lake",
+        "name": "Sukhna Lake",
+        "category": "NATURE",
+        "description": "Reservoir in Chandigarh, India.",
+        "defaultDurationMins": 90,
+        "lat": 30.73333,
+        "lng": 76.81667,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sukhna_Lake"
+      }
+    ]
+  },
+  {
+    "slug": "new-delhi",
+    "name": "New Delhi",
+    "state": "Delhi",
+    "region": "NORTH",
+    "category": "METRO",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "New Delhi is the capital and a city of India and a part of the National Capital Territory of Delhi (NCT).",
+    "description": "New Delhi is the capital and a city of India and a part of the National Capital Territory of Delhi (NCT). New Delhi is the seat of all three branches of the Government of India, hosting the Rashtrapati Bhavan (Presidential Palace), Sansad Bhavan (Parliament House), and the Supreme Court. New Delhi is a municipality within the NCT, administered by the New Delhi Municipal Council (NDMC), which covers mostly Lutyens' Delhi and a few adjacent areas.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Delhi",
+    "budgetLowPaise": 850000,
+    "budgetMidPaise": 1500000,
+    "budgetComfortPaise": 2800000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Delhi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Humayun's Tomb & Qutub Minar circuit",
+      "Old Delhi heritage food walk",
+      "Lodhi Art District & Gardens"
+    ],
+    "lat": 28.6139,
+    "lng": 77.2089,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Forecourt%2C_Rashtrapati_Bhavan_-_1.jpg/1280px-Forecourt%2C_Rashtrapati_Bhavan_-_1.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Forecourt,_Rashtrapati_Bhavan_-_1.jpg",
+    "imageAttribution": "Ronakshah1990",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "raisina-hill",
+        "name": "Raisina Hill",
+        "category": "NATURE",
+        "description": "Area of New Delhi, India.",
+        "defaultDurationMins": 90,
+        "lat": 28.614,
+        "lng": 77.205,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Raisina_Hill"
+      },
+      {
+        "slug": "secretariat-building-new-delhi",
+        "name": "Secretariat Building, New Delhi",
+        "category": "NATURE",
+        "description": "Building on Raisina Hill, New Delhi, India which housed the Cabinet Secretariat.",
+        "defaultDurationMins": 90,
+        "lat": 28.615,
+        "lng": 77.20583,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Secretariat_Building%2C_New_Delhi"
+      },
+      {
+        "slug": "hanuman-temple-connaught-place",
+        "name": "Hanuman Temple, Connaught Place",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Delhi, India.",
+        "defaultDurationMins": 75,
+        "lat": 28.63,
+        "lng": 77.215,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Hanuman_Temple%2C_Connaught_Place"
+      },
+      {
+        "slug": "deer-park-delhi",
+        "name": "Deer Park, Delhi",
+        "category": "NATURE",
+        "description": "Public park in South Delhi, Delhi.",
+        "defaultDurationMins": 90,
+        "lat": 28.5566,
+        "lng": 77.1959,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Deer_Park%2C_Delhi"
+      }
+    ]
+  },
+  {
+    "slug": "agra",
+    "name": "Agra",
+    "state": "Uttar Pradesh",
+    "region": "NORTH",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "SPIRITUAL"
+    ],
+    "summary": "Agra (; Hindi: Āgarā, pronounced [ˈaːɡɾaː] ) is a city on the banks of the Yamuna river in the Indian state of Uttar Pradesh.",
+    "description": "Agra (; Hindi: Āgarā, pronounced [ˈaːɡɾaː] ) is a city on the banks of the Yamuna river in the Indian state of Uttar Pradesh. It is a part of Western Uttar Pradesh, about 230 kilometres (140 mi) south-east of the national capital Delhi and 330 km west of the state capital Lucknow. It is also part of the Braj region.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Delhi",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Delhi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Taj Mahal sunrise visit",
+      "Agra Fort Mughal architecture walk",
+      "Fatehpur Sikri excursion"
+    ],
+    "lat": 27.18,
+    "lng": 78.02,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Taj_Mahal%2C_Agra%2C_India.jpg/1280px-Taj_Mahal%2C_Agra%2C_India.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India.jpg",
+    "imageAttribution": "Yann ( talk )",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "taj-mahal",
+        "name": "Taj Mahal",
+        "category": "HERITAGE",
+        "description": "Marble mausoleum in Agra, India.",
+        "defaultDurationMins": 90,
+        "lat": 27.175,
+        "lng": 78.0419,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Taj_Mahal"
+      },
+      {
+        "slug": "agra-fort",
+        "name": "Agra Fort",
+        "category": "HERITAGE",
+        "description": "Historical Mughal fort in India.",
+        "defaultDurationMins": 90,
+        "lat": 27.17954,
+        "lng": 78.0211,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Agra_Fort"
+      },
+      {
+        "slug": "shah-jahani-mahal",
+        "name": "Shah Jahani Mahal",
+        "category": "HERITAGE",
+        "description": "Historic site in Uttar Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 27.17876,
+        "lng": 78.02314,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shah_Jahani_Mahal"
+      },
+      {
+        "slug": "aram-bagh-agra",
+        "name": "Aram Bagh, Agra",
+        "category": "NATURE",
+        "description": "16th century Mughal garden in Agra, India.",
+        "defaultDurationMins": 90,
+        "lat": 27.20565,
+        "lng": 78.03775,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Aram_Bagh%2C_Agra"
+      }
+    ]
+  },
+  {
+    "slug": "varanasi",
+    "name": "Varanasi",
+    "state": "Uttar Pradesh",
+    "region": "NORTH",
+    "category": "SPIRITUAL",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Varanasi (Hindi pronunciation: [ʋaːˈɾaːɳəsi], also Benares, Banaras Hindustani pronunciation: [bəˈnaːɾəs]), or Kashi, is a city on the Ganges river in northern India that has a central place in the traditions of pilgrima",
+    "description": "Varanasi (Hindi pronunciation: [ʋaːˈɾaːɳəsi], also Benares, Banaras Hindustani pronunciation: [bəˈnaːɾəs]), or Kashi, is a city on the Ganges river in northern India that has a central place in the traditions of pilgrimage, death, and mourning in the Hindu world. The city also has a syncretic tradition of Islamic artisanship that underpins its religious tourism. Located in the middle-Ganges valley in the southeastern part of the state of Uttar Pradesh, Varanasi lies on the left bank of the river",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Varanasi",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Varanasi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Morning boat ride along the Ghats",
+      "Dashashwamedh evening Ganga Aarti",
+      "Sarnath Buddhist ruins"
+    ],
+    "lat": 25.31889,
+    "lng": 83.01278,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Varanasi%2C_India%2C_Ghats%2C_Cremation_ceremony_in_progress.jpg/1280px-Varanasi%2C_India%2C_Ghats%2C_Cremation_ceremony_in_progress.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Varanasi,_India,_Ghats,_Cremation_ceremony_in_progress.jpg",
+    "imageAttribution": "Vyacheslav Argenberg",
+    "imageLicense": "CC BY 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "kashi-vishwanath-temple",
+        "name": "Kashi Vishwanath Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Varanasi, Uttar Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 25.31077,
+        "lng": 83.01061,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kashi_Vishwanath_Temple"
+      },
+      {
+        "slug": "vishalakshi-temple",
+        "name": "Vishalakshi Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu goddess temple in Varanasi, India.",
+        "defaultDurationMins": 75,
+        "lat": 25.30889,
+        "lng": 83.01083,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Vishalakshi_Temple"
+      },
+      {
+        "slug": "dhamek-stupa",
+        "name": "Dhamek Stupa",
+        "category": "SPIRITUAL",
+        "description": "Post Gupta-era stupa at Sarnath, Uttar Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 25.3808,
+        "lng": 83.0245,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Dhamek_Stupa"
+      },
+      {
+        "slug": "shri-guru-ravidas-janam-asthan",
+        "name": "Shri Guru Ravidas Janam Asthan",
+        "category": "SPIRITUAL",
+        "description": "Indian shrine for Ravidassis.",
+        "defaultDurationMins": 75,
+        "lat": 25.25657,
+        "lng": 82.99876,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shri_Guru_Ravidas_Janam_Asthan"
+      }
+    ]
+  },
+  {
+    "slug": "lucknow",
+    "name": "Lucknow",
+    "state": "Uttar Pradesh",
+    "region": "NORTH",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "METRO"
+    ],
+    "summary": "Lucknow (/ˈlʌknaʊ/ LUK-now; Hindi: Lakhnaū, pronounced [ˈləkʰnə.uː] ) is a metropolis and the second largest city of the Indian state of Uttar Pradesh where it serves as the capital and the administrative headquarters of",
+    "description": "Lucknow (/ˈlʌknaʊ/  LUK-now; Hindi: Lakhnaū, pronounced [ˈləkʰnə.uː] ) is a metropolis and the second largest city of the Indian state of Uttar Pradesh where it serves as the capital and the administrative headquarters of the eponymous district and division. The city had a population of 2.8 million according to the 2011 census, making it the eleventh most populous city and the twelfth-most populous urban agglomeration of India. It is an important centre of education, commerce, aerospace, finance",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Lucknow",
+    "budgetLowPaise": 850000,
+    "budgetMidPaise": 1500000,
+    "budgetComfortPaise": 2800000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Lucknow only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Bara Imambara & Rumi Darwaza",
+      "Hazratganj architectural stroll",
+      "Awadhi culinary heritage trail"
+    ],
+    "lat": 26.85,
+    "lng": 80.95,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Harzratganj_Market%2C_Lucknow.jpg/1280px-Harzratganj_Market%2C_Lucknow.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Harzratganj_Market,_Lucknow.jpg",
+    "imageAttribution": "Mohit",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "nawabganj-bird-sanctuary",
+        "name": "Nawabganj Bird Sanctuary",
+        "category": "NATURE",
+        "description": "Nature reserve in Uttar Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.61919,
+        "lng": 80.65312,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nawabganj_Bird_Sanctuary"
+      },
+      {
+        "slug": "ganges-barrage",
+        "name": "Ganges Barrage",
+        "category": "NATURE",
+        "description": "Dam in Kanpur, India.",
+        "defaultDurationMins": 90,
+        "lat": 26.5099,
+        "lng": 80.3186,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ganges_Barrage"
+      }
+    ]
+  }
+]

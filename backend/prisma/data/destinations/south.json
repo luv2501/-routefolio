@@ -1,0 +1,1657 @@
+[
+  {
+    "slug": "munnar",
+    "name": "Munnar",
+    "state": "Kerala",
+    "region": "SOUTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Munnar (Malayalam pronunciation: [muːn̪ːɐːr]) is a town located in the Idukki district of the southwestern Indian state of Kerala.",
+    "description": "Munnar (Malayalam pronunciation: [muːn̪ːɐːr]) is a town located in the Idukki district of the southwestern Indian state of Kerala. Munnar is situated at around 1,600 metres (5,200 ft) above mean sea level, in the Western Ghats mountain range. This ancient plantation settlement, dominated by its tea industry, is also a growing modern hill station.",
+    "bestMonths": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Kochi",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Kochi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "High-altitude tea estate trails",
+      "Eravikulam Nilgiri tahr reserve",
+      "Top Station cloud viewpoints"
+    ],
+    "lat": 10.08917,
+    "lng": 77.05972,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/View_of_Munnar_Tea_Plantation.jpg/1280px-View_of_Munnar_Tea_Plantation.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:View_of_Munnar_Tea_Plantation.jpg",
+    "imageAttribution": "Shameemadhikarath",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "mattupetty-dam",
+        "name": "Mattupetty Dam",
+        "category": "NATURE",
+        "description": "Dam in the mountains of Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 10.106,
+        "lng": 77.124,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mattupetty_Dam"
+      },
+      {
+        "slug": "kurinjimala-sanctuary",
+        "name": "Kurinjimala Sanctuary",
+        "category": "NATURE",
+        "description": "Wildlife habitat.",
+        "defaultDurationMins": 90,
+        "lat": 10.23,
+        "lng": 77.27,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kurinjimala_Sanctuary"
+      },
+      {
+        "slug": "lakkom-falls",
+        "name": "Lakkom Falls",
+        "category": "NATURE",
+        "description": "Waterfall in Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 10.18889,
+        "lng": 77.11111,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Lakkom_Falls"
+      }
+    ]
+  },
+  {
+    "slug": "alleppey",
+    "name": "Alleppey (Alappuzha)",
+    "state": "Kerala",
+    "region": "SOUTH",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "BEACHES"
+    ],
+    "summary": "Alappuzha (Malayalam: [aːlɐpːuɻɐ] ) or Alleppey is a city and municipality on the Laccadive Sea in the southern Indian state of Kerala.",
+    "description": "Alappuzha (Malayalam: [aːlɐpːuɻɐ] ) or Alleppey is a city and municipality on the Laccadive Sea in the southern Indian state of Kerala. It is the headquarters of Alappuzha district, located about 62 km (39 mi) south of the commercial city of Kochi and 152 km (94.4 mi) northwest of the state capital Thiruvananthapuram. As per the 2011 Indian census, Alappuzha has a population of 240,991 people, and a population density of 3,675/km2 (9,520/sq mi).",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Kochi",
+    "budgetLowPaise": 1050000,
+    "budgetMidPaise": 1850000,
+    "budgetComfortPaise": 3400000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Kochi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Kuttanad backwater canal cruise",
+      "Vembanad Lake sunrise",
+      "Marari coastal village shoreline"
+    ],
+    "lat": 9.49,
+    "lng": 76.33,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Alappuzha_Boat_Beauty_W.jpg/1280px-Alappuzha_Boat_Beauty_W.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Alappuzha_Boat_Beauty_W.jpg",
+    "imageAttribution": "Augustus Binu / facebook",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "alappuzha-beach",
+        "name": "Alappuzha Beach",
+        "category": "NATURE",
+        "description": "Beach in Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 9.49299,
+        "lng": 76.3177,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Alappuzha_Beach"
+      },
+      {
+        "slug": "alappuzha-lighthouse",
+        "name": "Alappuzha Lighthouse",
+        "category": "LANDMARK",
+        "description": "Lighthouse in Kerala, India.",
+        "defaultDurationMins": 75,
+        "lat": 9.49393,
+        "lng": 76.32094,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Alappuzha_Lighthouse"
+      },
+      {
+        "slug": "ashtamudi-lake",
+        "name": "Ashtamudi Lake",
+        "category": "NATURE",
+        "description": "Lake in Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 8.96667,
+        "lng": 76.58333,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ashtamudi_Lake"
+      },
+      {
+        "slug": "marari-beach",
+        "name": "Marari Beach",
+        "category": "NATURE",
+        "description": "Beach in Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 9.60253,
+        "lng": 76.29988,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Marari_Beach"
+      }
+    ]
+  },
+  {
+    "slug": "kochi",
+    "name": "Kochi",
+    "state": "Kerala",
+    "region": "SOUTH",
+    "category": "METRO",
+    "secondaryCategories": [
+      "HERITAGE",
+      "BEACHES"
+    ],
+    "summary": "Kochi ( KOH-chee, Malayalam: [kotˈt͡ʃi] ), formerly known as Cochin ( KOH-chin), is a major port city along the Malabar Coast of India bordering the Laccadive Sea.",
+    "description": "Kochi ( KOH-chee, Malayalam: [kotˈt͡ʃi] ), formerly known as Cochin ( KOH-chin), is a major port city along the Malabar Coast of India bordering the Laccadive Sea. It is part of the district of Ernakulam in the state of Kerala and is the financial, industrial and commercial capital of the state. The city is also commonly referred to as Ernakulam, which is its central business district.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Kochi",
+    "budgetLowPaise": 850000,
+    "budgetMidPaise": 1500000,
+    "budgetComfortPaise": 2800000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Kochi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Fort Kochi Chinese fishing nets",
+      "Mattancherry Palace spice street walk",
+      "Kochi Muziris heritage lanes"
+    ],
+    "lat": 9.93119,
+    "lng": 76.26731,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Kochi_Skyline.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Kochi_Skyline.jpg",
+    "imageAttribution": "Fsquares (The Ibrahims)",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "willingdon-island",
+        "name": "Willingdon Island",
+        "category": "NATURE",
+        "description": "Artificial island in Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 9.95,
+        "lng": 76.275,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Willingdon_Island"
+      },
+      {
+        "slug": "fort-kochi",
+        "name": "Fort Kochi",
+        "category": "HERITAGE",
+        "description": "Neighbourhood, Kochi, Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 9.9658,
+        "lng": 76.2421,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Fort_Kochi"
+      },
+      {
+        "slug": "santa-cruz-cathedral-basilica-kochi",
+        "name": "Santa Cruz Cathedral Basilica, Kochi",
+        "category": "SPIRITUAL",
+        "description": "Church in Kerala, India.",
+        "defaultDurationMins": 75,
+        "lat": 9.965,
+        "lng": 76.243,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Santa_Cruz_Cathedral_Basilica%2C_Kochi"
+      }
+    ]
+  },
+  {
+    "slug": "wayanad",
+    "name": "Wayanad",
+    "state": "Kerala",
+    "region": "SOUTH",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "MOUNTAINS",
+      "HERITAGE"
+    ],
+    "summary": "Wayanad district (Malayalam: [ʋɐjɐnaːɖɨ̆]), or Wynad, is a district in the north-east of the Indian state of Kerala, with its administrative headquarters at the municipality of Kalpetta.",
+    "description": "Wayanad district (Malayalam: [ʋɐjɐnaːɖɨ̆]), or Wynad, is a district in the north-east of the Indian state of Kerala, with its administrative headquarters at the municipality of Kalpetta. It is the only plateau in Kerala. The Wayanad Plateau forms a continuation of the Mysore Plateau, the southern portion of the Deccan Plateau.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Bengaluru",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Bengaluru only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Edakkal prehistoric petroglyph caves",
+      "Chembra heart-lake ridge trek",
+      "Banasura Sagar Dam & spice gardens"
+    ],
+    "lat": 11.6264,
+    "lng": 76.0889,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Blue%2C_Green_%26_White.jpg/1280px-Blue%2C_Green_%26_White.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Blue,_Green_%26_White.jpg",
+    "imageAttribution": "Karkiabhijeet",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "anantnath-swami-temple",
+        "name": "Anantnath Swami Temple",
+        "category": "SPIRITUAL",
+        "description": "Jain Temple in Kerala, India.",
+        "defaultDurationMins": 75,
+        "lat": 11.64076,
+        "lng": 76.08698,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Anantnath_Swami_Temple"
+      },
+      {
+        "slug": "our-lady-of-lourde-s-church-pallikkunnu-church",
+        "name": "Our Lady of Lourde's Church (Pallikkunnu Church)",
+        "category": "SPIRITUAL",
+        "description": "Catholic church in Kerala, India.",
+        "defaultDurationMins": 75,
+        "lat": 11.68503,
+        "lng": 76.05603,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Our_Lady_of_Lourde's_Church_(Pallikkunnu_Church)"
+      },
+      {
+        "slug": "pookode-lake",
+        "name": "Pookode Lake",
+        "category": "NATURE",
+        "description": "Lake in Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 11.54246,
+        "lng": 76.02722,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pookode_Lake"
+      },
+      {
+        "slug": "nilgiri-biosphere-reserve",
+        "name": "Nilgiri Biosphere Reserve",
+        "category": "NATURE",
+        "description": "International biosphere reserve of India.",
+        "defaultDurationMins": 90,
+        "lat": 11.55,
+        "lng": 76.625,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Nilgiri_Biosphere_Reserve"
+      }
+    ]
+  },
+  {
+    "slug": "thekkady",
+    "name": "Thekkady (Periyar)",
+    "state": "Kerala",
+    "region": "SOUTH",
+    "category": "NATURE",
+    "secondaryCategories": [
+      "MOUNTAINS"
+    ],
+    "summary": "Thekkady (Malayalam: [t̪eːkːɐɖi]) in Idukki district is a town near Periyar National Park, a tourist attraction in the Indian state of Kerala.",
+    "description": "Thekkady (Malayalam: [t̪eːkːɐɖi]) in Idukki district is a town near Periyar National Park, a tourist attraction in the  Indian state of Kerala. The name Thekkady is derived from the word \"thekku\" which means teak and \"adi\" meaning bottom. Temperatures are lowest in the months of December–January and highest in the months of April–May.",
+    "bestMonths": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Kochi",
+    "budgetLowPaise": 1050000,
+    "budgetMidPaise": 1850000,
+    "budgetComfortPaise": 3400000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Kochi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Periyar Lake wildlife boat patrol",
+      "Spice plantation guided walk",
+      "Bamboo grove border trekking"
+    ],
+    "lat": 9.533,
+    "lng": 77.2,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Thekkady.jpg/1280px-Thekkady.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Thekkady.jpg",
+    "imageAttribution": "Jigyasu",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "thekkady",
+        "name": "Thekkady",
+        "category": "NATURE",
+        "description": "Hill station in Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 9.533,
+        "lng": 77.2,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Thekkady"
+      },
+      {
+        "slug": "periyar-national-park",
+        "name": "Periyar National Park",
+        "category": "NATURE",
+        "description": "Protected area in Kerala.",
+        "defaultDurationMins": 90,
+        "lat": 9.5775,
+        "lng": 77.18,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Periyar_National_Park"
+      },
+      {
+        "slug": "mullaperiyar-dam",
+        "name": "Mullaperiyar Dam",
+        "category": "NATURE",
+        "description": "Dam in Kerala, southern India.",
+        "defaultDurationMins": 90,
+        "lat": 9.52861,
+        "lng": 77.14417,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mullaperiyar_Dam"
+      },
+      {
+        "slug": "mangala-devi-kannagi-temple",
+        "name": "Mangala Devi Kannagi Temple",
+        "category": "SPIRITUAL",
+        "description": "Ancient Hindu temple on the Kerala-Tamil Nadu border, southern India.",
+        "defaultDurationMins": 75,
+        "lat": 9.59806,
+        "lng": 77.22194,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mangala_Devi_Kannagi_Temple"
+      }
+    ]
+  },
+  {
+    "slug": "varkala",
+    "name": "Varkala",
+    "state": "Kerala",
+    "region": "SOUTH",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "NATURE"
+    ],
+    "summary": "Varkala is a town and municipality in Thiruvananthapuram district of the Indian state of Kerala.",
+    "description": "Varkala is a town and municipality in  Thiruvananthapuram district of the Indian state of Kerala. The Varkala cliff formation found along a 7.5 km (4.7 mi) stretch of the Arabian Sea coast, formed by erosion during the Miocene–Pliocene (23 to 2.58 Ma), has been declared as a National Geological Monument by the Geological Survey of India. The Janardana Swami Temple, dedicated to the Hindu god Vishnu, is located at Varkala.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Kochi",
+    "budgetLowPaise": 700000,
+    "budgetMidPaise": 1250000,
+    "budgetComfortPaise": 2300000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Kochi only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Laterite cliff promenade sunset",
+      "Papanasam Beach shoreline walk",
+      "Kappil backwater-meets-sea lagoon"
+    ],
+    "lat": 8.7433,
+    "lng": 76.69684,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Varkala_Beach%2C_Varkala%2C_Kerala.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Varkala_Beach,_Varkala,_Kerala.jpg",
+    "imageAttribution": "Devender Goyal",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "paravur-lake",
+        "name": "Paravur Lake",
+        "category": "NATURE",
+        "description": "Lake in Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 8.822,
+        "lng": 76.659,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Paravur_Lake"
+      },
+      {
+        "slug": "ponmudi",
+        "name": "Ponmudi",
+        "category": "NATURE",
+        "description": "Hill station, Town in Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 8.76028,
+        "lng": 77.11667,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ponmudi"
+      },
+      {
+        "slug": "alappuzha-beach",
+        "name": "Alappuzha Beach",
+        "category": "NATURE",
+        "description": "Beach in Kerala, India.",
+        "defaultDurationMins": 90,
+        "lat": 9.49299,
+        "lng": 76.3177,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Alappuzha_Beach"
+      },
+      {
+        "slug": "shankumugham-beach",
+        "name": "Shankumugham Beach",
+        "category": "NATURE",
+        "description": "Important beach in Trivandrum.",
+        "defaultDurationMins": 90,
+        "lat": 8.48113,
+        "lng": 76.91237,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Shankumugham_Beach"
+      }
+    ]
+  },
+  {
+    "slug": "hampi",
+    "name": "Hampi",
+    "state": "Karnataka",
+    "region": "SOUTH",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "NATURE"
+    ],
+    "summary": "Hampi or Hampe (Kannada: [hɐmpe]), also referred to as the Group of Monuments at Hampi, is a UNESCO World Heritage Site located in the town of Hampi in Vijayanagara district, east-central Karnataka, India.",
+    "description": "Hampi or Hampe (Kannada: [hɐmpe]), also referred to as the Group of Monuments at Hampi, is a UNESCO World Heritage Site located in the town of Hampi in Vijayanagara district, east-central Karnataka, India. Hampi predates the Vijayanagara Empire; it is mentioned in the Ramayana and the Puranas of Hinduism as Pampa Devi Tirtha Kshetra. Hampi continues as a religious centre, with the Virupaksha Temple, an active Adi Shankara-linked monastery and various monuments belonging to the old city.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Bengaluru",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Bengaluru only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Vittala stone chariot complex",
+      "Matanga Hill boulder sunrise",
+      "Tungabhadra coracle crossing"
+    ],
+    "lat": 15.33444,
+    "lng": 76.46222,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Hampi_Royal_Area%2C_Vijayanagara_Empire%2C_Karnataka.jpg/1280px-Hampi_Royal_Area%2C_Vijayanagara_Empire%2C_Karnataka.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Hampi_Royal_Area,_Vijayanagara_Empire,_Karnataka.jpg",
+    "imageAttribution": "Swifant",
+    "imageLicense": "CC BY-SA 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "isFeatured": true,
+    "spots": [
+      {
+        "slug": "virupaksha-temple-hampi",
+        "name": "Virupaksha Temple, Hampi",
+        "category": "SPIRITUAL",
+        "description": "Temple in Karnataka, India.",
+        "defaultDurationMins": 75,
+        "lat": 15.33517,
+        "lng": 76.45872,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Virupaksha_Temple%2C_Hampi"
+      },
+      {
+        "slug": "pampa-sarovar",
+        "name": "Pampa Sarovar",
+        "category": "NATURE",
+        "description": "Lake near Hampi in Karnataka, India.",
+        "defaultDurationMins": 90,
+        "lat": 15.35376,
+        "lng": 76.47737,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Pampa_Sarovar"
+      },
+      {
+        "slug": "ananthasayana-temple",
+        "name": "Ananthasayana Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Karnataka, India.",
+        "defaultDurationMins": 75,
+        "lat": 15.27806,
+        "lng": 76.40722,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ananthasayana_Temple"
+      }
+    ]
+  },
+  {
+    "slug": "coorg",
+    "name": "Coorg (Madikeri)",
+    "state": "Karnataka",
+    "region": "SOUTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Kodagu district (Kodava: [koɖɐɡɨ, -ʋɨ], also known by its former name Coorg, Kodava: koḍagï, koḍavï) is an administrative district in the Karnataka state of India.",
+    "description": "Kodagu district (Kodava: [koɖɐɡɨ, -ʋɨ], also known by its former name Coorg, Kodava: koḍagï, koḍavï) is an administrative district in the Karnataka state of India. Before 1956, it was an administratively separate Coorg State at which point it was merged into an enlarged Mysore State.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Bengaluru",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Bengaluru only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Shade-grown coffee estate walk",
+      "Abbey Falls & Raja's Seat mist views",
+      "Dubare river forest visit"
+    ],
+    "lat": 12.4208,
+    "lng": 75.7397,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Tadiandamol_Valley%2C_Western_Ghats.jpg/1280px-Tadiandamol_Valley%2C_Western_Ghats.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Tadiandamol_Valley,_Western_Ghats.jpg",
+    "imageAttribution": "Jyotirmoy",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "abbey-falls",
+        "name": "Abbey Falls",
+        "category": "NATURE",
+        "description": "Waterfall in Karnataka, India.",
+        "defaultDurationMins": 90,
+        "lat": 12.45921,
+        "lng": 75.71967,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Abbey_Falls"
+      },
+      {
+        "slug": "st-mark-s-church-mercara",
+        "name": "St. Mark's Church, Mercara",
+        "category": "SPIRITUAL",
+        "description": "Church in Coorg, India.",
+        "defaultDurationMins": 75,
+        "lat": 12.42037,
+        "lng": 75.73929,
+        "sourceUrl": "https://en.wikipedia.org/wiki/St._Mark's_Church%2C_Mercara"
+      }
+    ]
+  },
+  {
+    "slug": "bengaluru",
+    "name": "Bengaluru",
+    "state": "Karnataka",
+    "region": "SOUTH",
+    "category": "METRO",
+    "secondaryCategories": [
+      "NATURE",
+      "HERITAGE"
+    ],
+    "summary": "Bengaluru, also known as Bangalore (its official name until 1 November 2014), is the capital and largest city of the southern Indian state of Karnataka.",
+    "description": "Bengaluru, also known as Bangalore (its official name until 1 November 2014), is the capital and largest city of the southern Indian state of Karnataka. As per the 2011 census, the city had a population of 8.4 million, making it the third most populous city in India and the most populous in South India. The Bengaluru metropolitan area had a population of around 8.5 million, making it the fifth most populous urban agglomeration in the country.",
+    "bestMonths": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Bengaluru",
+    "budgetLowPaise": 850000,
+    "budgetMidPaise": 1500000,
+    "budgetComfortPaise": 2800000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Bengaluru only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Lalbagh & Cubbon Park botanical walks",
+      "Bangalore Palace architecture",
+      "Filter coffee & craft neighborhood trail"
+    ],
+    "lat": 12.97889,
+    "lng": 77.59167,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/UB_City%2C_Bangalore.JPG/1280px-UB_City%2C_Bangalore.JPG",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:UB_City,_Bangalore.JPG",
+    "imageAttribution": "Prateek Karandikar",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "visvesvaraya-industrial-and-technological-museum",
+        "name": "Visvesvaraya Industrial and Technological Museum",
+        "category": "HERITAGE",
+        "description": "Science museum in Bangalore, India.",
+        "defaultDurationMins": 90,
+        "lat": 12.9751,
+        "lng": 77.5964,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Visvesvaraya_Industrial_and_Technological_Museum"
+      },
+      {
+        "slug": "cubbon-park",
+        "name": "Cubbon Park",
+        "category": "NATURE",
+        "description": "Neighbourhood in Bengaluru Urban, Karnataka, India.",
+        "defaultDurationMins": 90,
+        "lat": 12.975,
+        "lng": 77.59333,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Cubbon_Park"
+      },
+      {
+        "slug": "daly-memorial-hall",
+        "name": "Daly Memorial Hall",
+        "category": "HERITAGE",
+        "description": "1917 building in Bangalore, India.",
+        "defaultDurationMins": 90,
+        "lat": 12.97133,
+        "lng": 77.58695,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Daly_Memorial_Hall"
+      }
+    ]
+  },
+  {
+    "slug": "mysuru",
+    "name": "Mysuru",
+    "state": "Karnataka",
+    "region": "SOUTH",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "SPIRITUAL"
+    ],
+    "summary": "Mysore ( my-SOR), officially Mysuru (Kannada: [ˈmaɪˈsuːɾu] ), is a city in the southern Indian state of Karnataka.",
+    "description": "Mysore (  my-SOR), officially Mysuru (Kannada: [ˈmaɪˈsuːɾu] ), is a city in the southern Indian state of Karnataka. It is the administrative headquarters of Mysore district and Mysore division. As the traditional seat of the Wadiyar dynasty, the city functioned as the capital of the Kingdom of Mysore for almost six centuries (1399 to 1947).",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Bengaluru",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Bengaluru only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Mysore Palace illuminated evening tour",
+      "Chamundi Hill temple overlook",
+      "Devaraja heritage flower market"
+    ],
+    "lat": 12.30861,
+    "lng": 76.65306,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Mysuru_Montage.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mysuru_Montage.jpg",
+    "imageAttribution": "Sathyaprakash01",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "mysore-zoo",
+        "name": "Mysore Zoo",
+        "category": "LANDMARK",
+        "description": "Zoo in Mysore, India.",
+        "defaultDurationMins": 75,
+        "lat": 12.3008,
+        "lng": 76.6677,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mysore_Zoo"
+      },
+      {
+        "slug": "mysore-palace",
+        "name": "Mysore Palace",
+        "category": "HERITAGE",
+        "description": "Historical palace in Mysore, Karnataka, India.",
+        "defaultDurationMins": 90,
+        "lat": 12.30389,
+        "lng": 76.65444,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mysore_Palace"
+      },
+      {
+        "slug": "parakala-matha",
+        "name": "Parakala Matha",
+        "category": "SPIRITUAL",
+        "description": "Monastery in Mysore, India.",
+        "defaultDurationMins": 75,
+        "lat": 12.30744,
+        "lng": 76.65085,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Parakala_Matha"
+      },
+      {
+        "slug": "jaganmohan-palace",
+        "name": "Jaganmohan Palace",
+        "category": "HERITAGE",
+        "description": "Royal residence and arts gallery at Mysore, India.",
+        "defaultDurationMins": 90,
+        "lat": 12.30684,
+        "lng": 76.64986,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Jaganmohan_Palace"
+      }
+    ]
+  },
+  {
+    "slug": "gokarna",
+    "name": "Gokarna",
+    "state": "Karnataka",
+    "region": "SOUTH",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "SPIRITUAL",
+      "NATURE"
+    ],
+    "summary": "Gokarna is a historical temple town located in the Uttara Kannada district of Karnataka state in southern India, The town is famous for the 4th century Mahabaleshwar Temple, dedicated to the Hindu God Shiva, the Bhadraka",
+    "description": "Gokarna is a historical temple town located in the Uttara Kannada district of Karnataka state in southern India, The town is famous for the 4th century Mahabaleshwar Temple, dedicated to the Hindu God Shiva, the Bhadrakali Temple dedicated to Goddess Uma and Maha Ganpati Temple dedicated to Hindu God Ganesha. Gokarna is mentioned in the Hindu epic Mahabharata and by the classical Sanskrit poet Kalidasa in his 4th-century work Raghuvamsha, where he refers to the \"Lord of Gokarna\".\nGokarna is one ",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Bengaluru",
+    "budgetLowPaise": 700000,
+    "budgetMidPaise": 1250000,
+    "budgetComfortPaise": 2300000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Bengaluru only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Kudle to Paradise headland beach hike",
+      "Mahabaleshwar temple town lanes",
+      "Yana rock monoliths day trip"
+    ],
+    "lat": 14.55,
+    "lng": 74.31667,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Delight_india.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Delight_india.jpg",
+    "imageAttribution": "Aleksriis",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "gokarna-central-precinct",
+        "name": "Gokarna Main Heritage & Viewpoint Area",
+        "category": "BEACHES",
+        "description": "Gokarna is a historical temple town located in the Uttara Kannada district of Karnataka state in southern India, The town is famous for the 4th century Mahabaleshwar Temple, dedicated to the Hindu God Shiva, the Bhadraka",
+        "defaultDurationMins": 120,
+        "lat": 14.55,
+        "lng": 74.31667,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Delight_india.jpg"
+      },
+      {
+        "slug": "mahabaleshwar-temple-gokarna",
+        "name": "Mahabaleshwar Temple, Gokarna",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Karnataka state, India.",
+        "defaultDurationMins": 75,
+        "lat": 14.54333,
+        "lng": 74.31639,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Mahabaleshwar_Temple%2C_Gokarna"
+      }
+    ]
+  },
+  {
+    "slug": "chikmagalur",
+    "name": "Chikmagalur",
+    "state": "Karnataka",
+    "region": "SOUTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Chikmagalur (officially Chikkamagaluru, IPA: [t͡ʃikːɐmɐɡɐɭuːru]), previously known as Kiriya-Muguli, is a city, taluka and the headquarters of Chikmagalur district in the Indian state of Karnataka.",
+    "description": "Chikmagalur (officially Chikkamagaluru, IPA: [t͡ʃikːɐmɐɡɐɭuːru]), previously known as Kiriya-Muguli, is a city, taluka and the headquarters of Chikmagalur district in the Indian state of Karnataka. Located on the foothills of the Chandra Drona Mountain range of the Western Ghats, the city attracts tourists from around the world for its pleasant and favourable hill station climate, tropical rainforest and coffee estates. The pristine Baba Budangiri lies to the north of Chikmagalur, where it is be",
+    "bestMonths": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Bengaluru",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1700000,
+    "budgetComfortPaise": 3150000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Bengaluru only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Mullayanagiri highest Karnataka peak",
+      "Baba Budangiri ridge drive",
+      "Coffee Museum & plantation tour"
+    ],
+    "lat": 13.32525,
+    "lng": 75.7924,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Chikmagalur%2C_India._%287793316622%29.jpg/1280px-Chikmagalur%2C_India._%287793316622%29.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Chikmagalur,_India._(7793316622).jpg",
+    "imageAttribution": "Prof. Mohamed Shareef from Mysore",
+    "imageLicense": "CC BY-SA 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "annapoorneshwari-temple",
+        "name": "Annapoorneshwari Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Karnataka, India.",
+        "defaultDurationMins": 75,
+        "lat": 13.2705,
+        "lng": 75.3414,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Annapoorneshwari_Temple"
+      },
+      {
+        "slug": "sringeri-sharadamba-temple",
+        "name": "Sringeri Sharadamba Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Karnataka, India.",
+        "defaultDurationMins": 75,
+        "lat": 13.418,
+        "lng": 75.252,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sringeri_Sharadamba_Temple"
+      }
+    ]
+  },
+  {
+    "slug": "chennai",
+    "name": "Chennai",
+    "state": "Tamil Nadu",
+    "region": "SOUTH",
+    "category": "METRO",
+    "secondaryCategories": [
+      "BEACHES",
+      "HERITAGE"
+    ],
+    "summary": "Chennai, also known as Madras, is the capital and largest city of Tamil Nadu, the southernmost state of India.",
+    "description": "Chennai, also known as Madras, is the capital and largest city of Tamil Nadu, the southernmost state of India. It is located on the Coromandel Coast of the Bay of Bengal. As per the 2011 Indian census, Chennai is the sixth-most-populous city in India and forms the fourth-most-populous urban agglomeration.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Chennai",
+    "budgetLowPaise": 850000,
+    "budgetMidPaise": 1500000,
+    "budgetComfortPaise": 2800000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Chennai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Mylapore Kapaleeshwarar temple walk",
+      "Marina Beach coastal morning",
+      "Fort St. George & Government Museum"
+    ],
+    "lat": 13.0825,
+    "lng": 80.275,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Chennai_Central.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Chennai_Central.jpg",
+    "imageAttribution": "jamal haider from india",
+    "imageLicense": "CC BY-SA 2.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "park-town-chennai",
+        "name": "Park Town, Chennai",
+        "category": "NATURE",
+        "description": "Neighborhood of Chennai, India.",
+        "defaultDurationMins": 90,
+        "lat": 13.0798,
+        "lng": 80.2776,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Park_Town%2C_Chennai"
+      },
+      {
+        "slug": "marina-beach",
+        "name": "Marina Beach",
+        "category": "NATURE",
+        "description": "Beach in Chennai, India.",
+        "defaultDurationMins": 90,
+        "lat": 13.05418,
+        "lng": 80.28368,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Marina_Beach"
+      },
+      {
+        "slug": "fort-st-george",
+        "name": "Fort St. George",
+        "category": "HERITAGE",
+        "description": "Fort in Chennai, India.",
+        "defaultDurationMins": 90,
+        "lat": 13.07972,
+        "lng": 80.28694,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Fort_St._George"
+      },
+      {
+        "slug": "guindy-national-park",
+        "name": "Guindy National Park",
+        "category": "NATURE",
+        "description": "National park in Tamil Nadu, India.",
+        "defaultDurationMins": 90,
+        "lat": 13.0036,
+        "lng": 80.2293,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Guindy_National_Park"
+      }
+    ]
+  },
+  {
+    "slug": "ooty",
+    "name": "Ooty",
+    "state": "Tamil Nadu",
+    "region": "SOUTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE",
+      "HERITAGE"
+    ],
+    "summary": "Ooty is a town and seat of the Nilgiris district in the Indian state of Tamil Nadu.",
+    "description": "Ooty is a town and seat of the Nilgiris district in the Indian state of Tamil Nadu. It is located at an altitude of 2,240 m (7,350 ft), in the Nilgiri Mountains, which forms part of the Western Ghats, and is known by the epithet \"Queen of hill stations\".\nThe earliest reference to the Nilgiri Mountains is found in the Tamil Sangam literature.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 4,
+    "nearestHubCity": "Bengaluru",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–4 nights (accommodation + intercity travel from Bengaluru only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Nilgiri Mountain Railway heritage ride",
+      "Doddabetta Peak & Botanical Gardens",
+      "Coonoor tea valley scenic loop"
+    ],
+    "lat": 11.41,
+    "lng": 76.7,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Ooty_lake.jpg/1280px-Ooty_lake.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Ooty_lake.jpg",
+    "imageAttribution": "Vinayaraj",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "government-botanical-garden",
+        "name": "Government Botanical Garden",
+        "category": "NATURE",
+        "description": "Botanical garden in Tamil Nadu, India.",
+        "defaultDurationMins": 90,
+        "lat": 11.41875,
+        "lng": 76.71104,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Government_Botanical_Garden"
+      },
+      {
+        "slug": "coonoor",
+        "name": "Coonoor",
+        "category": "NATURE",
+        "description": "Hill Station in Tamil Nadu, India.",
+        "defaultDurationMins": 90,
+        "lat": 11.345,
+        "lng": 76.795,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Coonoor"
+      },
+      {
+        "slug": "government-rose-garden",
+        "name": "Government Rose Garden",
+        "category": "NATURE",
+        "description": "Rose garden in Ooty, Tamil Nadu, India.",
+        "defaultDurationMins": 90,
+        "lat": 11.40611,
+        "lng": 76.70861,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Government_Rose_Garden"
+      },
+      {
+        "slug": "ooty-lake",
+        "name": "Ooty Lake",
+        "category": "NATURE",
+        "description": "Artificial lake in Tamil Nadu, India.",
+        "defaultDurationMins": 90,
+        "lat": 11.4061,
+        "lng": 76.6882,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Ooty_Lake"
+      }
+    ]
+  },
+  {
+    "slug": "kodaikanal",
+    "name": "Kodaikanal",
+    "state": "Tamil Nadu",
+    "region": "SOUTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Kodaikanal (ko-DYE-KAH-null, Tamil pronunciation: [ko'ɖaɪ'kaːnəl]) is a town and hill station in Dindigul district in the state of Tamil Nadu, India.",
+    "description": "Kodaikanal (ko-DYE-KAH-null, Tamil pronunciation: [ko'ɖaɪ'kaːnəl]) is a town and hill station in Dindigul district in the state of Tamil Nadu, India. It is situated at an altitude of 2,225 m (7,300 ft) in the Palani Hills of the Western Ghats. Kodaikanal was established in 1845 to serve as a refuge from the high temperatures and tropical diseases during the summer in the plains.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Chennai",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Chennai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Coaker's Walk & Pillar Rocks cliffs",
+      "Kodai Lake cycling loop",
+      "Berijam & Pine Forest shola trails"
+    ],
+    "lat": 10.23,
+    "lng": 77.48,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Boating_in_Kodaikanal_Lake_with_Mist.jpg/1280px-Boating_in_Kodaikanal_Lake_with_Mist.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Boating_in_Kodaikanal_Lake_with_Mist.jpg",
+    "imageAttribution": "KARTY JazZ",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "kumbakkarai-falls",
+        "name": "Kumbakkarai Falls",
+        "category": "NATURE",
+        "description": "Waterfall in Tamil Nadu, India.",
+        "defaultDurationMins": 90,
+        "lat": 10.18,
+        "lng": 77.53056,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kumbakkarai_Falls"
+      },
+      {
+        "slug": "kodaikanal-lake",
+        "name": "Kodaikanal Lake",
+        "category": "NATURE",
+        "description": "Artificial lake in tamilnadu.",
+        "defaultDurationMins": 90,
+        "lat": 10.2344,
+        "lng": 77.4863,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kodaikanal_Lake"
+      },
+      {
+        "slug": "berijam-lake",
+        "name": "Berijam Lake",
+        "category": "NATURE",
+        "description": "Freshwater reservoir in Tamil Nadu, South India.",
+        "defaultDurationMins": 90,
+        "lat": 10.18333,
+        "lng": 77.39556,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Berijam_Lake"
+      }
+    ]
+  },
+  {
+    "slug": "madurai",
+    "name": "Madurai",
+    "state": "Tamil Nadu",
+    "region": "SOUTH",
+    "category": "SPIRITUAL",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Madurai is a major city in the Indian state of Tamil Nadu.",
+    "description": "Madurai is a major city in the Indian state of Tamil Nadu. It is the cultural capital of Tamil Nadu and the administrative headquarters of Madurai district, which is governed by the Madurai Municipal Corporation established on 1 November 1866. As of the 2011 census, it is the third largest metropolis in Tamil Nadu after Chennai and Coimbatore in terms of population and 27th largest urban agglomeration in India.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Chennai",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Chennai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Meenakshi Amman gopuram architecture",
+      "Thirumalai Nayakkar Palace pillars",
+      "Gandhi Memorial Museum"
+    ],
+    "lat": 9.9252,
+    "lng": 78.1198,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Meenakshi_Amman_West_Tower.jpg/1280px-Meenakshi_Amman_West_Tower.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Meenakshi_Amman_West_Tower.jpg",
+    "imageAttribution": "KennyOMG",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "goripalayam-mosque",
+        "name": "Goripalayam Mosque",
+        "category": "SPIRITUAL",
+        "description": "Mosque in Madurai, Tamil Nadu, India.",
+        "defaultDurationMins": 75,
+        "lat": 9.92976,
+        "lng": 78.12913,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Goripalayam_Mosque"
+      },
+      {
+        "slug": "meenakshi-temple",
+        "name": "Meenakshi Temple",
+        "category": "SPIRITUAL",
+        "description": "Historic Hindu temple in Madurai, Tamil Nadu, India.",
+        "defaultDurationMins": 75,
+        "lat": 9.9197,
+        "lng": 78.1194,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Meenakshi_Temple"
+      },
+      {
+        "slug": "thirumalai-nayakkar-mahal",
+        "name": "Thirumalai Nayakkar Mahal",
+        "category": "HERITAGE",
+        "description": "17th-century palace in Madurai, Tamil Nadu, India.",
+        "defaultDurationMins": 90,
+        "lat": 9.9148,
+        "lng": 78.1243,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Thirumalai_Nayakkar_Mahal"
+      }
+    ]
+  },
+  {
+    "slug": "mahabalipuram",
+    "name": "Mahabalipuram",
+    "state": "Tamil Nadu",
+    "region": "SOUTH",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "BEACHES"
+    ],
+    "summary": "Mamallapuram (also known as Mahabalipuram) is a town in Chengalpattu district in the southeastern Indian state of Tamil Nadu, best known for the UNESCO World Heritage Site of 7th- and 8th-century Hindu Group of Monuments",
+    "description": "Mamallapuram (also known as Mahabalipuram) is a town in Chengalpattu district in the southeastern Indian state of Tamil Nadu, best known for the UNESCO World Heritage Site of 7th- and 8th-century Hindu Group of Monuments at Mahabalipuram. It is one of the famous tourist sites in India. The ancient name of the place is Thirukadalmallai.",
+    "bestMonths": [
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Chennai",
+    "budgetLowPaise": 700000,
+    "budgetMidPaise": 1250000,
+    "budgetComfortPaise": 2300000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Chennai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "UNESCO Shore Temple sunrise",
+      "Pancha Rathas monolithic carvings",
+      "Krishna's Butterball coastal park"
+    ],
+    "lat": 12.61972,
+    "lng": 80.19444,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg/1280px-A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg",
+    "imageAttribution": "Ms Sarah Welch",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "mahabalipuram-central-precinct",
+        "name": "Mahabalipuram Main Heritage & Viewpoint Area",
+        "category": "HERITAGE",
+        "description": "Mamallapuram (also known as Mahabalipuram) is a town in Chengalpattu district in the southeastern Indian state of Tamil Nadu, best known for the UNESCO World Heritage Site of 7th- and 8th-century Hindu Group of Monuments",
+        "defaultDurationMins": 120,
+        "lat": 12.61972,
+        "lng": 80.19444,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg"
+      },
+      {
+        "slug": "mahabalipuram-scenic-walk",
+        "name": "Mahabalipuram Scenic Trail & Local Precinct",
+        "category": "LANDMARK",
+        "description": "Primary walking circuit and local heritage zone in Mahabalipuram, Tamil Nadu.",
+        "defaultDurationMins": 90,
+        "lat": 12.61972,
+        "lng": 80.19444
+      }
+    ]
+  },
+  {
+    "slug": "puducherry",
+    "name": "Puducherry",
+    "state": "Puducherry",
+    "region": "SOUTH",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "HERITAGE",
+      "SPIRITUAL"
+    ],
+    "summary": "Pondicherry, officially known as Puducherry, is the capital and most populous city of the Union Territory of Puducherry in India.",
+    "description": "Pondicherry, officially known as Puducherry, is the capital and most populous city of the Union Territory of Puducherry in India. The city is in the Puducherry district on the southeast coast of India and is surrounded by the Bay of Bengal to the east and the state of Tamil Nadu, with which it shares most of its culture, heritage, and language.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Chennai",
+    "budgetLowPaise": 950000,
+    "budgetMidPaise": 1750000,
+    "budgetComfortPaise": 3250000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Chennai only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "White Town French colonial promenade",
+      "Sri Aurobindo Ashram & Auroville",
+      "Paradise Beach mangrove boat crossing"
+    ],
+    "lat": 11.93401,
+    "lng": 79.82903,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pondicherry-Rock_beach_aerial_view.jpg/1280px-Pondicherry-Rock_beach_aerial_view.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Pondicherry-Rock_beach_aerial_view.jpg",
+    "imageAttribution": "Karthik Easvur",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "puducherry-central-precinct",
+        "name": "Puducherry Main Heritage & Viewpoint Area",
+        "category": "BEACHES",
+        "description": "Pondicherry, officially known as Puducherry, is the capital and most populous city of the Union Territory of Puducherry in India.",
+        "defaultDurationMins": 120,
+        "lat": 11.93401,
+        "lng": 79.82903,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pondicherry-Rock_beach_aerial_view.jpg"
+      },
+      {
+        "slug": "sri-aurobindo-ashram",
+        "name": "Sri Aurobindo Ashram",
+        "category": "SPIRITUAL",
+        "description": "Spiritual community in Pondicherry.",
+        "defaultDurationMins": 75,
+        "lat": 11.93671,
+        "lng": 79.83404,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sri_Aurobindo_Ashram"
+      }
+    ]
+  },
+  {
+    "slug": "visakhapatnam",
+    "name": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "region": "SOUTH",
+    "category": "BEACHES",
+    "secondaryCategories": [
+      "METRO",
+      "NATURE"
+    ],
+    "summary": "Visakhapatnam (English: /vɪˌsɑːkəˈpʌtnəm/, Telugu: [ʋiʃaːkʰɐpɐʈnɐm]; formerly known as Vizagapatam, and also referred to as Vizag, Visakha, and Waltair) is the largest and most populous city in the Indian state of Andhra",
+    "description": "Visakhapatnam (English: /vɪˌsɑːkəˈpʌtnəm/, Telugu: [ʋiʃaːkʰɐpɐʈnɐm]; formerly known as Vizagapatam, and also referred to as Vizag, Visakha, and Waltair) is the largest and most populous city in the Indian state of Andhra Pradesh. It is between the Eastern Ghats and the coast of the Bay of Bengal. It is the second largest city on the east coast of India after Chennai, and the fourth largest in South India.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Hyderabad",
+    "budgetLowPaise": 700000,
+    "budgetMidPaise": 1250000,
+    "budgetComfortPaise": 2300000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Hyderabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Rishikonda & RK Beach coastal drive",
+      "Kailasagiri Eastern Ghats ridge",
+      "INS Kursura submarine museum"
+    ],
+    "lat": 17.69389,
+    "lng": 83.29222,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/What_is_Shipyard.jpg/1280px-What_is_Shipyard.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:What_is_Shipyard.jpg",
+    "imageAttribution": "Rams1966",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "fintech-valley-vizag",
+        "name": "Fintech Valley Vizag",
+        "category": "NATURE",
+        "description": "Business initiative of the Government of Andhra Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 17.80804,
+        "lng": 83.38808,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Fintech_Valley_Vizag"
+      },
+      {
+        "slug": "sri-sampath-vinayagar-temple",
+        "name": "Sri Sampath Vinayagar Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Andhra Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 17.7247,
+        "lng": 83.31272,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sri_Sampath_Vinayagar_Temple"
+      },
+      {
+        "slug": "rk-beach",
+        "name": "RK Beach",
+        "category": "NATURE",
+        "description": "Beach in Visakhapatnam, India.",
+        "defaultDurationMins": 90,
+        "lat": 17.71423,
+        "lng": 83.32363,
+        "sourceUrl": "https://en.wikipedia.org/wiki/RK_Beach"
+      },
+      {
+        "slug": "tu-142-aircraft-museum",
+        "name": "TU 142 Aircraft Museum",
+        "category": "HERITAGE",
+        "description": "Aviation museum, Transport museum in Pandurangapuram, Visakhapatnam.",
+        "defaultDurationMins": 90,
+        "lat": 17.718,
+        "lng": 83.32981,
+        "sourceUrl": "https://en.wikipedia.org/wiki/TU_142_Aircraft_Museum"
+      }
+    ]
+  },
+  {
+    "slug": "araku-valley",
+    "name": "Araku Valley",
+    "state": "Andhra Pradesh",
+    "region": "SOUTH",
+    "category": "MOUNTAINS",
+    "secondaryCategories": [
+      "NATURE"
+    ],
+    "summary": "Araku Valley is a hill station in the Alluri Sitharama Raju district of Andhra Pradesh, India, located 111 km from Visakhapatnam.",
+    "description": "Araku Valley is a hill station in the Alluri Sitharama Raju district of Andhra Pradesh, India, located 111 km from Visakhapatnam.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Hyderabad",
+    "budgetLowPaise": 750000,
+    "budgetMidPaise": 1350000,
+    "budgetComfortPaise": 2450000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Hyderabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Borra Caves limestone formations",
+      "Eastern Ghats coffee plantations",
+      "Scenic Vistadome rail valley pass"
+    ],
+    "lat": 18.3333,
+    "lng": 82.8667,
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Araku-valley.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Araku-valley.jpg",
+    "imageAttribution": "Eswararaokenguva",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "fintech-valley-vizag",
+        "name": "Fintech Valley Vizag",
+        "category": "NATURE",
+        "description": "Business initiative of the Government of Andhra Pradesh, India.",
+        "defaultDurationMins": 90,
+        "lat": 17.80804,
+        "lng": 83.38808,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Fintech_Valley_Vizag"
+      },
+      {
+        "slug": "sri-sampath-vinayagar-temple",
+        "name": "Sri Sampath Vinayagar Temple",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Andhra Pradesh, India.",
+        "defaultDurationMins": 75,
+        "lat": 17.7247,
+        "lng": 83.31272,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Sri_Sampath_Vinayagar_Temple"
+      },
+      {
+        "slug": "rajiv-smruthi-bhavan",
+        "name": "Rajiv Smruthi Bhavan",
+        "category": "HERITAGE",
+        "description": "Memorial and cultural centre.",
+        "defaultDurationMins": 90,
+        "lat": 17.71723,
+        "lng": 83.32823,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Rajiv_Smruthi_Bhavan"
+      },
+      {
+        "slug": "rk-beach",
+        "name": "RK Beach",
+        "category": "NATURE",
+        "description": "Beach in Visakhapatnam, India.",
+        "defaultDurationMins": 90,
+        "lat": 17.71423,
+        "lng": 83.32363,
+        "sourceUrl": "https://en.wikipedia.org/wiki/RK_Beach"
+      }
+    ]
+  },
+  {
+    "slug": "hyderabad",
+    "name": "Hyderabad",
+    "state": "Telangana",
+    "region": "SOUTH",
+    "category": "METRO",
+    "secondaryCategories": [
+      "HERITAGE"
+    ],
+    "summary": "Hyderabad is the capital and largest city of the Indian state of Telangana.",
+    "description": "Hyderabad is the capital and largest city of the Indian state of Telangana. It occupies 650 km2 (250 sq mi) on the Deccan Plateau along the banks of the Musi River, in the northern part of Southern India. With an average altitude of 536 m (1,759 ft), much of Hyderabad is situated on hilly terrain around artificial lakes, including the Hussain Sagar lake, predating the city's founding, in the north of the city centre.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar"
+    ],
+    "idealNightsMin": 2,
+    "idealNightsMax": 3,
+    "nearestHubCity": "Hyderabad",
+    "budgetLowPaise": 850000,
+    "budgetMidPaise": 1500000,
+    "budgetComfortPaise": 2800000,
+    "budgetNotes": "Illustrative estimate for 2–3 nights (accommodation + intercity travel from Hyderabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Charminar & Laad Bazaar lanes",
+      "Golconda Fort acoustic ramparts",
+      "Salar Jung Museum & Hussain Sagar"
+    ],
+    "lat": 17.36167,
+    "lng": 78.47472,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg/1280px-Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Durgam_cheruvu_and_Hitech_CIty.jpg",
+    "imageAttribution": "iMahesh",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "salar-jung-museum",
+        "name": "Salar Jung Museum",
+        "category": "HERITAGE",
+        "description": "Art Museum in Hyderabad, Telangana, India.",
+        "defaultDurationMins": 90,
+        "lat": 17.37143,
+        "lng": 78.48035,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Salar_Jung_Museum"
+      },
+      {
+        "slug": "laad-bazaar",
+        "name": "Laad Bazaar",
+        "category": "LANDMARK",
+        "description": "Old market in Hyderabad.",
+        "defaultDurationMins": 75,
+        "lat": 17.36192,
+        "lng": 78.47284,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Laad_Bazaar"
+      },
+      {
+        "slug": "purani-haveli",
+        "name": "Purani Haveli",
+        "category": "HERITAGE",
+        "description": "Royal Palace in Telangana, India.",
+        "defaultDurationMins": 90,
+        "lat": 17.36551,
+        "lng": 78.48268,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Purani_Haveli"
+      },
+      {
+        "slug": "makkah-masjid-hyderabad",
+        "name": "Makkah Masjid, Hyderabad",
+        "category": "SPIRITUAL",
+        "description": "Mosque in Hyderabad, Telangana, India.",
+        "defaultDurationMins": 75,
+        "lat": 17.3606,
+        "lng": 78.4733,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Makkah_Masjid%2C_Hyderabad"
+      }
+    ]
+  },
+  {
+    "slug": "warangal",
+    "name": "Warangal",
+    "state": "Telangana",
+    "region": "SOUTH",
+    "category": "HERITAGE",
+    "secondaryCategories": [
+      "SPIRITUAL"
+    ],
+    "summary": "Warangal (Telugu: [ʋɐrɐŋɡɐl] ), also known as Orugallu, is a city in the Indian state of Telangana and the district headquarters of Warangal district.",
+    "description": "Warangal (Telugu: [ʋɐrɐŋɡɐl] ), also known as Orugallu, is a city in the Indian state of Telangana and the district headquarters of Warangal district. It is the second largest city in Telangana with a population of 811,844 per 2011 Census of India, and spreading over an 406 km2 (157 sq mi). \nWarangal served as the capital of the Kakatiya dynasty which was established in 1163.",
+    "bestMonths": [
+      "Oct",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb"
+    ],
+    "idealNightsMin": 1,
+    "idealNightsMax": 2,
+    "nearestHubCity": "Hyderabad",
+    "budgetLowPaise": 650000,
+    "budgetMidPaise": 1150000,
+    "budgetComfortPaise": 2100000,
+    "budgetNotes": "Illustrative estimate for 1–2 nights (accommodation + intercity travel from Hyderabad only; excludes meals, local transport & entry tickets).",
+    "activities": [
+      "Ramappa UNESCO Kakatiya temple",
+      "Warangal Fort Kakatiya Kala Thoranam",
+      "Thousand Pillar Temple carvings"
+    ],
+    "lat": 17.9689,
+    "lng": 79.5941,
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/2021_view_of_the_Warangal_Museum%2C_Warangal%2C_Telangana.jpg/1280px-2021_view_of_the_Warangal_Museum%2C_Warangal%2C_Telangana.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:2021_view_of_the_Warangal_Museum,_Warangal,_Telangana.jpg",
+    "imageAttribution": "P. Madhusudan",
+    "imageLicense": "CC0",
+    "imageLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "isFeatured": false,
+    "spots": [
+      {
+        "slug": "thousand-pillar-temple",
+        "name": "Thousand Pillar Temple",
+        "category": "SPIRITUAL",
+        "description": "12th century Hindu temple in Warangal, Telangana.",
+        "defaultDurationMins": 75,
+        "lat": 18.00372,
+        "lng": 79.57475,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Thousand_Pillar_Temple"
+      },
+      {
+        "slug": "kakatiya-zoological-park",
+        "name": "Kakatiya Zoological Park",
+        "category": "NATURE",
+        "description": "Zoo in Hanamkonda, Telangana.",
+        "defaultDurationMins": 90,
+        "lat": 17.99278,
+        "lng": 79.55889,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Kakatiya_Zoological_Park"
+      },
+      {
+        "slug": "warangal-museum",
+        "name": "Warangal Museum",
+        "category": "HERITAGE",
+        "description": "Museum in Warangal, Telangana, India.",
+        "defaultDurationMins": 90,
+        "lat": 17.99096,
+        "lng": 79.58848,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Warangal_Museum"
+      },
+      {
+        "slug": "bhadrakali-temple-warangal",
+        "name": "Bhadrakali Temple, Warangal",
+        "category": "SPIRITUAL",
+        "description": "Hindu temple in Telangana, India.",
+        "defaultDurationMins": 75,
+        "lat": 17.9949,
+        "lng": 79.5828,
+        "sourceUrl": "https://en.wikipedia.org/wiki/Bhadrakali_Temple%2C_Warangal"
+      }
+    ]
+  }
+]

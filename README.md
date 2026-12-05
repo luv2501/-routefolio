@@ -2,7 +2,7 @@
 
 An AI-first domestic Indian travel planning and sandbox booking platform built as an interview-ready **Modular Monolith** at a strict **₹0 operational cost**.
 
-> **Status:** Milestone 0 (Planning, Brand Identity, Design System, Wireframes, System Architecture & Documentation) complete — awaiting M0.10 approval before developer-led Git initialization in M1.1.
+> **Status:** Milestone 0 complete; Milestone 1 (`M1.1–M1.5`: GitHub setup, Next.js frontend scaffold, Express + TypeScript backend, modular structure, health endpoint & centralized error handling) complete — next: `M1.6` Prisma schema & seed data.
 
 ## Key Capabilities (Planned MVP)
 - **Dual-Mode Planning:** Destination-First and Budget-First (Stay + Travel estimates only) grounded across **20 curated Indian destinations** with explicit *"Why recommended"* rationale.
@@ -16,7 +16,9 @@ An AI-first domestic Indian travel planning and sandbox booking platform built a
 - **Database & Cache:** PostgreSQL + Prisma (**Neon Free**) · **Upstash Redis Free** (with PostgreSQL fallback)
 - **AI:** Gemini API Free Tier (primary) -> Groq Free Tier (optional fallback) -> Deterministic Rule-Based Planner
 
-## Repository Map (Current Planning Workspace)
+## Repository Map
+- `frontend/` — Next.js App Router + TypeScript + Tailwind CSS web app & `/api/bff/*` proxy scaffold
+- `backend/` — Express + strict TypeScript 9-module Modular Monolith REST API (`GET /api/v1/health`)
 - `routefolio-brand-assets/` — Official Signature SVG logo marks
 - `planning/` — Approved offline HTML previews (`landing-page.html`, `login-signup.html`, `design-system.html`), local SIL OFL fonts, CC-licensed Indian photos, screenshots, wireframes, and M0.9 architecture files
 - Root Specs: `SRS.md`, `DESIGN.md`, `ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `SECURITY.md`, `TESTING.md`, `TASKS.md`, `DECISIONS.md`, `SERVICE_REGISTRY.md`, `THIRD_PARTY_NOTICES.md`, `PROJECT_RULES.md`, `AGENTS.md`
