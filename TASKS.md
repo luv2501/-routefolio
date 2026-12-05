@@ -12,8 +12,10 @@
 - [x] `M0.9` System architecture, integer paise ER diagram, security & free-tier verification updated
 - [x] `M0.10` Progressive documentation initialized & approved (14 root docs + `planning/` archive)
 
-## Upcoming Milestones (M1 – M7)
-- [ ] **M1 (In Progress — `M1.1` Git & GitHub Setup):** Developer creates GitHub repo (`routefolio`), `.gitignore`, initial commit & `dev` branch workflow; then scaffold `frontend/` + `backend/` Modular Monolith, Prisma schema & 20-destination seed data
+## Milestone 1 — Repository, Frontend & Backend Foundations (`IN PROGRESS`)
+- [x] `M1.1` Git & GitHub repository (`routefolio`), root `.gitignore`, initial documentation commit, `main` and `develop` branches ready
+- [ ] `M1.2` *(In Progress — Planning Phase)* Next.js frontend scaffold inside `frontend/` (`TypeScript`, `App Router`, `Tailwind CSS`, `ESLint`, `src/`, `@/*` alias, approved `Bricolage Grotesque` & `Plus Jakarta Sans` fonts)
+- [ ] `M1.3` Express Modular Monolith backend scaffold inside `backend/`, Prisma schema (`*_paise`) & 20-destination seed data
 - [ ] **M2:** Next.js BFF cookie/CSRF/HMAC+nonce bridge, Google OAuth, isolated Demo OTP, RBAC & consent preferences
 - [ ] **M3:** Design system tokens, `Routefolio.` layout shell, landing page, `/destinations`, `/saved`, `/how-it-works`
 - [ ] **M4:** Quota-governed AI planner (Gemini -> Groq -> Deterministic), Budget-First recommendations & Copilot approval diff
