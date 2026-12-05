@@ -41,12 +41,39 @@ function validatePostgresUrl(
   return trimmed;
 }
 
+function validateOptionalHttpsUrl(
+  value: string | undefined,
+  name: string
+): string | undefined {
+  if (!value || value.trim() === "") return undefined;
+  const trimmed = value.trim();
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(trimmed);
+  } catch {
+    throw new Error(`${name} must be a valid URL.`);
+  }
+  if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+    throw new Error(`${name} must use http:// or https:// protocol.`);
+  }
+  return trimmed.replace(/\/+$/, "");
+}
+
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   CORS_ORIGIN: z.string().trim().min(1).default("http://localhost:3000"),
   DATABASE_URL: z.string().optional(),
   DIRECT_URL: z.string().optional(),
+  BFF_SHARED_SECRET: z.string().optional(),
+  UPSTASH_REDIS_REST_URL: z.string().optional(),
+  UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
+  SESSION_TTL_HOURS: z.coerce.number().int().min(1).max(720).default(168),
+  BFF_MAX_SKEW_SECONDS: z.coerce.number().int().min(5).max(300).default(60),
+  RATE_LIMIT_WINDOW_SECONDS: z.coerce.number().int().min(10).max(3600).default(60),
+  RATE_LIMIT_PUBLIC_MAX: z.coerce.number().int().min(5).max(1000).default(60),
+  RATE_LIMIT_AUTH_MAX: z.coerce.number().int().min(5).max(1000).default(120),
+  RATE_LIMIT_SENSITIVE_MAX: z.coerce.number().int().min(1).max(200).default(15),
 });
 
 assertNoLivePaymentKeys();
@@ -85,8 +112,33 @@ for (const origin of corsOrigins) {
 const databaseUrl = validatePostgresUrl(parsed.data.DATABASE_URL, "DATABASE_URL");
 const directUrl = validatePostgresUrl(parsed.data.DIRECT_URL, "DIRECT_URL");
 
-if (parsed.data.NODE_ENV === "production" && !databaseUrl) {
-  throw new Error("DATABASE_URL is required in production environment.");
+const bffSharedSecret = parsed.data.BFF_SHARED_SECRET?.trim() || undefined;
+if (bffSharedSecret && bffSharedSecret.length < 32) {
+  throw new Error("BFF_SHARED_SECRET must be at least 32 characters long.");
+}
+
+const upstashRedisRestUrl = validateOptionalHttpsUrl(
+  parsed.data.UPSTASH_REDIS_REST_URL,
+  "UPSTASH_REDIS_REST_URL"
+);
+const upstashRedisRestToken = parsed.data.UPSTASH_REDIS_REST_TOKEN?.trim() || undefined;
+
+if (
+  (upstashRedisRestUrl && !upstashRedisRestToken) ||
+  (!upstashRedisRestUrl && upstashRedisRestToken)
+) {
+  throw new Error(
+    "Both UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN must be set together."
+  );
+}
+
+if (parsed.data.NODE_ENV === "production") {
+  if (!databaseUrl) {
+    throw new Error("DATABASE_URL is required in production environment.");
+  }
+  if (!bffSharedSecret) {
+    throw new Error("BFF_SHARED_SECRET is required in production environment.");
+  }
 }
 
 export const env = {
@@ -95,5 +147,14 @@ export const env = {
   corsOrigins,
   databaseUrl,
   directUrl,
+  bffSharedSecret,
+  upstashRedisRestUrl,
+  upstashRedisRestToken,
+  sessionTtlHours: parsed.data.SESSION_TTL_HOURS,
+  bffMaxSkewSeconds: parsed.data.BFF_MAX_SKEW_SECONDS,
+  rateLimitWindowSeconds: parsed.data.RATE_LIMIT_WINDOW_SECONDS,
+  rateLimitPublicMax: parsed.data.RATE_LIMIT_PUBLIC_MAX,
+  rateLimitAuthMax: parsed.data.RATE_LIMIT_AUTH_MAX,
+  rateLimitSensitiveMax: parsed.data.RATE_LIMIT_SENSITIVE_MAX,
   isProduction: parsed.data.NODE_ENV === "production",
 } as const;

@@ -23,7 +23,9 @@
 - [x] `M1.8` Deterministic sandbox hotel (`300`) & transport (`641`) inventory + idempotent `prisma/seed.ts` (verified across 2 consecutive runs with zero duplicates)
 - [x] `M1.9` ESLint + Prettier formatting across `frontend/` & `backend/`, GitHub Actions CI (`.github/workflows/ci.yml` without prod DB creds), SSL `verify-full` normalization & showcase fixture isolation
 - [x] `M1.10` End-to-end M1 verification (`frontend` `/api/bff/health` -> `backend` `/api/v1/health` -> Neon PostgreSQL), `TASKS.md` & `README.md` finalized
-- [ ] **M2:** Next.js BFF cookie/CSRF/HMAC+nonce bridge, Google OAuth, isolated Demo OTP, RBAC & consent preferences
+## Milestone 2 — Authentication & Security (`IN PROGRESS`)
+- [x] `M2.1` *(Batch 1)* Secure opaque sessions (`/api/v1/auth/me`, `/logout`, `/account`), `HttpOnly` cookie & signed double-submit CSRF (`rf_csrf` + `X-CSRF-Token`), Next.js BFF HMAC+timestamp+nonce anti-replay bridge, RBAC guards & Upstash Redis REST + PostgreSQL fallback rate limiter
+- [ ] `M2.2` *(Batch 2)* Google OAuth 2.0, isolated per-visitor Demo OTP, guest draft merge & consent preferences (`/onboarding`, `/settings/preferences`)
 - [ ] **M3:** Design system tokens, `Routefolio.` layout shell, landing page, `/destinations`, `/saved`, `/how-it-works`
 - [ ] **M4:** Quota-governed AI planner (Gemini -> Groq -> Deterministic), Budget-First recommendations & Copilot approval diff
 - [ ] **M5:** Provider Adapter discovery (`/discover`) + MapLibre/OpenFreeMap interactive maps + Google Maps deep links
