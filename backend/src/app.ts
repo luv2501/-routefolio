@@ -2,11 +2,7 @@ import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env.js";
-import {
-  AppError,
-  errorHandler,
-  notFoundHandler,
-} from "./middlewares/errorHandler.js";
+import { AppError, errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 import { requestIdMiddleware } from "./middlewares/requestId.js";
 import { healthRouter } from "./routes/health.routes.js";
 
@@ -29,9 +25,7 @@ export function createApp(): express.Express {
           callback(null, true);
           return;
         }
-        callback(
-          new AppError(403, "CORS_FORBIDDEN", "Origin is not allowed by CORS.")
-        );
+        callback(new AppError(403, "CORS_FORBIDDEN", "Origin is not allowed by CORS."));
       },
       credentials: true,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],

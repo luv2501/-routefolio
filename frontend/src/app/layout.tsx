@@ -48,8 +48,7 @@ const plusJakartaSans = localFont({
 
 export const metadata: Metadata = {
   title: "Routefolio. — Carving routes, creating memories.",
-  description:
-    "AI-first domestic Indian travel planning and sandbox booking platform.",
+  description: "AI-first domestic Indian travel planning and sandbox booking platform.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

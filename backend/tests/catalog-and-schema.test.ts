@@ -33,8 +33,14 @@ test("Curated destination catalog has >= 100 destinations across all regions and
   }
 
   for (const dest of destinations) {
-    assert.ok(Number.isInteger(dest.budgetLowPaise), `${dest.slug} low paise must be integer`);
-    assert.ok(Number.isInteger(dest.budgetMidPaise), `${dest.slug} mid paise must be integer`);
+    assert.ok(
+      Number.isInteger(dest.budgetLowPaise),
+      `${dest.slug} low paise must be integer`
+    );
+    assert.ok(
+      Number.isInteger(dest.budgetMidPaise),
+      `${dest.slug} mid paise must be integer`
+    );
     assert.ok(
       Number.isInteger(dest.budgetComfortPaise),
       `${dest.slug} comfort paise must be integer`
@@ -49,7 +55,10 @@ test("Curated destination catalog has >= 100 destinations across all regions and
     );
     assert.ok(dest.spots.length >= 2, `${dest.slug} needs >= 2 curated spots`);
     assert.ok(dest.imageAttribution.trim().length >= 2);
-    assert.ok(dest.imageLicenseUrl.startsWith("https://") || dest.imageLicenseUrl.startsWith("http://"));
+    assert.ok(
+      dest.imageLicenseUrl.startsWith("https://") ||
+        dest.imageLicenseUrl.startsWith("http://")
+    );
   }
 });
 
@@ -60,7 +69,11 @@ test("Sandbox hotel and transport inventory generates deterministic unique recor
 
   for (const dest of destinations) {
     const hotels = buildSandboxHotelsForDestination(dest);
-    assert.equal(hotels.length, 3, `${dest.slug} must have BUDGET/BALANCED/COMFORT sandbox stays`);
+    assert.equal(
+      hotels.length,
+      3,
+      `${dest.slug} must have BUDGET/BALANCED/COMFORT sandbox stays`
+    );
     for (const h of hotels) {
       assert.equal(hotelCodes.has(h.code), false, `Duplicate hotel code ${h.code}`);
       hotelCodes.add(h.code);
@@ -69,7 +82,10 @@ test("Sandbox hotel and transport inventory generates deterministic unique recor
     }
 
     const transports = buildSandboxTransportsForDestination(dest);
-    assert.ok(transports.length >= 1, `${dest.slug} must have >= 1 sandbox transport option`);
+    assert.ok(
+      transports.length >= 1,
+      `${dest.slug} must have >= 1 sandbox transport option`
+    );
     for (const tr of transports) {
       assert.equal(
         transportCodes.has(tr.code),
@@ -83,7 +99,10 @@ test("Sandbox hotel and transport inventory generates deterministic unique recor
     }
   }
 
-  assert.ok(hotelCodes.size >= 300, `Expected >= 300 sandbox hotels, got ${hotelCodes.size}`);
+  assert.ok(
+    hotelCodes.size >= 300,
+    `Expected >= 300 sandbox hotels, got ${hotelCodes.size}`
+  );
   assert.ok(
     transportCodes.size >= 250,
     `Expected >= 250 sandbox transports, got ${transportCodes.size}`

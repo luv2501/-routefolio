@@ -31,9 +31,9 @@ export default function FoundationCheckPage() {
             Frontend foundation ready.
           </h1>
           <p className="text-sm text-ink-muted leading-relaxed">
-            Carving routes, creating memories. Next.js App Router, strict
-            TypeScript, Tailwind CSS tokens, and approved Google Fonts are
-            configured for M1.2 verification.
+            Carving routes, creating memories. Next.js App Router, strict TypeScript,
+            Tailwind CSS tokens, and approved Google Fonts are configured for M1.2
+            verification.
           </p>
         </div>
 

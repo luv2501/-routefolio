@@ -2,6 +2,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import pg from "pg";
 import { env } from "../config/env.js";
 import { PrismaClient } from "../generated/prisma/client.js";
+import { normalizePostgresSslUrl } from "./dbUrl.js";
 import { logger } from "./logger.js";
 
 const globalForPrisma = globalThis as unknown as {
@@ -19,7 +20,7 @@ function createPrismaClient(): PrismaClient {
   const pool =
     globalForPrisma.pgPool ??
     new pg.Pool({
-      connectionString: env.databaseUrl,
+      connectionString: normalizePostgresSslUrl(env.databaseUrl),
       max: 5,
       idleTimeoutMillis: 10_000,
       connectionTimeoutMillis: 10_000,

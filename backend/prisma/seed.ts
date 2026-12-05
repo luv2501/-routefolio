@@ -3,6 +3,8 @@ import crypto from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import pg from "pg";
 import { PrismaClient } from "../src/generated/prisma/client.js";
+import { normalizePostgresSslUrl } from "../src/shared/dbUrl.js";
+import { SHOWCASE_FIXTURE_USER_ID } from "../src/shared/ownership.js";
 import { loadCuratedDestinations } from "./data/catalog-loader.js";
 import {
   buildSandboxHotelsForDestination,
@@ -16,7 +18,7 @@ function requireSeedDatabaseUrl(): string {
       "Missing DATABASE_URL / DIRECT_URL in backend/.env. Set Neon PostgreSQL credentials before running prisma seed."
     );
   }
-  return url;
+  return normalizePostgresSslUrl(url);
 }
 
 export async function runSeed(externalPrisma?: PrismaClient): Promise<{
@@ -212,12 +214,8 @@ export async function runSeed(externalPrisma?: PrismaClient): Promise<{
       },
     });
 
-    if (
-      munnarDest &&
-      munnarDest.sandboxHotels[0] &&
-      munnarDest.sandboxTransports[0]
-    ) {
-      const showcaseUserId = "00000000-0000-4000-8000-000000000001";
+    if (munnarDest && munnarDest.sandboxHotels[0] && munnarDest.sandboxTransports[0]) {
+      const showcaseUserId = SHOWCASE_FIXTURE_USER_ID;
       const showcaseTripId = "00000000-0000-4000-8000-000000000101";
       const showcaseHotel = munnarDest.sandboxHotels[0];
       const showcaseTransport = munnarDest.sandboxTransports[0];
@@ -232,8 +230,7 @@ export async function runSeed(externalPrisma?: PrismaClient): Promise<{
       const simulatedTaxPaise = Math.round(
         (staySubtotalPaise + transportSubtotalPaise) * 0.05
       );
-      const totalPaise =
-        staySubtotalPaise + transportSubtotalPaise + simulatedTaxPaise;
+      const totalPaise = staySubtotalPaise + transportSubtotalPaise + simulatedTaxPaise;
 
       await prisma.user.upsert({
         where: { id: showcaseUserId },
@@ -279,9 +276,7 @@ export async function runSeed(externalPrisma?: PrismaClient): Promise<{
       });
 
       for (let d = 1; d <= nights + 1; d++) {
-        const tripDate = new Date(
-          startDate.getTime() + (d - 1) * 24 * 60 * 60 * 1000
-        );
+        const tripDate = new Date(startDate.getTime() + (d - 1) * 24 * 60 * 60 * 1000);
         const day = await prisma.tripDay.upsert({
           where: {
             tripId_dayNumber: { tripId: showcaseTripId, dayNumber: d },

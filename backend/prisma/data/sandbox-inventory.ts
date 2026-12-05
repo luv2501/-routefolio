@@ -45,12 +45,7 @@ const HUB_COORDS: Record<string, { lat: number; lng: number }> = {
   Ranchi: { lat: 23.3441, lng: 85.3096 },
 };
 
-function haversineKm(
-  lat1: number,
-  lng1: number,
-  lat2: number,
-  lng2: number
-): number {
+function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const r = 6371;
   const dLat = toRad(lat2 - lat1);
@@ -176,12 +171,12 @@ function selectOriginHubs(dest: DestinationSeed): string[] {
     dest.region === "SOUTH"
       ? ["Bengaluru", "Chennai", "Mumbai"]
       : dest.region === "EAST" || dest.region === "NORTHEAST"
-      ? ["Kolkata", "Delhi"]
-      : dest.region === "WEST"
-      ? ["Mumbai", "Delhi", "Ahmedabad"]
-      : dest.region === "ISLANDS"
-      ? ["Chennai", "Kolkata", "Kochi"]
-      : ["Delhi", "Mumbai"];
+        ? ["Kolkata", "Delhi"]
+        : dest.region === "WEST"
+          ? ["Mumbai", "Delhi", "Ahmedabad"]
+          : dest.region === "ISLANDS"
+            ? ["Chennai", "Kolkata", "Kochi"]
+            : ["Delhi", "Mumbai"];
 
   for (const h of nationalConnectors) {
     if (!hubs.includes(h)) hubs.push(h);
@@ -264,7 +259,8 @@ export function buildSandboxTransportsForDestination(
 
   // Guarantee at least one regional connector route even for major hub cities themselves
   if (routes.length === 0) {
-    const fallbackOrigin = dest.name === "Delhi" || dest.name === "New Delhi" ? "Jaipur" : "Delhi";
+    const fallbackOrigin =
+      dest.name === "Delhi" || dest.name === "New Delhi" ? "Jaipur" : "Delhi";
     const hub = HUB_COORDS[fallbackOrigin]!;
     const distanceKm = Math.max(180, haversineKm(hub.lat, hub.lng, dest.lat, dest.lng));
     const originSlug = fallbackOrigin.toLowerCase();

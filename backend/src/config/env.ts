@@ -23,7 +23,10 @@ function assertNoLivePaymentKeys(): void {
   }
 }
 
-function validatePostgresUrl(value: string | undefined, name: string): string | undefined {
+function validatePostgresUrl(
+  value: string | undefined,
+  name: string
+): string | undefined {
   if (!value || value.trim() === "") return undefined;
   const trimmed = value.trim();
   let parsedUrl: URL;
@@ -32,19 +35,14 @@ function validatePostgresUrl(value: string | undefined, name: string): string | 
   } catch {
     throw new Error(`${name} must be a valid PostgreSQL connection URL.`);
   }
-  if (
-    parsedUrl.protocol !== "postgresql:" &&
-    parsedUrl.protocol !== "postgres:"
-  ) {
+  if (parsedUrl.protocol !== "postgresql:" && parsedUrl.protocol !== "postgres:") {
     throw new Error(`${name} must use postgresql:// or postgres:// protocol.`);
   }
   return trimmed;
 }
 
 const envSchema = z.object({
-  NODE_ENV: z
-    .enum(["development", "test", "production"])
-    .default("development"),
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   CORS_ORIGIN: z.string().trim().min(1).default("http://localhost:3000"),
   DATABASE_URL: z.string().optional(),
@@ -71,9 +69,7 @@ if (corsOrigins.length === 0) {
 
 for (const origin of corsOrigins) {
   if (origin === "*") {
-    throw new Error(
-      "Wildcard '*' CORS_ORIGIN is disallowed. Specify explicit origins."
-    );
+    throw new Error("Wildcard '*' CORS_ORIGIN is disallowed. Specify explicit origins.");
   }
   let url: URL;
   try {

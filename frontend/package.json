@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" eslint.config.mjs next.config.ts",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\" eslint.config.mjs next.config.ts"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -20,6 +23,8 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }

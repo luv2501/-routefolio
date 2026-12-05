@@ -2,10 +2,7 @@ const SENSITIVE_KEY_PATTERN =
   /(secret|token|password|authorization|cookie|otp|key|credential|email|phone|databaseurl|directurl|connectionstring)/i;
 
 function sanitizeString(input: string): string {
-  return input.replace(
-    /postgres(?:ql)?:\/\/[^\s@]+@/gi,
-    "postgresql://[REDACTED]@"
-  );
+  return input.replace(/postgres(?:ql)?:\/\/[^\s@]+@/gi, "postgresql://[REDACTED]@");
 }
 
 function sanitizeMeta(

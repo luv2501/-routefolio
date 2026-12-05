@@ -62,11 +62,9 @@ export const DestinationSeedSchema = z
     budgetLowPaise: z.number().int().positive(),
     budgetMidPaise: z.number().int().positive(),
     budgetComfortPaise: z.number().int().positive(),
-    budgetNotes: z
-      .string()
-      .refine((v) => v.toLowerCase().includes("estimate"), {
-        message: "budgetNotes must explicitly state estimate scope",
-      }),
+    budgetNotes: z.string().refine((v) => v.toLowerCase().includes("estimate"), {
+      message: "budgetNotes must explicitly state estimate scope",
+    }),
     activities: z.array(z.string().min(3)).min(2),
     lat: z.number().min(6.0).max(38.0),
     lng: z.number().min(68.0).max(98.0),
@@ -91,8 +89,7 @@ export const DestinationSeedSchema = z
   })
   .refine(
     (d) =>
-      d.budgetLowPaise <= d.budgetMidPaise &&
-      d.budgetMidPaise <= d.budgetComfortPaise,
+      d.budgetLowPaise <= d.budgetMidPaise && d.budgetMidPaise <= d.budgetComfortPaise,
     {
       message: "Budget estimate tiers must be non-decreasing in integer paise",
     }
@@ -126,9 +123,7 @@ export function loadCuratedDestinations(
 
     for (const row of rows) {
       if (seenSlugs.has(row.slug)) {
-        throw new Error(
-          `Duplicate destination slug '${row.slug}' detected in ${file}`
-        );
+        throw new Error(`Duplicate destination slug '${row.slug}' detected in ${file}`);
       }
       seenSlugs.add(row.slug);
 
