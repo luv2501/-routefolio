@@ -1,0 +1,14 @@
+# Architectural Decision Records (`DECISIONS.md`) — `Routefolio.`
+
+| ADR | Decision | Alternatives Rejected | Key Rationale & Interview Trade-Off |
+| :--- | :--- | :--- | :--- |
+| **ADR-001** | **Separate Frontend (Next.js/Vercel) + Express Modular Monolith (Render)** | Unified Next.js backend; Microservices | Demonstrates real cross-origin BFF/API boundaries and 9 clean domain modules with ACID transactions, avoiding microservices overhead at ₹0. |
+| **ADR-002** | **Next.js BFF Proxy with `HttpOnly` Cookies + HMAC/Nonce Bridge** | Browser-to-Render cross-site cookies; `localStorage` JWT | Avoids third-party cookie blocks across `vercel.app`/`onrender.com`, mitigates XSS (`HttpOnly`), and prevents replay via signed nonces + ±60s timestamps. |
+| **ADR-003** | **Neon Free PostgreSQL (`-pooler`) + Upstash Redis Free (with PG fallback)** | Render Free Postgres; Redis-only state | Render Free PG deletes after 30 days. Neon stays permanent at ₹0; Upstash survives Render 15m spin-downs with PG tables as zero-dependency fallback. |
+| **ADR-004** | **Integer Paise (`*_paise`) for All Money Columns** | Floating-point INR; whole-Rupee Int | Eliminates IEEE-754 rounding issues in taxes/splits and aligns cleanly with Indian payment gateway arithmetic. |
+| **ADR-005** | **Curated Indian Sandbox DB Behind Provider Adapter** | Amadeus Self-Service; IRCTC/redBus; live LiteAPI/Duffel in MVP | Amadeus Self-Service shut down July 17, 2026; IRCTC/redBus require corporate KYC & ₹1L+ deposits. Adapter keeps MVP ₹0 and deterministic while enabling future plugins. |
+| **ADR-006** | **Internal Deterministic Payment Simulator First** | Live payments; mandatory Razorpay KYC | Zero financial credential risk; exercises full order creation, HMAC signature verification, webhook deduplication, and atomic state transitions at ₹0. |
+| **ADR-007** | **Isolated Per-Visitor Demo Mobile OTP (No Real SMS)** | Firebase Phone Auth; MSG91 DLT | Firebase Blaze costs ~₹6/SMS after 10/day without DLT; Indian CPaaS needs entity DLT KYC. Per-visitor isolation prevents reviewer state collisions. |
+| **ADR-008** | **Zero-PII AI Requests + Isolated Personalized Cache + Tiered Fallback** | Sending raw user context; shared cache | Protects user privacy on free-tier LLMs, prevents cross-user cache leaks, and guarantees resilience under `429` limits via Groq/Deterministic fallback. |
+| **ADR-009** | **MapLibre + OpenFreeMap + External Google Maps URLs** | Google Maps JS/Directions API; Mapbox | Google Maps & Mapbox free tiers require credit cards. OpenFreeMap + MapLibre are ₹0 keyless; external Maps URLs avoid fake verified-route claims. |
+| **ADR-010** | **Deccan Forest & Limestone + Two-Font Lock (`Bricolage Grotesque`, `Plus Jakarta Sans`)** | Multi-font/monospace clutter; AGPL travel templates | Cohesive editorial identity with verified WCAG AA contrast (`>= 4.5:1`) and zero AGPL copyleft code contamination. |
