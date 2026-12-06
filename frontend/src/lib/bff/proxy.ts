@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import type { NextRequest } from "next/server";
 import { getBackendInternalUrl, getBffSharedSecret } from "./config";
-import { SESSION_COOKIE_NAME } from "./cookies";
+import { GUEST_DRAFT_COOKIE_NAME, SESSION_COOKIE_NAME } from "./cookies";
 
 export function sha256Hex(input: string): string {
   return crypto.createHash("sha256").update(input, "utf8").digest("hex");
@@ -44,6 +44,7 @@ export async function forwardToExpress(options: {
 }): Promise<ForwardResult> {
   const secret = getBffSharedSecret();
   const sessionToken = options.req.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const guestDraftToken = options.req.cookies.get(GUEST_DRAFT_COOKIE_NAME)?.value;
 
   if (!secret) {
     return {
@@ -77,6 +78,10 @@ export async function forwardToExpress(options: {
 
   if (sessionToken) {
     upstreamHeaders["X-Session-Token"] = sessionToken;
+  }
+
+  if (guestDraftToken) {
+    upstreamHeaders["X-Guest-Draft-Token"] = guestDraftToken;
   }
 
   const idempotencyKey = options.req.headers.get("idempotency-key");

@@ -23,9 +23,10 @@
 - [x] `M1.8` Deterministic sandbox hotel (`300`) & transport (`641`) inventory + idempotent `prisma/seed.ts` (verified across 2 consecutive runs with zero duplicates)
 - [x] `M1.9` ESLint + Prettier formatting across `frontend/` & `backend/`, GitHub Actions CI (`.github/workflows/ci.yml` without prod DB creds), SSL `verify-full` normalization & showcase fixture isolation
 - [x] `M1.10` End-to-end M1 verification (`frontend` `/api/bff/health` -> `backend` `/api/v1/health` -> Neon PostgreSQL), `TASKS.md` & `README.md` finalized
-## Milestone 2 — Authentication & Security (`IN PROGRESS`)
+## Milestone 2 — Authentication & Security (`COMPLETE`)
 - [x] `M2.1` *(Batch 1)* Secure opaque sessions (`/api/v1/auth/me`, `/logout`, `/account`), `HttpOnly` cookie & signed double-submit CSRF (`rf_csrf` + `X-CSRF-Token`), Next.js BFF HMAC+timestamp+nonce anti-replay bridge, RBAC guards & Upstash Redis REST + PostgreSQL fallback rate limiter
-- [ ] `M2.2` *(Batch 2)* Google OAuth 2.0, isolated per-visitor Demo OTP, guest draft merge & consent preferences (`/onboarding`, `/settings/preferences`)
+- [x] `M2.2` *(Batch 2)* Google OAuth 2.0 PKCE+OIDC (`jose` JWKS+nonce verification & open-redirect protection), isolated per-visitor Demo Mobile OTP (`demo_otp_challenges`), 48h guest sessions & atomic guest draft merging, session rotation (`/session/rotate`), RBAC (`requireAdmin`), and consent-based `preferences` (`/api/v1/preferences`) using Neon PostgreSQL fallback (zero Redis required)
+- [x] `M2.3` *(Batch 3)* Approved `/login` split-screen UI, `/auth/callback`, Google Sign-In + Demo OTP + Guest + Logout integration, protected routes (`/onboarding`, `/admin`, `/plan` draft/merge check), loading/error states, `GET /api/v1/admin/ping` RBAC endpoint & live manual Google OAuth verification on Neon PostgreSQL
 - [ ] **M3:** Design system tokens, `Routefolio.` layout shell, landing page, `/destinations`, `/saved`, `/how-it-works`
 - [ ] **M4:** Quota-governed AI planner (Gemini -> Groq -> Deterministic), Budget-First recommendations & Copilot approval diff
 - [ ] **M5:** Provider Adapter discovery (`/discover`) + MapLibre/OpenFreeMap interactive maps + Google Maps deep links

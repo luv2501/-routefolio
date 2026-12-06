@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 import "./globals.css";
 
 const bricolageGrotesque = localFont({
@@ -55,10 +56,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-canvas text-ink font-sans">
-        {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('rf_theme');if(t==='dark'||t==='light'){document.documentElement.classList.add(t);}}catch(e){}",
+          }}
+        />
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );

@@ -74,6 +74,28 @@ export function serializeActorProfile(auth: AuthContext) {
   };
 }
 
+export async function rotateSessionForAuth(auth: AuthContext): Promise<IssuedSession> {
+  const prisma = getPrisma();
+  const now = new Date();
+  await prisma.$transaction([
+    prisma.session.updateMany({
+      where: { id: auth.sessionId, userId: auth.userId, revokedAt: null },
+      data: { revokedAt: now },
+    }),
+    prisma.auditLog.create({
+      data: {
+        actorUserId: auth.userId,
+        actorIsDemo: auth.isDemo,
+        action: "SESSION_ROTATED",
+        resourceType: "session",
+        resourceId: auth.sessionId,
+      },
+    }),
+  ]);
+
+  return createSessionForUser(auth.userId);
+}
+
 export async function revokeSessionById(auth: AuthContext): Promise<void> {
   const prisma = getPrisma();
   const now = new Date();

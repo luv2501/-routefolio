@@ -5,6 +5,8 @@ import { getAllowedSiteOrigins } from "./config";
 export const SESSION_COOKIE_NAME = "rf_session";
 export const CSRF_COOKIE_NAME = "rf_csrf";
 export const GUEST_DRAFT_COOKIE_NAME = "rf_guest_draft";
+export const OAUTH_TX_COOKIE_NAME = "rf_oauth_tx";
+export const DEMO_VISITOR_COOKIE_NAME = "rf_demo_visitor";
 
 const IS_PROD = process.env.NODE_ENV === "production";
 
@@ -70,6 +72,62 @@ export function setCsrfCookie(res: NextResponse, csrfToken: string): void {
     path: "/",
     maxAge: 60 * 60 * 24,
   });
+}
+
+export function setOAuthTxCookie(res: NextResponse, stateHash: string): void {
+  res.cookies.set(OAUTH_TX_COOKIE_NAME, stateHash, {
+    httpOnly: true,
+    secure: IS_PROD,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 10,
+  });
+}
+
+export function clearOAuthTxCookie(res: NextResponse): void {
+  res.cookies.set(OAUTH_TX_COOKIE_NAME, "", {
+    httpOnly: true,
+    secure: IS_PROD,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
+}
+
+export function setDemoVisitorCookie(res: NextResponse, visitorKey: string): void {
+  res.cookies.set(DEMO_VISITOR_COOKIE_NAME, visitorKey, {
+    httpOnly: true,
+    secure: IS_PROD,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 24,
+  });
+}
+
+export function setGuestDraftCookie(res: NextResponse, guestDraftToken: string): void {
+  res.cookies.set(GUEST_DRAFT_COOKIE_NAME, guestDraftToken, {
+    httpOnly: true,
+    secure: IS_PROD,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 60 * 60 * 48,
+  });
+}
+
+export function clearGuestDraftCookie(res: NextResponse): void {
+  res.cookies.set(GUEST_DRAFT_COOKIE_NAME, "", {
+    httpOnly: true,
+    secure: IS_PROD,
+    sameSite: "lax",
+    path: "/",
+    maxAge: 0,
+  });
+}
+
+export function maxAgeFromIsoExpiry(expiresAtIso?: string): number {
+  if (!expiresAtIso) return 60 * 60 * 24 * 7;
+  const diffSeconds = Math.floor((new Date(expiresAtIso).getTime() - Date.now()) / 1000);
+  return Math.max(60, diffSeconds);
 }
 
 export type CsrfCheckResult =

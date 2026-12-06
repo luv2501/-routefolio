@@ -41,7 +41,7 @@ function validatePostgresUrl(
   return trimmed;
 }
 
-function validateOptionalHttpsUrl(
+function validateOptionalHttpUrl(
   value: string | undefined,
   name: string
 ): string | undefined {
@@ -68,7 +68,20 @@ const envSchema = z.object({
   BFF_SHARED_SECRET: z.string().optional(),
   UPSTASH_REDIS_REST_URL: z.string().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
+  GOOGLE_REDIRECT_URI: z.string().optional(),
+  GOOGLE_JWKS_URL: z
+    .string()
+    .optional()
+    .default("https://www.googleapis.com/oauth2/v3/certs"),
+  GOOGLE_TOKEN_URL: z.string().optional().default("https://oauth2.googleapis.com/token"),
+  ADMIN_EMAILS: z.string().optional(),
+  OTP_PEPPER: z.string().optional(),
   SESSION_TTL_HOURS: z.coerce.number().int().min(1).max(720).default(168),
+  DEMO_OTP_TTL_SECONDS: z.coerce.number().int().min(60).max(900).default(300),
+  DEMO_USER_TTL_HOURS: z.coerce.number().int().min(1).max(72).default(24),
+  GUEST_DRAFT_TTL_HOURS: z.coerce.number().int().min(1).max(168).default(48),
   BFF_MAX_SKEW_SECONDS: z.coerce.number().int().min(5).max(300).default(60),
   RATE_LIMIT_WINDOW_SECONDS: z.coerce.number().int().min(10).max(3600).default(60),
   RATE_LIMIT_PUBLIC_MAX: z.coerce.number().int().min(5).max(1000).default(60),
@@ -117,7 +130,7 @@ if (bffSharedSecret && bffSharedSecret.length < 32) {
   throw new Error("BFF_SHARED_SECRET must be at least 32 characters long.");
 }
 
-const upstashRedisRestUrl = validateOptionalHttpsUrl(
+const upstashRedisRestUrl = validateOptionalHttpUrl(
   parsed.data.UPSTASH_REDIS_REST_URL,
   "UPSTASH_REDIS_REST_URL"
 );
@@ -130,6 +143,35 @@ if (
   throw new Error(
     "Both UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN must be set together."
   );
+}
+
+const googleClientId = parsed.data.GOOGLE_CLIENT_ID?.trim() || undefined;
+const googleClientSecret = parsed.data.GOOGLE_CLIENT_SECRET?.trim() || undefined;
+const googleRedirectUri = validateOptionalHttpUrl(
+  parsed.data.GOOGLE_REDIRECT_URI,
+  "GOOGLE_REDIRECT_URI"
+);
+const googleJwksUrl =
+  validateOptionalHttpUrl(parsed.data.GOOGLE_JWKS_URL, "GOOGLE_JWKS_URL") ??
+  "https://www.googleapis.com/oauth2/v3/certs";
+const googleTokenUrl =
+  validateOptionalHttpUrl(parsed.data.GOOGLE_TOKEN_URL, "GOOGLE_TOKEN_URL") ??
+  "https://oauth2.googleapis.com/token";
+
+if ((googleClientId && !googleClientSecret) || (!googleClientId && googleClientSecret)) {
+  throw new Error(
+    "GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET must be configured together."
+  );
+}
+
+const adminEmails = (parsed.data.ADMIN_EMAILS ?? "")
+  .split(",")
+  .map((e) => e.trim().toLowerCase())
+  .filter(Boolean);
+
+const otpPepper = parsed.data.OTP_PEPPER?.trim() || undefined;
+if (otpPepper && otpPepper.length < 16) {
+  throw new Error("OTP_PEPPER must be at least 16 characters long when set.");
 }
 
 if (parsed.data.NODE_ENV === "production") {
@@ -150,7 +192,17 @@ export const env = {
   bffSharedSecret,
   upstashRedisRestUrl,
   upstashRedisRestToken,
+  googleClientId,
+  googleClientSecret,
+  googleRedirectUri,
+  googleJwksUrl,
+  googleTokenUrl,
+  adminEmails,
+  otpPepper,
   sessionTtlHours: parsed.data.SESSION_TTL_HOURS,
+  demoOtpTtlSeconds: parsed.data.DEMO_OTP_TTL_SECONDS,
+  demoUserTtlHours: parsed.data.DEMO_USER_TTL_HOURS,
+  guestDraftTtlHours: parsed.data.GUEST_DRAFT_TTL_HOURS,
   bffMaxSkewSeconds: parsed.data.BFF_MAX_SKEW_SECONDS,
   rateLimitWindowSeconds: parsed.data.RATE_LIMIT_WINDOW_SECONDS,
   rateLimitPublicMax: parsed.data.RATE_LIMIT_PUBLIC_MAX,

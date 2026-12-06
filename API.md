@@ -18,7 +18,8 @@
 | **System** | `GET /api/v1/health` | Public | Returns service, Neon DB, and Redis/fallback status |
 | **Auth** | `GET /api/v1/auth/google/url` · `POST /api/v1/auth/google/callback` | Public | PKCE/state verified; returns opaque session + merges matching `guestDraftToken` |
 | **Auth** | `POST /api/v1/auth/demo-otp/request` · `POST /api/v1/auth/demo-otp/verify` | Public | Demo accounts only; rate-limited; issues isolated `DEMO_USER` session (24h TTL) |
-| **Auth** | `GET /api/v1/auth/me` · `POST /api/v1/auth/logout` · `DELETE /api/v1/auth/account` | Authenticated | Session lookup, token revocation, cascade account & data deletion |
+| **Auth** | `POST /api/v1/auth/guest/session` · `GET/POST /api/v1/auth/guest/drafts` | Guest | Signed `rf_guest_draft` token (48h TTL); drafts atomically claimed on sign-in |
+| **Auth** | `GET /api/v1/auth/me` · `POST /api/v1/auth/session/rotate` · `POST /api/v1/auth/logout` · `DELETE /api/v1/auth/account` | Authenticated | Session lookup, atomic token rotation, token revocation, cascade account & data deletion |
 | **Preferences** | `GET /api/v1/preferences` · `PUT /api/v1/preferences` · `DELETE /api/v1/preferences` | `user`, `demo_user` | Requires `optInConsent: true` to store preferences; `DELETE` wipes & increments version |
 | **Destinations** | `GET /api/v1/destinations` · `GET /api/v1/destinations/:slug` | Public | Filters by `category`, `month`, `maxBudgetPaise`; returns paise amounts |
 | **Saved** | `GET /api/v1/saved` · `POST/DELETE /api/v1/saved/:destinationId` | Authenticated | Wishlist toggle synced across discovery cards & `/saved` |
@@ -29,4 +30,4 @@
 | **Discovery** | `GET /api/v1/discovery/hotels` · `GET /api/v1/discovery/transport` | Public | Queries Provider Adapter; every item flagged `isSandbox: true` |
 | **Bookings** | `POST /api/v1/bookings` · `GET /api/v1/bookings` · `GET /:id` · `POST /:id/cancel` | Owner Only | `POST /bookings` requires `Idempotency-Key`; calculates all paise totals server-side |
 | **Payments** | `POST /api/v1/payments/orders` · `POST /api/v1/payments/simulate` | Owner Only | Rejects real financial credentials; triggers atomic `HELD -> CONFIRMED` flow |
-| **Admin** | `GET /api/v1/admin/summary` · `CRUD /inventory` · `GET /bookings` · `GET /audit-logs` | `admin` Only | Strictly rejects `guest`, `user`, and `demo_user` (`403`) |
+| **Admin** | `GET /api/v1/admin/ping` · `GET /summary` · `CRUD /inventory` · `GET /bookings` · `GET /audit-logs` | `admin` Only | Strictly rejects `guest`, `user`, and `demo_user` (`403`) |

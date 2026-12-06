@@ -10,9 +10,10 @@ export interface RateLimitResult {
   backend: StoreBackend;
 }
 
-// Local in-memory map used strictly when running isolated unit tests without DB/Redis
+// Local in-memory maps used strictly when running isolated unit tests without DB/Redis
 const memoryNonces = new Map<string, number>();
 const memoryCounters = new Map<string, { count: number; expiresAtMs: number }>();
+const memoryEphemeral = new Map<string, { payload: string; expiresAtMs: number }>();
 
 function hasUpstashConfig(): boolean {
   return Boolean(env.upstashRedisRestUrl && env.upstashRedisRestToken);
@@ -100,7 +101,6 @@ export async function consumeNonceOnce(
     const prisma = getPrisma();
     const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
 
-    // Clear expired entry for this exact key first, then insert atomically
     await prisma.$executeRaw`
       DELETE FROM "rate_limit_and_nonces"
       WHERE "key" = ${key} AND "expires_at" <= NOW()
@@ -212,7 +212,104 @@ export async function incrementRateLimitCounter(
   };
 }
 
+/**
+ * Stores a short-lived JSON payload in Upstash Redis or Neon PostgreSQL (`ai_response_cache`)
+ * for OAuth PKCE/state transactions without requiring Redis.
+ */
+export async function setEphemeralJson(
+  key: string,
+  value: unknown,
+  ttlSeconds: number
+): Promise<void> {
+  const serialized = JSON.stringify(value);
+
+  if (hasUpstashConfig()) {
+    try {
+      await runUpstashCommand(["SET", key, serialized, "EX", ttlSeconds]);
+      return;
+    } catch (error) {
+      logger.warn("Upstash setEphemeralJson failed; falling back to PostgreSQL", {
+        errorMessage: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  if (env.databaseUrl) {
+    const prisma = getPrisma();
+    const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
+    await prisma.$executeRaw`
+      INSERT INTO "ai_response_cache" ("cache_key", "payload", "expires_at")
+      VALUES (${key}, ${serialized}::jsonb, ${expiresAt})
+      ON CONFLICT ("cache_key") DO UPDATE SET
+        "payload" = EXCLUDED."payload",
+        "expires_at" = EXCLUDED."expires_at"
+    `;
+    return;
+  }
+
+  if (env.nodeEnv === "test") {
+    memoryEphemeral.set(key, {
+      payload: serialized,
+      expiresAtMs: Date.now() + ttlSeconds * 1000,
+    });
+    return;
+  }
+
+  throw new Error(
+    "Neither Upstash Redis nor PostgreSQL is configured for ephemeral state."
+  );
+}
+
+/**
+ * Atomically retrieves and deletes a short-lived JSON payload so OAuth state
+ * transactions can only be consumed once.
+ */
+export async function consumeEphemeralJsonOnce<T>(key: string): Promise<T | null> {
+  if (hasUpstashConfig()) {
+    try {
+      const raw = await runUpstashCommand<string | null>(["GETDEL", key]);
+      if (raw) {
+        return JSON.parse(raw) as T;
+      }
+      // Fall through to check PostgreSQL in case write happened during failover
+    } catch (error) {
+      logger.warn("Upstash consumeEphemeralJsonOnce failed; falling back to PostgreSQL", {
+        errorMessage: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  if (env.databaseUrl) {
+    const prisma = getPrisma();
+    const rows = await prisma.$queryRaw<Array<{ payload: unknown }>>`
+      DELETE FROM "ai_response_cache"
+      WHERE "cache_key" = ${key} AND "expires_at" > NOW()
+      RETURNING "payload"
+    `;
+    if (rows.length === 0) return null;
+    const rawPayload = rows[0]?.payload;
+    if (typeof rawPayload === "string") {
+      return JSON.parse(rawPayload) as T;
+    }
+    return rawPayload as T;
+  }
+
+  if (env.nodeEnv === "test") {
+    const entry = memoryEphemeral.get(key);
+    memoryEphemeral.delete(key);
+    if (!entry || entry.expiresAtMs <= Date.now()) {
+      return null;
+    }
+    return JSON.parse(entry.payload) as T;
+  }
+
+  throw new Error(
+    "Neither Upstash Redis nor PostgreSQL is configured for ephemeral state."
+  );
+}
+
 export function resetInMemoryStateForTests(): void {
   memoryNonces.clear();
   memoryCounters.clear();
+  memoryEphemeral.clear();
 }

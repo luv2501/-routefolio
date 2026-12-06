@@ -2,7 +2,7 @@
 
 An AI-first domestic Indian travel planning and sandbox booking platform built as an interview-ready **Modular Monolith** at a strict **₹0 operational cost**.
 
-> **Status:** Milestone 0 & Milestone 1 (`M1.1–M1.10`: Repo/CI, Next.js frontend + `/api/bff/health`, Express 9-module backend, Prisma 7 + Neon PostgreSQL, 100 curated Indian destinations across 36 States/UTs, 308 attractions, 300 sandbox hotels & 641 sandbox transports) complete — next: **Milestone 2** (BFF Auth, CSRF, HMAC+Nonce Bridge & Consent).
+> **Status:** Milestones 0, 1 & 2 (`M1.1–M1.10`, `M2.1–M2.2`: Next.js BFF cookies/CSRF/HMAC+nonce, Google OAuth PKCE+OIDC, isolated Demo OTP, guest draft merge, RBAC, consent preferences, Neon PostgreSQL + 100 destinations) complete — next: **Milestone 3** (Design System UI, Landing Page, Destinations & Auth Pages).
 
 ## Key Capabilities (Planned MVP)
 - **Dual-Mode Planning:** Destination-First and Budget-First (Stay + Travel estimates only) grounded across **20 curated Indian destinations** with explicit *"Why recommended"* rationale.
