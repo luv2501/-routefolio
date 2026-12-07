@@ -159,8 +159,4 @@ export function requireNonDemo(req: Request, _res: Response, next: NextFunction)
   next();
 }
 
-export const requireAdmin = [
-  requireAuth,
-  requireNonDemo,
-  requireRole("ADMIN"),
-] as const;
+export const requireAdmin = [requireAuth, requireNonDemo, requireRole("ADMIN")] as const;
