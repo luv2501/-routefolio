@@ -30,7 +30,8 @@
 ## Milestone 3 — Core Visual Experience & Discovery Shell (`IN PROGRESS`)
 - [x] `M3.1` Global design system, Deccan Forest & Limestone CSS tokens (`DESIGN.md` v1.1), accessible reusable UI kit (`frontend/src/components/ui/`), pre-sized local photography, and `/dev/design-system` preview verified
 - [x] `M3.2` Auth-aware Navbar (`64px` desktop / `56px` mobile), mobile drawer, 4-column Footer layout shell, compact tooltip theme toggle, and aligned `/legal/privacy` & `/legal/terms` routes
-- [ ] `M3.3–M3.5` Split Editorial Landing Page (`/`), `/destinations`, `/saved`, and `/how-it-works`
+- [x] `M3.3` Split Editorial Landing Page (`/`), dual-mode planner (`By destination` / `By budget`), featured curated destinations, AI planner preview, 3-step guide, and `/legal/photo-credits`
+- [ ] `M3.4–M3.5` Curated destinations catalog (`/destinations`), saved wishlist (`/saved`), and planning guide (`/how-it-works`)
 - [ ] **M4:** Quota-governed AI planner (Gemini -> Groq -> Deterministic), Budget-First recommendations & Copilot approval diff
 - [ ] **M5:** Provider Adapter discovery (`/discover`) + MapLibre/OpenFreeMap interactive maps + Google Maps deep links
 - [ ] **M6:** Atomic sandbox booking & internal payment simulator (`/bookings/*`), `/trips`, `/settings`, and minimal `/admin`

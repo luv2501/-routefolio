@@ -2,6 +2,7 @@
 
 :root,
 .light {
+  color-scheme: light;
   --bg-canvas: #faf8f4;
   --bg-surface: #ffffff;
   --bg-muted: #f1efe9;
@@ -38,6 +39,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
+    color-scheme: dark;
     --bg-canvas: #0f1412;
     --bg-surface: #161e1b;
     --bg-muted: #1f2924;
@@ -74,6 +76,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg-canvas: #0f1412;
   --bg-surface: #161e1b;
   --bg-muted: #1f2924;

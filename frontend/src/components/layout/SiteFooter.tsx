@@ -135,9 +135,12 @@ export function SiteFooter() {
               directions link to Google Maps.
             </span>
           </div>
-          <span>
-            Photography: Wikimedia Commons (CC0 / Public Domain / CC BY / CC BY-SA).
-          </span>
+          <Link
+            href="/legal/photo-credits"
+            className="rf-focus shrink-0 rounded underline underline-offset-2 hover:text-ink transition-colors"
+          >
+            Photo Credits
+          </Link>
         </div>
       </div>
     </footer>
