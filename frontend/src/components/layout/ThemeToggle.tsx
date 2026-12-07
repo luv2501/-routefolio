@@ -1,6 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Moon, Sun } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 
 const THEME_STORAGE_KEY = "rf_theme";
 const THEME_EVENT = "rf-theme-change";
@@ -24,8 +27,19 @@ function subscribeTheme(onStoreChange: () => void): () => void {
   };
 }
 
-export function ThemeToggle() {
+export interface ThemeToggleProps {
+  compactOnMobile?: boolean;
+  iconOnly?: boolean;
+  className?: string;
+}
+
+export function ThemeToggle({
+  compactOnMobile = false,
+  iconOnly = false,
+  className,
+}: ThemeToggleProps) {
   const isDark = useSyncExternalStore(subscribeTheme, getClientDarkMode, () => false);
+  const label = isDark ? "Switch to light mode" : "Switch to dark mode";
 
   function handleToggle() {
     const nextDark = !isDark;
@@ -40,42 +54,49 @@ export function ThemeToggle() {
     window.dispatchEvent(new Event(THEME_EVENT));
   }
 
-  return (
+  const button = (
     <button
       type="button"
       onClick={handleToggle}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-muted-surface cursor-pointer"
+      aria-label={label}
+      title={iconOnly ? undefined : label}
+      className={cn(
+        "rf-focus inline-flex h-9 items-center justify-center rounded-md border border-border-subtle bg-surface text-xs font-medium text-ink transition-colors duration-150 hover:border-border-strong hover:bg-muted-surface cursor-pointer",
+        iconOnly
+          ? "w-9 shrink-0"
+          : compactOnMobile
+            ? "w-9 gap-1.5 sm:w-auto sm:px-3"
+            : "gap-1.5 px-3",
+        className
+      )}
     >
       {isDark ? (
-        <svg
-          className="h-3.5 w-3.5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        <Sun
+          className={cn("shrink-0", iconOnly ? "h-4 w-4" : "h-3.5 w-3.5")}
           aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
+        />
       ) : (
-        <svg
-          className="h-3.5 w-3.5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        <Moon
+          className={cn("shrink-0", iconOnly ? "h-4 w-4" : "h-3.5 w-3.5")}
           aria-hidden="true"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
+        />
       )}
-      <span>{isDark ? "Light mode" : "Dark mode"}</span>
+      {iconOnly ? null : (
+        <span className={compactOnMobile ? "hidden sm:inline" : "inline"}>
+          {isDark ? "Light mode" : "Dark mode"}
+        </span>
+      )}
     </button>
   );
+
+  if (iconOnly) {
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild>{button}</TooltipTrigger>
+        <TooltipContent side="bottom">{label}</TooltipContent>
+      </Tooltip>
+    );
+  }
+
+  return button;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
 const bricolageGrotesque = localFont({
@@ -66,7 +67,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "try{var t=localStorage.getItem('rf_theme');if(t==='dark'||t==='light'){document.documentElement.classList.add(t);}}catch(e){}",
           }}
         />
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <TooltipProvider delayDuration={250}>{children}</TooltipProvider>
+        </AuthProvider>
       </body>
     </html>
   );

@@ -2,53 +2,34 @@
 
 import Link from "next/link";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { RoutefolioLogo } from "@/components/brand/RoutefolioLogo";
-import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { SiteShell } from "@/components/layout/SiteShell";
+import { Badge, Card, Eyebrow, buttonClasses } from "@/components/ui";
 
 export default function HomePage() {
-  const { user, isLoading, logout } = useAuth();
+  const { user, isLoading } = useAuth();
+  const isDev = process.env.NODE_ENV !== "production";
 
   return (
-    <main className="min-h-screen bg-canvas text-ink px-4 py-8 sm:px-8">
-      <div className="mx-auto max-w-4xl space-y-6">
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <RoutefolioLogo />
-          <div className="flex items-center gap-2.5">
-            <ThemeToggle />
-            {!isLoading && user ? (
-              <button
-                type="button"
-                onClick={() => void logout("/login")}
-                className="rounded-lg border border-border-subtle bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-muted-surface cursor-pointer"
-              >
-                Sign out
-              </button>
-            ) : (
-              <Link
-                href="/login"
-                className="rounded-lg bg-brand px-4 py-1.5 text-xs font-semibold text-brand-fg hover:bg-brand-hover"
-              >
-                Sign in
-              </Link>
-            )}
+    <SiteShell>
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 space-y-8">
+        <section className="rounded-xl border border-border-subtle bg-surface p-6 sm:p-9 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Eyebrow>ROUTEFOLIO · INDIA TRAVEL SANDBOX</Eyebrow>
+            <Badge variant="sage">Curated Directory Launching Soon</Badge>
           </div>
-        </header>
 
-        <section className="rounded-xl border border-border-subtle bg-surface p-7 sm:p-9 space-y-6">
-          <div className="space-y-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.10em] text-terracotta">
-              CARVING ROUTES, CREATING MEMORIES
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
-              Discover India. Plan your trip. Make memories.
+          <div className="space-y-2 max-w-2xl">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-hero-heading">
+              Routefolio. — Carving routes, creating memories.
             </h1>
-            <p className="text-sm text-ink-muted max-w-2xl leading-relaxed">
-              Routefolio authentication, session security, guest draft merging, consent
-              preferences, and role-based access controls are ready for verification.
+            <p className="text-sm leading-relaxed text-ink-muted">
+              Explore regional travel across India with transparent INR stay-and-travel
+              estimates, customizable trip drafts, and open-licensed maps in a strict ₹0
+              sandbox environment.
             </p>
           </div>
 
-          {/* Active Session Summary */}
+          {/* Auth-Aware Status Strip */}
           <div className="rounded-lg border border-border-subtle bg-muted-surface p-4 flex flex-wrap items-center justify-between gap-3">
             {isLoading ? (
               <span className="text-xs text-ink-muted">Checking active session...</span>
@@ -63,83 +44,106 @@ export default function HomePage() {
                     {user.isDemo ? "Isolated Demo Profile" : "Verified Google Account"}
                   </div>
                 </div>
-                <span className="rounded-full bg-sage px-3 py-1 text-[11px] font-semibold text-sage-fg">
-                  Session Active
-                </span>
+                <Badge variant="success">My Trips &amp; Account Menu Active</Badge>
               </>
             ) : (
               <>
                 <div className="space-y-0.5">
-                  <div className="text-xs font-semibold text-ink">
-                    Browsing unauthenticated
-                  </div>
+                  <div className="text-xs font-semibold text-ink">Viewing as Guest</div>
                   <div className="text-[11px] text-ink-muted">
-                    Sign in with Google, try an isolated demo phone code, or save
-                    temporary guest drafts.
+                    Sign in via Google or Demo OTP to verify authenticated navbar controls
+                    and My Trips visibility.
                   </div>
                 </div>
                 <Link
                   href="/login"
-                  className="rounded-lg bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-fg hover:bg-brand-hover"
+                  className={buttonClasses({ variant: "primary", size: "sm" })}
                 >
-                  Open Sign In
+                  Open Standalone /login
                 </Link>
               </>
             )}
           </div>
 
-          {/* Quick Verification Routes */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {/* Quick Shell Route Verification Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             <Link
-              href="/login"
-              className="rounded-lg border border-border-subtle bg-canvas p-4 space-y-1 hover:border-brand transition-colors"
+              href="/destinations"
+              className="rf-focus rounded-lg border border-border-subtle bg-canvas p-4 space-y-1 hover:border-border-strong transition-colors"
             >
-              <div className="font-display text-base font-bold">
-                Sign In & Demo Sandbox
-              </div>
+              <div className="font-display text-base font-bold">Destinations</div>
               <p className="text-xs text-ink-muted">
-                Google OAuth 2.0 + OIDC, collapsed Demo OTP accordion, and guest entry.
+                Browse regional Indian destinations, best seasons, and sample stay
+                budgets.
               </p>
             </Link>
 
             <Link
               href="/plan"
-              className="rounded-lg border border-border-subtle bg-canvas p-4 space-y-1 hover:border-brand transition-colors"
+              className="rf-focus rounded-lg border border-border-subtle bg-canvas p-4 space-y-1 hover:border-border-strong transition-colors"
             >
               <div className="font-display text-base font-bold">
-                Trip Planner & Guest Drafts
+                AI Planner &amp; Drafts
               </div>
               <p className="text-xs text-ink-muted">
-                Create unauthenticated guest trip drafts and watch them merge on sign-in.
+                Create guest trip drafts and carry them into your signed-in account.
               </p>
             </Link>
 
             <Link
               href="/onboarding"
-              className="rounded-lg border border-border-subtle bg-canvas p-4 space-y-1 hover:border-brand transition-colors"
+              className="rf-focus rounded-lg border border-border-subtle bg-canvas p-4 space-y-1 hover:border-border-strong transition-colors"
             >
               <div className="font-display text-base font-bold">
-                Protected Profile & Preferences
+                Profile &amp; Preferences
               </div>
               <p className="text-xs text-ink-muted">
-                Auth-gated route for consent preferences, session rotation, and logout.
+                Protected consent preferences, session rotation &amp; logout.
               </p>
             </Link>
 
             <Link
-              href="/admin"
-              className="rounded-lg border border-border-subtle bg-canvas p-4 space-y-1 hover:border-brand transition-colors"
+              href="/how-it-works"
+              className="rf-focus rounded-lg border border-border-subtle bg-canvas p-4 space-y-1 hover:border-border-strong transition-colors"
             >
-              <div className="font-display text-base font-bold">
-                Admin RBAC Gate Check
-              </div>
+              <div className="font-display text-base font-bold">How It Works</div>
               <p className="text-xs text-ink-muted">
-                Verifies that guests, demo accounts, and non-admin users receive 403.
+                Transparency overview linked cleanly from the 4-column footer.
               </p>
             </Link>
+
+            <Link
+              href="/login"
+              className="rf-focus rounded-lg border border-border-subtle bg-canvas p-4 space-y-1 hover:border-border-strong transition-colors"
+            >
+              <div className="font-display text-base font-bold">Standalone /login</div>
+              <p className="text-xs text-ink-muted">
+                Preserves the approved split-screen card layout without site chrome.
+              </p>
+            </Link>
+
+            {isDev ? (
+              <Link
+                href="/dev/design-system"
+                className="rf-focus rounded-lg border border-border-subtle bg-canvas p-4 space-y-1 hover:border-border-strong transition-colors"
+              >
+                <div className="font-display text-base font-bold">
+                  UI Component Kit (Dev)
+                </div>
+                <p className="text-xs text-ink-muted">
+                  Review buttons, inputs, cards, badges, dialogs, and skeletons.
+                </p>
+              </Link>
+            ) : null}
           </div>
         </section>
+
+        <Card variant="muted" className="p-4 text-xs text-ink-muted">
+          Note: Full curated Indian destination cards, interactive discovery filters, and
+          editorial storytelling are rolling out next. Sample pricing reflects ₹0 sandbox
+          estimates only.
+        </Card>
       </div>
-    </main>
+    </SiteShell>
   );
 }

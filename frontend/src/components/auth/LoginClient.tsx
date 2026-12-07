@@ -279,6 +279,7 @@ export function LoginClient() {
                   src="/images/auth/munnar-tea-fields-auth.jpg"
                   alt="Misty curved mountain road through green tea plantations in Munnar, Kerala"
                   fill
+                  sizes="100vw"
                   className="object-cover"
                   priority
                 />
@@ -592,6 +593,7 @@ export function LoginClient() {
                 src="/images/auth/munnar-tea-fields-auth.jpg"
                 alt="Scenic misty winding road through emerald tea plantations in Munnar, Kerala"
                 fill
+                sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
                 priority
               />

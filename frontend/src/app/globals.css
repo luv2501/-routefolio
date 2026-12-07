@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
-:root {
+:root,
+.light {
   --bg-canvas: #faf8f4;
   --bg-surface: #ffffff;
   --bg-muted: #f1efe9;
   --border-subtle: #e2ded4;
+  --border-strong: #c9c2b4;
 
   --text-primary: #161a18;
   --text-muted: #525c56;
+  --hero-heading: #173f35;
 
   --primary: #173f35;
   --primary-hover: #113028;
@@ -16,6 +19,8 @@
   --secondary-fg: #173f35;
   --accent: #b45324;
   --accent-fg: #ffffff;
+  --skeleton-bg: #eae6dc;
+
   --gsi-bg: #ffffff;
   --gsi-bg-hover: #f8fafa;
   --gsi-fg: #1f1f1f;
@@ -34,12 +39,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
     --bg-canvas: #0f1412;
-    --bg-surface: #161d1a;
-    --bg-muted: #1e2723;
-    --border-subtle: #2a3530;
+    --bg-surface: #161e1b;
+    --bg-muted: #1f2924;
+    --border-subtle: #32403a;
+    --border-strong: #485c53;
 
     --text-primary: #f4f2ec;
-    --text-muted: #a6b0aa;
+    --text-muted: #b8c2bc;
+    --hero-heading: #f4f2ec;
 
     --primary: #4fb396;
     --primary-hover: #3d9b80;
@@ -48,6 +55,8 @@
     --secondary-fg: #d7ece4;
     --accent: #e08a5e;
     --accent-fg: #161a18;
+    --skeleton-bg: #2a3832;
+
     --gsi-bg: #131314;
     --gsi-bg-hover: #1f2022;
     --gsi-fg: #e3e3e3;
@@ -66,12 +75,14 @@
 
 .dark {
   --bg-canvas: #0f1412;
-  --bg-surface: #161d1a;
-  --bg-muted: #1e2723;
-  --border-subtle: #2a3530;
+  --bg-surface: #161e1b;
+  --bg-muted: #1f2924;
+  --border-subtle: #32403a;
+  --border-strong: #485c53;
 
   --text-primary: #f4f2ec;
-  --text-muted: #a6b0aa;
+  --text-muted: #b8c2bc;
+  --hero-heading: #f4f2ec;
 
   --primary: #4fb396;
   --primary-hover: #3d9b80;
@@ -80,6 +91,8 @@
   --secondary-fg: #d7ece4;
   --accent: #e08a5e;
   --accent-fg: #161a18;
+  --skeleton-bg: #2a3832;
+
   --gsi-bg: #131314;
   --gsi-bg-hover: #1f2022;
   --gsi-fg: #e3e3e3;
@@ -103,9 +116,11 @@
   --color-surface: var(--bg-surface);
   --color-muted-surface: var(--bg-muted);
   --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
 
   --color-ink: var(--text-primary);
   --color-ink-muted: var(--text-muted);
+  --color-hero-heading: var(--hero-heading);
 
   --color-brand: var(--primary);
   --color-brand-hover: var(--primary-hover);
@@ -133,8 +148,47 @@ body {
     system-ui,
     -apple-system,
     sans-serif;
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.rf-eyebrow {
+  font-family:
+    var(--font-sans),
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .rf-eyebrow {
+    font-size: 13px;
+  }
+}
+
+.rf-focus:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -3,13 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { RoutefolioLogo } from "@/components/brand/RoutefolioLogo";
-import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { bffFetch } from "@/lib/api-client";
 import { type GuestDraft, formatInrFromPaise, readApiError } from "@/lib/auth/types";
 
 export default function PlanWorkspacePage() {
-  const { user, isLoading: authLoading, logout } = useAuth();
+  const { user } = useAuth();
   const [drafts, setDrafts] = useState<GuestDraft[]>([]);
   const [guestReady, setGuestReady] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -122,43 +121,8 @@ export default function PlanWorkspacePage() {
   }
 
   return (
-    <main className="min-h-screen bg-canvas text-ink px-4 py-8 sm:px-8">
-      <div className="mx-auto max-w-4xl space-y-6">
-        <header className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="hover:opacity-90">
-              <RoutefolioLogo />
-            </Link>
-            <nav className="flex items-center gap-3 text-xs font-medium text-ink-muted">
-              <Link href="/onboarding" className="hover:text-ink">
-                Profile & Preferences
-              </Link>
-              <Link href="/admin" className="hover:text-ink">
-                Admin Check
-              </Link>
-            </nav>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <ThemeToggle />
-            {!authLoading && user ? (
-              <button
-                type="button"
-                onClick={() => void logout("/login?returnTo=/plan")}
-                className="rounded-lg border border-border-subtle bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-muted-surface cursor-pointer"
-              >
-                Sign out
-              </button>
-            ) : (
-              <Link
-                href="/login?returnTo=/plan"
-                className="rounded-lg bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-fg hover:bg-brand-hover"
-              >
-                Sign in
-              </Link>
-            )}
-          </div>
-        </header>
-
+    <SiteShell>
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-6">
         <section className="rounded-xl border border-border-subtle bg-surface p-6 sm:p-7 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
@@ -331,13 +295,13 @@ export default function PlanWorkspacePage() {
               Post-Sign-In Workspace Ready
             </h2>
             <p className="text-xs text-ink-muted leading-relaxed">
-              Full itinerary generation and AI discovery arrive in Milestone 3. For
-              Milestone 2 verification, you can confirm session persistence across page
-              reloads, update consent preferences on{" "}
+              Detailed itinerary editing and AI discovery suggestions are rolling out
+              next. Your session persists cleanly across reloads—you can update consent
+              preferences on{" "}
               <Link href="/onboarding" className="underline text-brand font-semibold">
                 /onboarding
               </Link>
-              , and confirm RBAC blocks on{" "}
+              , or verify administrator access controls on{" "}
               <Link href="/admin" className="underline text-brand font-semibold">
                 /admin
               </Link>
@@ -351,6 +315,6 @@ export default function PlanWorkspacePage() {
           </section>
         )}
       </div>
-    </main>
+    </SiteShell>
   );
 }
