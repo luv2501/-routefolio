@@ -280,12 +280,18 @@ export const PHOTO_CREDITS: PhotoCreditEntry[] = [
   },
 ];
 
+const EXACT_SLUG_RE = /^[a-z0-9-]+$/;
+
 export function resolvePlannerDestinationSlug(rawInput: string | null): string {
   const normalized = (rawInput ?? "").trim().toLowerCase();
   if (!normalized) return "jaipur";
 
   const exactSlug = PLANNER_DESTINATION_OPTIONS.find((d) => d.slug === normalized);
   if (exactSlug) return exactSlug.slug;
+
+  if (EXACT_SLUG_RE.test(normalized)) {
+    return normalized;
+  }
 
   const partialMatch = PLANNER_DESTINATION_OPTIONS.find(
     (d) =>

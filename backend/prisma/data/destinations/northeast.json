@@ -9,8 +9,8 @@
       "SPIRITUAL",
       "NATURE"
     ],
-    "summary": "Gangtok (Sikkimese: [ɡaŋt̪ʰòk]) is the capital and the most populous city of the Indian state of Sikkim.",
-    "description": "Gangtok (Sikkimese: [ɡaŋt̪ʰòk]) is the capital and the most populous city of the Indian state of Sikkim. The seat of eponymous district, Gangtok is in the eastern Himalayan range, at an elevation of 1,650 m (5,410 ft). The city's population of 100,000 consists of the three Sikkimese ethnicities: the Bhutias, Lepchas, Indian Gorkhas as well as plainsmen from other states of India.",
+    "summary": "Hillside capital offering crisp MG Marg walks, Buddhist monasteries, and alpine lake drives.",
+    "description": "Sprawled cleanly across lush Eastern Himalayan slopes above Teesta's valleys, Gangtok pairs relaxed car-free evenings on MG Marg with hillside viewpoints of Kanchenjunga. Nearby road trips lead up to Rumtek Monastery, orchid sanctuaries, and high glacial waters at Tsomgo Lake.",
     "bestMonths": [
       "Mar",
       "Apr",
@@ -92,8 +92,8 @@
       "SPIRITUAL",
       "NATURE"
     ],
-    "summary": "Pelling (པད་གླིང་། ) is a hill station in ( རྒྱལ་ཤིང་རྫོང་།) Gyalshing district of Sikkim, India.",
-    "description": "Pelling (པད་གླིང་། ) is a hill station in ( རྒྱལ་ཤིང་རྫོང་།) Gyalshing district of Sikkim, India. Pelling is nestled at an altitude of 2,150 m (7,050 ft). The town is located at a distance of 10 km from Gyalshing city, the district headquarters and 131 km from Gangtok.",
+    "summary": "Uninterrupted western Sikkim ridgelines facing Kanchenjunga, ancient ruins, and skywalk temples.",
+    "description": "Facing the massive glacier walls of Kanchenjunga across deep emerald valleys, peaceful Pelling rewards early risers with crystalline mountain panoramas. Visitors pair historic 17th-century Pemayangtse Monastery with forested trails through Rabdentse ruins and Rimbi River gorges.",
     "bestMonths": [
       "Mar",
       "Apr",
@@ -152,8 +152,8 @@
     "region": "NORTHEAST",
     "category": "NATURE",
     "secondaryCategories": [],
-    "summary": "Kaziranga National Park is a national park and World Heritage Site in the Golaghat, Sonitpur, Biswanath and Nagaon districts of the Indian state of Assam.",
-    "description": "Kaziranga National Park is a national park and World Heritage Site in the Golaghat, Sonitpur, Biswanath and Nagaon districts of the Indian state of Assam. Located on the edge of the Brahmaputra River, it encompasses dense tropical moist broadleaf forests interspersed with tall elephant grass and marshland surrounding numerous beels. This habitat hosts populations of the Indian rhinoceros, Asian elephant, wild water buffalo, swamp deer, tiger and fishing cat.",
+    "summary": "Tall Brahmaputra floodplains protecting the world's largest population of one-horned rhinos.",
+    "description": "Stretching across Assam's elephant-grass wetlands and semi-evergreen forests along the Brahmaputra, this UNESCO World Heritage sanctuary gives open-jeep travelers extraordinary wildlife encounters. Alongside greater one-horned rhinoceroses, safaris frequently spot wild water buffalo, Asian elephants, swamp deer, and diverse hornbills.",
     "bestMonths": [
       "Nov",
       "Dec",
@@ -215,8 +215,8 @@
       "HERITAGE",
       "SPIRITUAL"
     ],
-    "summary": "Majuli (also spelled Majoli) is the largest river island in Assam, a state in Northeast India.",
-    "description": "Majuli (also spelled Majoli) is the largest river island in Assam, a state in Northeast India. It is bordered by the Brahmaputra River to the south and east, the Subansiri River to the west, and an anabranch of the Brahmaputra to the north.\nThe island is inhabited by members of the Mising, Deori, and Sonowal Kachari tribes, and serves as a hub of Assamese neo-Vaishnavite culture.",
+    "summary": "Breezy Brahmaputra river island of Neo-Vaishnavite satras, bamboo stilt homes, and handloom crafts.",
+    "description": "Reached by ferry across the wide Brahmaputra from Jorhat, Majuli offers an unhurried rhythm of earthen country roads, wetland birds, and rural Mising hospitality. Historic monastic satras continue centuries-old traditions of hand-painted ceremonial masks, boat building, and devotional dance.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -277,8 +277,8 @@
       "NATURE",
       "METRO"
     ],
-    "summary": "Shillong (English: , Khasi: [ʃɨlːɔːŋ]), the capital of Meghalaya, India, is a hill station and the headquarters of the East Khasi Hills district.",
-    "description": "Shillong (English:  , Khasi: [ʃɨlːɔːŋ]), the capital of Meghalaya, India, is a hill station and the headquarters of the East Khasi Hills district. It is the 330th most populous city in India, with a population of 143,229 according to the 2011 census. The rolling hills around the town reminded the British of Scotland.",
+    "summary": "Pine-draped Khasi hills, glistening Umiam Lake, lively cafes, and sweeping Laitlum canyon cliffs.",
+    "description": "Spread across cool pine slopes in Meghalaya, Shillong blends bustling central markets, Ward's Lake gardens, and a celebrated acoustic and indie music heritage. Short morning drives reveal roaring Elephant Falls and dramatic grassy canyon drop-offs overlooking misty valleys at Laitlum.",
     "bestMonths": [
       "Sep",
       "Oct",
@@ -339,8 +339,8 @@
     "secondaryCategories": [
       "MOUNTAINS"
     ],
-    "summary": "Cherrapunji ( ), also known as Sohra, is a sub-divisional town (Proposed District) in the East Khasi Hills district in the Indian state of Meghalaya.",
-    "description": "Cherrapunji ( ), also known as Sohra, is a sub-divisional town (Proposed District) in the East Khasi Hills district in the Indian state of Meghalaya. It was the traditional capital of ka hima Sohra (Khasi tribal kingdom).\nSohra has often been credited as being the wettest place on Earth, but currently, nearby Mawsynram holds that distinction.",
+    "summary": "High limestone plateaus plunging into lush Nohkalikai gorges and ancient living root bridges.",
+    "description": "Perched on an abrupt escarpment of the East Khasi Hills overlooking the plains of Bangladesh, Sohra (Cherrapunji) comes alive with thunderous monsoon cascades and cloud-swept limestone caves. Fit hikers descend steep stone steps below Tyrna to cross hand-woven double-decker fig-root bridges.",
     "bestMonths": [
       "Sep",
       "Oct",
@@ -364,11 +364,11 @@
     ],
     "lat": 25.284,
     "lng": 91.721,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Cherrapunji.jpg",
-    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Cherrapunji.jpg",
-    "imageAttribution": "No machine-readable author provided. RMehra~commonswiki assumed (based on copyright claims).",
-    "imageLicense": "CC BY-SA 3.0",
-    "imageLicenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/NohKaLikai_Falls_V2_Wiki.jpg/1280px-NohKaLikai_Falls_V2_Wiki.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:NohKaLikai_Falls_V2_Wiki.jpg",
+    "imageAttribution": "Vikramjit Kakati",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "isFeatured": false,
     "spots": [
       {
@@ -423,8 +423,8 @@
       "SPIRITUAL",
       "HERITAGE"
     ],
-    "summary": "Tawang (Tibetan: རྟ་དབང་, Wylie: Rta-dbang) is a town and administrative headquarter of Tawang district in the Indian state of Arunachal Pradesh.",
-    "description": "Tawang (Tibetan: རྟ་དབང་, Wylie: Rta-dbang) is a town and administrative headquarter of Tawang district in the Indian state of Arunachal Pradesh. It lies on NH-13 section of Trans-Arunachal Highway. The town was once the headquarter of the Tawang Tract, which is now divided into the Tawang district and the West Kameng district.",
+    "summary": "Sela Pass alpine lakes rising toward India's largest hilltop Buddhist monastery in Arunachal.",
+    "description": "Accessible via the dramatic 4,170-metre Sela Pass in western Arunachal Pradesh, Tawang rewards highland travelers with snow-rimmed tarns, terraced valleys, and golden-roofed Tawang Monastery overlooking the ridge. Nearby stops include shimmering Madhuri Lake and thundering Nuranang Falls.",
     "bestMonths": [
       "Mar",
       "Apr",
@@ -495,8 +495,8 @@
       "MOUNTAINS",
       "HERITAGE"
     ],
-    "summary": "Ziro is a town in and the district headquarters of the Lower Subansiri district of the Indian state of Arunachal Pradesh.",
-    "description": "Ziro is a town in and the district headquarters of the Lower Subansiri district of the Indian state of Arunachal Pradesh. The part of the town which is the centre of economic activities and where the administrative offices are located is called Hapoli, or locally known by the Apatanis as \"Hao-Polyang\". Ziro is home to the Apatani tribe.",
+    "summary": "Pine-fringed paddy terraces shaped by sustainable Apatani village traditions in Arunachal Pradesh.",
+    "description": "Cradled comfortably at 1,500 metres among bamboo groves and blue pine hills, Ziro Valley showcases neat wet-rice paddy-cum-fish plots tended for generations by the Apatani community. Calm village walks and crisp forest trails through Talley Valley Wildlife Sanctuary suit slower cultural stays.",
     "bestMonths": [
       "Mar",
       "Apr",
@@ -558,8 +558,8 @@
       "HERITAGE",
       "NATURE"
     ],
-    "summary": "Kohima ( ; Tenyidie: Kewhira (IPA: [ˈkɛʍɪɻə])) is the capital of the North East Indian state of Nagaland.",
-    "description": "Kohima ( ; Tenyidie: Kewhira (IPA: [ˈkɛʍɪɻə])) is the capital of the North East Indian state of Nagaland. With a resident population of almost 100,000, it is the second largest city in the state. Kohima constitutes both a district and a municipality.",
+    "summary": "Ridge-crest Naga heritage capital near Dzukou Valley's alpine meadows and terraced Khonoma.",
+    "description": "Ringing forested ridges in southern Nagaland, Kohima preserves quiet hillside paths at the Commonwealth War Cemetery alongside rich Angami tribal crafts and markets. Nearby adventures lead west to conservation pioneer Khonoma Green Village and up into seasonal wild-lily valleys at Dzukou.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -617,8 +617,8 @@
     "region": "NORTHEAST",
     "category": "NATURE",
     "secondaryCategories": [],
-    "summary": "Loktak Lake (Meitei: Loktak Pat) is the largest freshwater lake in Northeast India.",
-    "description": "Loktak Lake (Meitei: Loktak Pat) is the largest freshwater lake in Northeast India. It is a pulsating lake, with a surface area varying from 250 km2 to 500 km2 during the rainy season with a typical area of 287 km2. The lake is located at Moirang in Manipur state, India.",
+    "summary": "Floating circular phumdi wetlands supporting the world's only floating national park at Keibul Lamjao.",
+    "description": "Gleaming across Manipur's southern basin, Loktak Lake's surface is dotted with buoyant biomass islands called phumdis where fishers build reed huts and paddle narrow dugouts. Sendra hilltop overlooks golden sunset waters bordering Keibul Lamjao, refuge of the rare brow-antlered sangai deer.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -700,8 +700,8 @@
       "NATURE",
       "SPIRITUAL"
     ],
-    "summary": "Agartala (, Bengali: [ˈagɔɾˌtɔla] , Kok Borok: [aguli]) is the capital and the largest city of the Indian state of Tripura, situated on the banks of Haora/Saidra River, about 2 kilometres (1.2 mi) east of the border with",
-    "description": "Agartala (, Bengali: [ˈagɔɾˌtɔla] , Kok Borok: [aguli]) is the capital and the largest city of the Indian state of Tripura, situated on the banks of Haora/Saidra River, about 2 kilometres (1.2 mi) east of the border with Bangladesh and about 2,499 km (1,552 mi) from the national capital, New Delhi. According to 2022 AMC data, Agartala is the second most populous city after Guwahati in Northeast India. It is India's third international internet gateway and being developed under the Smart Cities M",
+    "summary": "White-domed Ujjayanta Palace, serene Neermahal water pavilion, and ancient Unakoti rock carvings.",
+    "description": "Serving as Tripura's relaxed capital near the Haora River, Agartala pairs broad lakeside views of Neermahal Water Palace and Ujjayanta Museum with lush tea estates. Northern excursions uncover colossal centuries-old rock-cut bas-reliefs tucked into forested gorges at Unakoti.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -761,8 +761,8 @@
     "secondaryCategories": [
       "NATURE"
     ],
-    "summary": "Aizawl (English: EYE-zawl; Mizo: [ˈaɪ̯.ˈzɔːl] ), formerly known as Aijal, is the capital city and the most populous city of Mizoram, India.",
-    "description": "Aizawl (English:   EYE-zawl; Mizo: [ˈaɪ̯.ˈzɔːl] ), formerly known as Aijal, is the capital city and the most populous city of Mizoram, India. It is also the third largest city in northeast India. It is situated atop a series of ridges, with an average elevation of around 1,132 metres (3,714 feet) above sea level.",
+    "summary": "Steep parallel hill ridges of Mizoram layered with bright rooftops, clean markets, and Reiek peaks.",
+    "description": "Built dramatically along steep north-south ridgelines above deep Tlawng river valleys, Aizawl greets visitors with spotless hillside stairs, choral singing traditions, and misty Durtlang lookouts. A short mountain drive reaches Reiek Heritage Village for panoramic views toward distant Myanmar peaks.",
     "bestMonths": [
       "Oct",
       "Nov",

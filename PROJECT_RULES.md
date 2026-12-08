@@ -20,7 +20,9 @@
 - Never present simulated availability, AI estimates, or straight-line map connections as verified live bookings or verified driving routes.
 - Never bypass auth, RBAC, IDOR ownership checks, CSRF checks, or demo-session isolation.
 
-## 4. Engineering Discipline
+## 4. Engineering & Verification Discipline
 - Avoid unnecessary dependencies, premature microservices, or overengineering.
 - Never run destructive commands, commit to Git, push to GitHub, or deploy without explicit developer approval.
 - Keep `planning/` approved previews and assets untouched unless explicitly instructed.
+- **Execution Efficiency:** Batch related edits before verifying, run targeted checks for modified files/functionality instead of repeating already-green checks unnecessarily, skip full production builds after minor CSS/typography/copy adjustments, avoid unnecessary dev-server restarts or redundant browser audits of unchanged pages, and run the full CI pipeline once at final milestone approval before committing (always keeping full test depth for authentication, security, database, and payment changes).
+- Reuse approved components and verified logic, keep updates concise, and solve routine build, test, and debugging tasks independently without delegating terminal steps to the developer.

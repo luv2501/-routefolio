@@ -9,8 +9,8 @@
       "HERITAGE",
       "SPIRITUAL"
     ],
-    "summary": "Kolkata, also known as Calcutta (its official name until 2001), is the capital and largest city of the Indian state of West Bengal.",
-    "description": "Kolkata, also known as Calcutta (its official name until 2001), is the capital and largest city of the Indian state of West Bengal. It lies on the eastern bank of the Hooghly River, 80 km (50 mi) west of the border with Bangladesh. It is the primary financial and commercial centre of eastern India and one of the gateways to northeastern India.",
+    "summary": "Grand Raj-era avenues, Hooghly river ghats, terracotta neighbourhoods, and beloved sweet shops.",
+    "description": "Spread along the eastern bank of the Hooghly River, Kolkata blends grand colonial landmarks around the Maidan with lively North Kolkata courtyards, artisan studios in Kumartuli, and iconic tram lines. Evenings unfold naturally over book-market browses on College Street, museum visits, and sunset breezes near Prinsep Ghat.",
     "bestMonths": [
       "Nov",
       "Dec",
@@ -80,8 +80,8 @@
       "HERITAGE",
       "NATURE"
     ],
-    "summary": "Darjeeling (, Nepali: [ˈdard͡ziliŋ], Bengali: [ˈdarˌdʒiliŋ]) is a city in the northernmost region of the Indian state of West Bengal.",
-    "description": "Darjeeling (, Nepali: [ˈdard͡ziliŋ], Bengali: [ˈdarˌdʒiliŋ]) is a city in the northernmost region of the Indian state of West Bengal. Located in the Eastern Himalayas, it has an average elevation of 2,045 metres (6,709 ft). To the west of Darjeeling lies the easternmost province of Nepal, to the east the Kingdom of Bhutan, to the north the Indian state of Sikkim, and farther north the Tibet Autonomous Region of China.",
+    "summary": "Highland tea gardens, heritage narrow-gauge steam trains, and crisp sunrise views of Kanchenjunga.",
+    "description": "Draped across steep Eastern Himalayan ridges above lush tea estates, Darjeeling pairs brisk mountain air with Tibetan-influenced markets, historic monasteries, and the UNESCO-listed Darjeeling Himalayan Railway. Clear mornings reward early risers at Tiger Hill with sweeping crimson light across Kanchenjunga's massif.",
     "bestMonths": [
       "Mar",
       "Apr",
@@ -106,7 +106,7 @@
     "lng": 88.26306,
     "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/DarjeelingTrainFruitshop_%282%29.jpg/1280px-DarjeelingTrainFruitshop_%282%29.jpg",
     "imageSourcePage": "https://commons.wikimedia.org/wiki/File:DarjeelingTrainFruitshop_(2).jpg",
-    "imageAttribution": "Arne Hückelheim 2010-09-21 12:41:53 This is a cropped in which the glare has been lessened",
+    "imageAttribution": "Arne Hückelheim",
     "imageLicense": "CC BY-SA 4.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "isFeatured": true,
@@ -150,8 +150,8 @@
     "region": "EAST",
     "category": "NATURE",
     "secondaryCategories": [],
-    "summary": "The Sundarbans is a mangrove forest area in the Ganges Delta formed by the confluence of the Ganges, Brahmaputra and Meghna Rivers in the Bay of Bengal, and freshwater swamp forest to the north of the mangrove forest.",
-    "description": "The Sundarbans is a mangrove forest area in the Ganges Delta formed by the confluence of the Ganges, Brahmaputra and Meghna Rivers in the Bay of Bengal, and freshwater swamp forest to the north of the mangrove forest. It spans the area from the Hooghly River in India's state of West Bengal to the Baleswar River in Bangladesh's Khulna Division. It comprises closed and open mangrove forests, land used for agricultural purpose, mudflats and barren land, and is intersected by multiple tidal streams ",
+    "summary": "Tidal mangrove creeks, stilt-village waterways, watchtowers, and rich estuarine birdlife.",
+    "description": "Spanning the lower Ganges-Brahmaputra delta in southern West Bengal, the Sundarbans is navigated entirely by riverboat along muddy creeks framed by dense mangrove roots. Guided permits take visitors to Sajnekhali and Dobanki canopy watchtowers to spot saltwater crocodiles, kingfishers, spotted deer, and elusive Royal Bengal tigers.",
     "bestMonths": [
       "Nov",
       "Dec",
@@ -212,8 +212,8 @@
       "NATURE",
       "SPIRITUAL"
     ],
-    "summary": "Kalimpong is a town and the headquarters of an eponymous district in the Indian state of West Bengal.",
-    "description": "Kalimpong is a town and the headquarters of an eponymous district in the Indian state of West Bengal. It is located at an average elevation of 1,250 metres (4,101 ft). The town is the headquarters of the Kalimpong district.",
+    "summary": "Quiet Teesta Valley ridge town known for historic nurseries, monasteries, and forest edges.",
+    "description": "Slightly warmer and gentler than nearby Darjeeling, Kalimpong sits at 1,250 metres overlooking deep Teesta river gorges and distant Himalayan snow peaks. Visitors spend unhurried days wandering orchid nurseries, prayer-flag-lined Zang Dhok Palri Monastery, and pine trails toward Neora Valley.",
     "bestMonths": [
       "Mar",
       "Apr",
@@ -294,8 +294,8 @@
     "secondaryCategories": [
       "BEACHES"
     ],
-    "summary": "Konark Sun Temple is a 13th-century CE Hindu Sun temple at Konark about 35 kilometres (22 mi) northeast from Puri city on the coastline in Puri district, Odisha, India.",
-    "description": "Konark Sun Temple is a 13th-century CE Hindu Sun temple at Konark about 35 kilometres (22 mi) northeast from Puri city on the coastline in Puri district, Odisha, India. The temple is attributed to king Narasingha Deva I of the Eastern Ganga dynasty about 1250 CE. Dedicated to the Hindu Sun-god Surya, it reflects the pinnacle of Kalingan architecture and artistic excellence, what remains of the temple complex has the appearance of a 30-metre (100 ft) high chariot with immense wheels and horses, a",
+    "summary": "Monumental 13th-century Surya stone chariot wheels facing serene Bay of Bengal sands.",
+    "description": "Rising near Odisha's coastline, the UNESCO-listed Sun Temple at Konark was sculpted in the 13th century as an immense stone chariot with 24 intricately carved wheels drawn across sandstone courts. A short drive along the Marine Drive corridor links the temple with quiet Chandrabhaga Beach and Puri.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -376,8 +376,8 @@
     "secondaryCategories": [
       "BEACHES"
     ],
-    "summary": "Chilika Lake is the largest brackish water lagoon with estuarine characteristics along the east coast of Indian sub-continent in Asia and second largest coastal lagoon in the world, its area ranges from about 900 to 11,1",
-    "description": "Chilika Lake is the largest brackish water lagoon with estuarine characteristics along the east coast of Indian sub-continent in Asia and second largest coastal lagoon in the world, its area ranges from about 900 to 11,165 sq km during summers and monsoon respectively.  It is spread over the Puri, Khordha and Ganjam districts of Odisha state on the east coast of India, at the mouth of the Daya River, flowing into the Bay of Bengal.\nIt is one of the first two wetlands in India to be designated as",
+    "summary": "Vast brackish coastal lagoon famed for winter migratory birds and Irrawaddy dolphin boat channels.",
+    "description": "Stretching along Odisha's coast south of Puri, Chilika is Asia's largest brackish lagoon, sheltering islets, fishing communities, and expansive reed beds. Winter visitors glide by boat across Mangalajodi's bird-rich wetlands before venturing to outer Satapada channels for Irrawaddy dolphin sightings.",
     "bestMonths": [
       "Nov",
       "Dec",
@@ -436,8 +436,8 @@
     "secondaryCategories": [
       "HERITAGE"
     ],
-    "summary": "Bodh Gayā is a religious site and place of pilgrimage associated with the Mahabodhi Temple complex, situated in the Gaya district in the Indian state of Bihar.",
-    "description": "Bodh Gayā is a religious site and place of pilgrimage associated with the Mahabodhi Temple complex, situated in the Gaya district in the Indian state of Bihar. It is famous for being the place where Gautama Buddha is said to have attained enlightenment (Pali: bodhi) under what became known as the Bodhi Tree. Since antiquity, Bodh Gayā has remained the object of pilgrimage and veneration for Buddhists.",
+    "summary": "Serene Mahabodhi Temple spire, Bodhi Tree sanctuary, and international Buddhist monastic lanes.",
+    "description": "Revered across the Buddhist world as the place where Siddhartha Gautama attained enlightenment, Bodh Gaya centers around the quiet stone walkways and butter lamps of the UNESCO Mahabodhi Temple. Beyond dawn chanting under the sacred Bodhi Tree, nearby lanes host distinctly styled temples built by global Buddhist communities.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -509,8 +509,8 @@
       "SPIRITUAL",
       "NATURE"
     ],
-    "summary": "Nalanda (IAST: Nālandā, pronounced [naːlən̪d̪aː]) was a renowned Buddhist mahavihara (great monastery) in medieval Magadha (modern-day Bihar), eastern India.",
-    "description": "Nalanda (IAST: Nālandā, pronounced [naːlən̪d̪aː]) was a renowned Buddhist mahavihara (great monastery) in medieval Magadha (modern-day Bihar), eastern India. Widely considered to be among the greatest centres of learning in the ancient world and often referred to as \"the world's first residential university\", it was located near the city of Rajagriha (now Rajgir), roughly 90 kilometres (56 mi) southeast of Pataliputra (now Patna). Operating for almost a thousand years from 427 CE until around 14",
+    "summary": "Fifth-century monastic university ruins paired with wooded hills and Rajgir ropeways.",
+    "description": "Together, the excavated red-brick courtyards of ancient Nalanda Mahavihara and the forested hills of nearby Rajgir capture over two millennia of Buddhist, Jain, and Magadhan history. Visitors stroll Nalanda's quiet monastery grids in the morning before riding up to Rajgir's hilltop Peace Pagoda.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -581,8 +581,8 @@
     "secondaryCategories": [
       "METRO"
     ],
-    "summary": "Ranchi (Hindi: rāñcī, pronounced [ˈɾaːɲt͡ɕiː]) is the capital city and largest district by population in the Indian state of Jharkhand.",
-    "description": "Ranchi (Hindi: rāñcī, pronounced [ˈɾaːɲt͡ɕiː]) is the capital city and largest district by population in the Indian state of Jharkhand. Ranchi was the centre of the Jharkhand movement, which called for a separate state for the tribal regions of South Bihar, northern Odisha, western West Bengal and the eastern area of what is present-day Chhattisgarh. The Jharkhand state was formed on 15 November 2000 by carving out the Bihar divisions of Chota Nagpur and Santhal Parganas.",
+    "summary": "Chotanagpur plateau waterfalls, misty Patratu valley curves, and leafy hilltop overlooks.",
+    "description": "Set atop Jharkhand's wooded Chotanagpur plateau, Ranchi serves as an easy springboard for dramatic cascades like Hundru, Dassam, and Jonha Falls. Clear post-monsoon afternoons bring scenic hairpin drives down Patratu Valley and sunset views from historic Tagore Hill.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -653,8 +653,8 @@
     "secondaryCategories": [
       "NATURE"
     ],
-    "summary": "Netarhat is a hill station in Latehar district in the Indian state of Jharkhand.",
-    "description": "Netarhat is a hill station in Latehar district in the Indian state of Jharkhand. The hill station is among the highest points of the Chotanagpur plateau. It is known for the natural beauty of hills, forest and waterfalls.",
+    "summary": "Quiet pine plateaus above wooded valleys known as the Queen of Chotanagpur.",
+    "description": "Elevated high on Jharkhand's western plateau, Netarhat trades city clamor for pine-scented avenues, cedar clearings, and dramatic sunset ridges at Magnolia Point. It pairs smoothly with jungle waterfalls like Upper Ghaghri and Lodh Falls in cooler autumn and winter months.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -716,8 +716,8 @@
       "BEACHES",
       "HERITAGE"
     ],
-    "summary": "Puri, also known as Jagannath Puri, (Odia: [ˈpuɾi] ) is a coastal city and a Municipal Corporation in the state of Odisha in eastern India.",
-    "description": "Puri, also known as Jagannath Puri, (Odia: [ˈpuɾi] ) is a coastal city and a Municipal Corporation in the state of Odisha in eastern India. It is the district headquarters of Puri district and is situated on the Bay of Bengal, 60 kilometres (37 mi) south of the state capital of Bhubaneswar. It is home to the 12th-century Jagannath Temple and is one of the original Char Dham pilgrimage sites for Hindus.",
+    "summary": "Twelve-century Jagannath heritage precinct, coastal boardwalks, and traditional pattachitra villages.",
+    "description": "A lively coastal town on Odisha's Bay of Bengal shoreline, Puri blends centuries-old pilgrimage energy around the grand Jagannath Temple with wide golden beaches at sunrise. A quick countryside detour leads to Raghurajpur, a heritage craft village preserving palm-leaf engraving and pattachitra painting.",
     "bestMonths": [
       "Oct",
       "Nov",

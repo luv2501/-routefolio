@@ -8,6 +8,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { Badge, LoadingState } from "@/components/ui";
 import { bffFetch } from "@/lib/api-client";
 import { type GuestDraft, formatInrFromPaise, readApiError } from "@/lib/auth/types";
+import { fetchDestinations } from "@/lib/destinations-api";
 import {
   PLANNER_DESTINATION_OPTIONS,
   resolvePlannerDestinationSlug,
@@ -76,6 +77,53 @@ function PlanWorkspaceContent() {
   const [estStayTravelPaise, setEstStayTravelPaise] = useState(() =>
     parseBudgetPaise(searchParams.get("budget"), initialDestSlug)
   );
+
+  const hasBudgetParam = searchParams.has("budget");
+  const [catalogOptions, setCatalogOptions] = useState<
+    Array<{ slug: string; label: string; estBudgetPaise: number }>
+  >([...PLANNER_DESTINATION_OPTIONS]);
+
+  const destinationOptions = catalogOptions.some((d) => d.slug === destinationSlug)
+    ? catalogOptions
+    : [
+        { slug: destinationSlug, label: destinationSlug, estBudgetPaise: 1450000 },
+        ...catalogOptions,
+      ];
+
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+
+    async function loadCatalogOptions() {
+      try {
+        const res = await fetchDestinations(
+          { page: 1, pageSize: 100, sort: "name_asc" },
+          controller.signal
+        );
+        if (!active || res.items.length === 0) return;
+
+        const mapped = res.items.map((item) => ({
+          slug: item.slug,
+          label: `${item.name}, ${item.state}`,
+          estBudgetPaise: item.budgetMidPaise,
+        }));
+        setCatalogOptions(mapped);
+
+        if (!hasBudgetParam) {
+          const matched = mapped.find((opt) => opt.slug === initialDestSlug);
+          if (matched) setEstStayTravelPaise(matched.estBudgetPaise);
+        }
+      } catch {
+        // Fallback to featured options silently
+      }
+    }
+
+    void loadCatalogOptions();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [hasBudgetParam, initialDestSlug]);
 
   async function refreshGuestDrafts() {
     try {
@@ -233,7 +281,7 @@ function PlanWorkspaceContent() {
               <span className="font-semibold text-ink">
                 {planningMode === "BUDGET_FIRST"
                   ? `Budget-first search · Stay & travel budget ${formatInrFromPaise(estStayTravelPaise)}`
-                  : `Destination-first brief · ${PLANNER_DESTINATION_OPTIONS.find((d) => d.slug === destinationSlug)?.label ?? destinationSlug}`}
+                  : `Destination-first brief · ${destinationOptions.find((d) => d.slug === destinationSlug)?.label ?? destinationSlug}`}
               </span>
               <p className="text-[11px] text-ink-muted tabular-nums">
                 {originCity ? `From ${originCity} · ` : ""}
@@ -280,15 +328,13 @@ function PlanWorkspaceContent() {
                   const nextSlug = e.target.value;
                   setDestinationSlug(nextSlug);
                   if (planningMode === "DESTINATION_FIRST") {
-                    const match = PLANNER_DESTINATION_OPTIONS.find(
-                      (d) => d.slug === nextSlug
-                    );
+                    const match = destinationOptions.find((d) => d.slug === nextSlug);
                     if (match) setEstStayTravelPaise(match.estBudgetPaise);
                   }
                 }}
                 className="w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-xs text-ink"
               >
-                {PLANNER_DESTINATION_OPTIONS.map((option) => (
+                {destinationOptions.map((option) => (
                   <option key={option.slug} value={option.slug}>
                     {option.label}
                   </option>

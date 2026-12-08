@@ -2,7 +2,7 @@
 
 An AI-first domestic Indian travel planning and sandbox booking platform built as an interview-ready **Modular Monolith** at a strict **₹0 operational cost**.
 
-> **Status:** Milestones 0, 1 & 2 (`M1.1–M1.10`, `M2.1–M2.2`: Next.js BFF cookies/CSRF/HMAC+nonce, Google OAuth PKCE+OIDC, isolated Demo OTP, guest draft merge, RBAC, consent preferences, Neon PostgreSQL + 100 destinations) complete — next: **Milestone 3** (Design System UI, Landing Page, Destinations & Auth Pages).
+> **Status:** Milestones 0, 1 & 2 (`COMPLETE`) and Milestone 3 (`M3.1–M3.5` Design System, Navbar/Footer, Landing Page, 100-Destination Catalog & Detail Pages, Photo Credits) verified — next: `M3.6` (`/saved` wishlist & `/how-it-works` planning guide).
 
 ## Key Capabilities (Planned MVP)
 - **Dual-Mode Planning:** Destination-First and Budget-First (Stay + Travel estimates only) grounded across **20 curated Indian destinations** with explicit *"Why recommended"* rationale.

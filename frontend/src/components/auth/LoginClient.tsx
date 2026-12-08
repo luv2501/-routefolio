@@ -612,9 +612,6 @@ export function LoginClient() {
                 <p className="text-sm text-white/90 leading-relaxed">
                   Discover India. Plan your trip. Make memories.
                 </p>
-                <div className="pt-1 text-[11px] text-white/70">
-                  Photo: Midhun Subhash (Wikimedia Commons · CC0)
-                </div>
               </figcaption>
             </figure>
           </div>

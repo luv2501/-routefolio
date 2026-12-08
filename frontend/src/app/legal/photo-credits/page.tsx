@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { CatalogPhotoCreditsRegistry } from "@/components/legal/CatalogPhotoCreditsRegistry";
 import { Badge, Card, Eyebrow, buttonClasses } from "@/components/ui";
 import { PHOTO_CREDITS } from "@/lib/featured-destinations";
 
@@ -95,14 +96,22 @@ export default function PhotoCreditsPage() {
           ))}
         </div>
 
+        <CatalogPhotoCreditsRegistry />
+
         <Card variant="muted" className="p-5 text-xs leading-relaxed text-ink-muted">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <p className="max-w-2xl">
               Full catalog-wide attributions for all 100 curated Indian destinations are
-              also maintained in the project catalog registry alongside each
-              destination&apos;s Wikimedia Commons source and open license URI.
+              maintained alongside each destination&apos;s Wikimedia Commons source and
+              open license URI.
             </p>
             <div className="flex shrink-0 gap-2.5">
+              <Link
+                href="/destinations"
+                className={buttonClasses({ variant: "outline", size: "sm" })}
+              >
+                Browse Destinations
+              </Link>
               <Link
                 href="/legal/terms"
                 className={buttonClasses({ variant: "outline", size: "sm" })}

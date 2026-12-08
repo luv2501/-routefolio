@@ -10,7 +10,13 @@ export interface SiteShellProps {
 export function SiteShell({ children }: SiteShellProps) {
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
-      <SiteNavbar />
+      <React.Suspense
+        fallback={
+          <div className="h-14 md:h-16 border-b border-border-subtle bg-surface" />
+        }
+      >
+        <SiteNavbar />
+      </React.Suspense>
       <main className="flex-1 min-w-0">{children}</main>
       <SiteFooter />
     </div>

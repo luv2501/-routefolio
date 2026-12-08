@@ -7,6 +7,7 @@ import { createRateLimitMiddleware } from "./middlewares/rateLimit.js";
 import { requestIdMiddleware } from "./middlewares/requestId.js";
 import { adminRouter } from "./modules/admin/admin.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { destinationsRouter } from "./modules/destinations/destinations.routes.js";
 import { preferencesRouter } from "./modules/preferences/preferences.routes.js";
 import { healthRouter } from "./routes/health.routes.js";
 
@@ -63,6 +64,7 @@ export function createApp(): express.Express {
 
   app.use("/api/v1/health", healthRateLimiter, healthRouter);
   app.use("/api/v1/auth", authRouter);
+  app.use("/api/v1/destinations", destinationsRouter);
   app.use("/api/v1/preferences", preferencesRouter);
   app.use("/api/v1/admin", adminRouter);
 

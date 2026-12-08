@@ -31,7 +31,9 @@
 - [x] `M3.1` Global design system, Deccan Forest & Limestone CSS tokens (`DESIGN.md` v1.1), accessible reusable UI kit (`frontend/src/components/ui/`), pre-sized local photography, and `/dev/design-system` preview verified
 - [x] `M3.2` Auth-aware Navbar (`64px` desktop / `56px` mobile), mobile drawer, 4-column Footer layout shell, compact tooltip theme toggle, and aligned `/legal/privacy` & `/legal/terms` routes
 - [x] `M3.3` Split Editorial Landing Page (`/`), dual-mode planner (`By destination` / `By budget`), featured curated destinations, AI planner preview, 3-step guide, and `/legal/photo-credits`
-- [ ] `M3.4–M3.5` Curated destinations catalog (`/destinations`), saved wishlist (`/saved`), and planning guide (`/how-it-works`)
+- [x] `M3.4` Curated destinations catalog (`/destinations`), backend catalog & detail endpoints (`/api/v1/destinations/*`), centralized catalog photo credits (`/legal/photo-credits`), and full catalog `/plan` handoff
+- [x] `M3.5` Destination detail guide (`/destinations/[slug]`), related database recommendations, sandbox stay & transit benchmarks, Google Maps deep links, and wishlist preview sync
+- [ ] `M3.6` Saved destinations wishlist (`/saved`) and planning guide (`/how-it-works`)
 - [ ] **M4:** Quota-governed AI planner (Gemini -> Groq -> Deterministic), Budget-First recommendations & Copilot approval diff
 - [ ] **M5:** Provider Adapter discovery (`/discover`) + MapLibre/OpenFreeMap interactive maps + Google Maps deep links
 - [ ] **M6:** Atomic sandbox booking & internal payment simulator (`/bookings/*`), `/trips`, `/settings`, and minimal `/admin`

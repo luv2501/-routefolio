@@ -8,8 +8,8 @@
     "secondaryCategories": [
       "NATURE"
     ],
-    "summary": "Munnar (Malayalam pronunciation: [muːn̪ːɐːr]) is a town located in the Idukki district of the southwestern Indian state of Kerala.",
-    "description": "Munnar (Malayalam pronunciation: [muːn̪ːɐːr]) is a town located in the Idukki district of the southwestern Indian state of Kerala. Munnar is situated at around 1,600 metres (5,200 ft) above mean sea level, in the Western Ghats mountain range. This ancient plantation settlement, dominated by its tea industry, is also a growing modern hill station.",
+    "summary": "Mist-draped tea estates, Nilgiri tahr reserve ridges, and cool Western Ghats valley vistas.",
+    "description": "Set high in Kerala's Western Ghats where curving roads trace bright emerald tea plantations, Munnar refreshes travelers with fragrant eucalyptus groves, spice stops, and cool mountain mornings. Early walks through Eravikulam National Park and windy crest overlooks at Top Station showcase steep shola valleys.",
     "bestMonths": [
       "Sep",
       "Oct",
@@ -81,8 +81,8 @@
     "secondaryCategories": [
       "BEACHES"
     ],
-    "summary": "Alappuzha (Malayalam: [aːlɐpːuɻɐ] ) or Alleppey is a city and municipality on the Laccadive Sea in the southern Indian state of Kerala.",
-    "description": "Alappuzha (Malayalam: [aːlɐpːuɻɐ] ) or Alleppey is a city and municipality on the Laccadive Sea in the southern Indian state of Kerala. It is the headquarters of Alappuzha district, located about 62 km (39 mi) south of the commercial city of Kochi and 152 km (94.4 mi) northwest of the state capital Thiruvananthapuram. As per the 2011 Indian census, Alappuzha has a population of 240,991 people, and a population density of 3,675/km2 (9,520/sq mi).",
+    "summary": "Palm-fringed Kuttanad canals, wide Vembanad Lake waters, and quiet wooden backwater cruises.",
+    "description": "Known as Alappuzha along Kerala's lush coastal plain, this waterside hub unfolds across tranquil backwater rivers, rice paddies below sea level, and coconut groves. Traditional wooden kettuvallam cruises and small village canoes glide slowly toward secluded Marari sands at dusk.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -164,8 +164,8 @@
       "HERITAGE",
       "BEACHES"
     ],
-    "summary": "Kochi ( KOH-chee, Malayalam: [kotˈt͡ʃi] ), formerly known as Cochin ( KOH-chin), is a major port city along the Malabar Coast of India bordering the Laccadive Sea.",
-    "description": "Kochi ( KOH-chee, Malayalam: [kotˈt͡ʃi] ), formerly known as Cochin ( KOH-chin), is a major port city along the Malabar Coast of India bordering the Laccadive Sea. It is part of the district of Ernakulam in the state of Kerala and is the financial, industrial and commercial capital of the state. The city is also commonly referred to as Ernakulam, which is its central business district.",
+    "summary": "Historic Fort Kochi harbour shores, cantilevered Chinese fishing nets, and spice-warehouse art lanes.",
+    "description": "Anchored along Kerala's Arabian Sea estuary, Kochi seamlessly connects quiet colonial lanes in Fort Kochi with bustling Ernakulam markets across the water. Sunrise walks pass billowing cantilevered fishing nets, 16th-century Mattancherry murals, Jew Town spice warehouses, and contemporary art galleries.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -237,8 +237,8 @@
       "MOUNTAINS",
       "HERITAGE"
     ],
-    "summary": "Wayanad district (Malayalam: [ʋɐjɐnaːɖɨ̆]), or Wynad, is a district in the north-east of the Indian state of Kerala, with its administrative headquarters at the municipality of Kalpetta.",
-    "description": "Wayanad district (Malayalam: [ʋɐjɐnaːɖɨ̆]), or Wynad, is a district in the north-east of the Indian state of Kerala, with its administrative headquarters at the municipality of Kalpetta. It is the only plateau in Kerala. The Wayanad Plateau forms a continuation of the Mysore Plateau, the southern portion of the Deccan Plateau.",
+    "summary": "Misty spice hills, Edakkal prehistoric petroglyph caves, and heart-shaped alpine peaks above Kerala.",
+    "description": "Sitting atop an elevated green plateau where the Western Ghats meet Mysore's forests, Wayanad blends bamboo groves and coffee estates with thrilling highland hikes. Travelers trace Neolithic stone carvings inside Edakkal Caves and climb grassy ridge trails up Chembra Peak.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -263,11 +263,11 @@
     ],
     "lat": 11.6264,
     "lng": 76.0889,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Blue%2C_Green_%26_White.jpg/1280px-Blue%2C_Green_%26_White.jpg",
-    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Blue,_Green_%26_White.jpg",
-    "imageAttribution": "Karkiabhijeet",
-    "imageLicense": "CC BY-SA 4.0",
-    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Chembra.jpg/1280px-Chembra.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Chembra.jpg",
+    "imageAttribution": "Aneesh Jose",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "isFeatured": false,
     "spots": [
       {
@@ -321,8 +321,8 @@
     "secondaryCategories": [
       "MOUNTAINS"
     ],
-    "summary": "Thekkady (Malayalam: [t̪eːkːɐɖi]) in Idukki district is a town near Periyar National Park, a tourist attraction in the Indian state of Kerala.",
-    "description": "Thekkady (Malayalam: [t̪eːkːɐɖi]) in Idukki district is a town near Periyar National Park, a tourist attraction in the  Indian state of Kerala. The name Thekkady is derived from the word \"thekku\" which means teak and \"adi\" meaning bottom. Temperatures are lowest in the months of December–January and highest in the months of April–May.",
+    "summary": "Forested Periyar Lake wildlife waters paired with aromatic cardamom, pepper, and vanilla estates.",
+    "description": "Bordering the lush Periyar Tiger Reserve high in Kerala's Cardamom Hills, Thekkady centers around early morning boat patrols along tree-stump-lined Periyar Lake to spot wild elephants and sambar. Fragrant guided spice garden tours and bamboo-grove nature walks round out tranquil hill stays.",
     "bestMonths": [
       "Sep",
       "Oct",
@@ -405,8 +405,8 @@
       "SPIRITUAL",
       "NATURE"
     ],
-    "summary": "Varkala is a town and municipality in Thiruvananthapuram district of the Indian state of Kerala.",
-    "description": "Varkala is a town and municipality in  Thiruvananthapuram district of the Indian state of Kerala. The Varkala cliff formation found along a 7.5 km (4.7 mi) stretch of the Arabian Sea coast, formed by erosion during the Miocene–Pliocene (23 to 2.58 Ma), has been declared as a National Geological Monument by the Geological Survey of India. The Janardana Swami Temple, dedicated to the Hindu god Vishnu, is located at Varkala.",
+    "summary": "Dramatic red laterite sea cliffs overlooking Arabian Sea surf, cozy cafes, and coastal lagoons.",
+    "description": "Uniquely shaped by towering Miocene sandstone-and-laterite cliffs plunging directly toward sandy coves, Varkala pairs lively cliffside ocean breezes with peaceful Papanasam Beach sunsets. Northward roads trace calm stretches where golden sandbars divide backwaters from the sea at Kappil.",
     "bestMonths": [
       "Nov",
       "Dec",
@@ -487,8 +487,8 @@
       "SPIRITUAL",
       "NATURE"
     ],
-    "summary": "Hampi or Hampe (Kannada: [hɐmpe]), also referred to as the Group of Monuments at Hampi, is a UNESCO World Heritage Site located in the town of Hampi in Vijayanagara district, east-central Karnataka, India.",
-    "description": "Hampi or Hampe (Kannada: [hɐmpe]), also referred to as the Group of Monuments at Hampi, is a UNESCO World Heritage Site located in the town of Hampi in Vijayanagara district, east-central Karnataka, India. Hampi predates the Vijayanagara Empire; it is mentioned in the Ramayana and the Puranas of Hinduism as Pampa Devi Tirtha Kshetra. Hampi continues as a religious centre, with the Virupaksha Temple, an active Adi Shankara-linked monastery and various monuments belonging to the old city.",
+    "summary": "Gigantic granite boulder valleys dotted with UNESCO Vijayanagara stone temples and royal pavilions.",
+    "description": "Spread across surreal copper-toned granite hills along the Tungabhadra River, the medieval capital of Hampi leaves grand sculpted gopurams, colonnaded bazaars, and delicate stone shrines tucked among banana plantations. Climbing Matanga Hill at sunrise reveals hundreds of timeless monuments glowing across the valley.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -559,8 +559,8 @@
     "secondaryCategories": [
       "NATURE"
     ],
-    "summary": "Kodagu district (Kodava: [koɖɐɡɨ, -ʋɨ], also known by its former name Coorg, Kodava: koḍagï, koḍavï) is an administrative district in the Karnataka state of India.",
-    "description": "Kodagu district (Kodava: [koɖɐɡɨ, -ʋɨ], also known by its former name Coorg, Kodava: koḍagï, koḍavï) is an administrative district in the Karnataka state of India. Before 1956, it was an administratively separate Coorg State at which point it was merged into an enlarged Mysore State.",
+    "summary": "Shade-grown coffee plantations, tumbling monsoon falls, and Kodava hillside estates in Karnataka.",
+    "description": "Blanketing rolling slopes of Karnataka's Western Ghats, Kodagu (Coorg) fills mornings with misty valley light from Raja's Seat, aromatic Arabica coffee blossoms, and pepper-vined estates. Forest trails climb misty Tadiandamol crests or pause near river camps along the Cauvery at Dubare.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -623,8 +623,8 @@
       "NATURE",
       "HERITAGE"
     ],
-    "summary": "Bengaluru, also known as Bangalore (its official name until 1 November 2014), is the capital and largest city of the southern Indian state of Karnataka.",
-    "description": "Bengaluru, also known as Bangalore (its official name until 1 November 2014), is the capital and largest city of the southern Indian state of Karnataka. As per the 2011 census, the city had a population of 8.4 million, making it the third most populous city in India and the most populous in South India. The Bengaluru metropolitan area had a population of around 8.5 million, making it the fifth most populous urban agglomeration in the country.",
+    "summary": "Canopy-lined botanical gardens, Tudor-style heritage architecture, filter coffee houses, and leafy lanes.",
+    "description": "Rising comfortably on the Mysore Plateau, Bengaluru balances thriving craft neighborhoods like Indiranagar and Malleshwaram with century-old raintree parks at Cubbon Park and Lalbagh's glasshouse gardens. Morning idli-and-filter-coffee rituals anchor easy explorations before weekend hills or Mysuru trips.",
     "bestMonths": [
       "Sep",
       "Oct",
@@ -695,8 +695,8 @@
     "secondaryCategories": [
       "SPIRITUAL"
     ],
-    "summary": "Mysore ( my-SOR), officially Mysuru (Kannada: [ˈmaɪˈsuːɾu] ), is a city in the southern Indian state of Karnataka.",
-    "description": "Mysore (  my-SOR), officially Mysuru (Kannada: [ˈmaɪˈsuːɾu] ), is a city in the southern Indian state of Karnataka. It is the administrative headquarters of Mysore district and Mysore division. As the traditional seat of the Wadiyar dynasty, the city functioned as the capital of the Kingdom of Mysore for almost six centuries (1399 to 1947).",
+    "summary": "Gilded Amba Vilas palace halls, fragrant flower markets, and breezy Chamundi Hill overlooks.",
+    "description": "Renowned for graceful royal heritage, silk weaving, and wide heritage avenues, Mysuru revolves around the intricately inlaid domes and Sunday evening illuminations of Mysore Palace. Mornings bustle with marigold garlands and sandalwood inside Devaraja Market beneath peaceful Chamundi Hill.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -719,11 +719,11 @@
     ],
     "lat": 12.30861,
     "lng": 76.65306,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Mysuru_Montage.jpg",
-    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mysuru_Montage.jpg",
-    "imageAttribution": "Sathyaprakash01",
-    "imageLicense": "CC BY-SA 4.0",
-    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Mysore_Palace%2C_Amba_Vilas_Maharaja_Palace%2C_Mysore%2C_Karnataka.jpg/1280px-Mysore_Palace%2C_Amba_Vilas_Maharaja_Palace%2C_Mysore%2C_Karnataka.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Mysore_Palace,_Amba_Vilas_Maharaja_Palace,_Mysore,_Karnataka.jpg",
+    "imageAttribution": "Seb powen",
+    "imageLicense": "CC BY-SA 3.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "isFeatured": false,
     "spots": [
       {
@@ -778,8 +778,8 @@
       "SPIRITUAL",
       "NATURE"
     ],
-    "summary": "Gokarna is a historical temple town located in the Uttara Kannada district of Karnataka state in southern India, The town is famous for the 4th century Mahabaleshwar Temple, dedicated to the Hindu God Shiva, the Bhadraka",
-    "description": "Gokarna is a historical temple town located in the Uttara Kannada district of Karnataka state in southern India, The town is famous for the 4th century Mahabaleshwar Temple, dedicated to the Hindu God Shiva, the Bhadrakali Temple dedicated to Goddess Uma and Maha Ganpati Temple dedicated to Hindu God Ganesha. Gokarna is mentioned in the Hindu epic Mahabharata and by the classical Sanskrit poet Kalidasa in his 4th-century work Raghuvamsha, where he refers to the \"Lord of Gokarna\".\nGokarna is one ",
+    "summary": "Crescent-shaped headland beaches linked by scenic coastal cliff paths and calm temple lanes.",
+    "description": "Starting from traditional red-tiled streets around the ancient Mahabaleshwar Temple, Gokarna curves southward into a string of scenic forested coves—Kudle, Om, Half Moon, and Paradise Beach. Travelers hike grassy laterite headlands between bays overlooking unbroken Arabian Sea horizons.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -802,9 +802,9 @@
     ],
     "lat": 14.55,
     "lng": 74.31667,
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Delight_india.jpg",
-    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Delight_india.jpg",
-    "imageAttribution": "Aleksriis",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/PXL_20260103_101009613_People_and_Beach_Om_Beach_Gokarna%2C_Karnataka_02.jpg/1280px-PXL_20260103_101009613_People_and_Beach_Om_Beach_Gokarna%2C_Karnataka_02.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:PXL_20260103_101009613_People_and_Beach_Om_Beach_Gokarna,_Karnataka_02.jpg",
+    "imageAttribution": "Sourabh.biswas003",
     "imageLicense": "CC BY-SA 4.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "isFeatured": false,
@@ -840,8 +840,8 @@
     "secondaryCategories": [
       "NATURE"
     ],
-    "summary": "Chikmagalur (officially Chikkamagaluru, IPA: [t͡ʃikːɐmɐɡɐɭuːru]), previously known as Kiriya-Muguli, is a city, taluka and the headquarters of Chikmagalur district in the Indian state of Karnataka.",
-    "description": "Chikmagalur (officially Chikkamagaluru, IPA: [t͡ʃikːɐmɐɡɐɭuːru]), previously known as Kiriya-Muguli, is a city, taluka and the headquarters of Chikmagalur district in the Indian state of Karnataka. Located on the foothills of the Chandra Drona Mountain range of the Western Ghats, the city attracts tourists from around the world for its pleasant and favourable hill station climate, tropical rainforest and coffee estates. The pristine Baba Budangiri lies to the north of Chikmagalur, where it is be",
+    "summary": "Mist-covered Baba Budangiri coffee hills leading up to Karnataka's highest ridge at Mullayanagiri.",
+    "description": "Cradled at the foot of Karnataka's Chandra Drona mountain range, Chikmagalur traces India's earliest coffee estates through undulating green slopes and hidden forest waterfalls. Winding mountain roads climb smoothly to crisp windy grasslands atop Mullayanagiri Peak at sunrise.",
     "bestMonths": [
       "Sep",
       "Oct",
@@ -904,8 +904,8 @@
       "BEACHES",
       "HERITAGE"
     ],
-    "summary": "Chennai, also known as Madras, is the capital and largest city of Tamil Nadu, the southernmost state of India.",
-    "description": "Chennai, also known as Madras, is the capital and largest city of Tamil Nadu, the southernmost state of India. It is located on the Coromandel Coast of the Bay of Bengal. As per the 2011 Indian census, Chennai is the sixth-most-populous city in India and forms the fourth-most-populous urban agglomeration.",
+    "summary": "Dravidian gopurams in historic Mylapore, breezy Marina Beach mornings, and Carnatic music heritage.",
+    "description": "Tracing the Coromandel Coast along the Bay of Bengal, Chennai blends deep classical Tamil dance and Carnatic music traditions with broad sandy dawn promenades at Marina Beach. Quiet afternoon heritage walks showcase Kapaleeshwarar Temple's vibrant tank square, bronze sculptures at the Government Museum, and Fort St. George.",
     "bestMonths": [
       "Nov",
       "Dec",
@@ -985,8 +985,8 @@
       "NATURE",
       "HERITAGE"
     ],
-    "summary": "Ooty is a town and seat of the Nilgiris district in the Indian state of Tamil Nadu.",
-    "description": "Ooty is a town and seat of the Nilgiris district in the Indian state of Tamil Nadu. It is located at an altitude of 2,240 m (7,350 ft), in the Nilgiri Mountains, which forms part of the Western Ghats, and is known by the epithet \"Queen of hill stations\".\nThe earliest reference to the Nilgiri Mountains is found in the Tamil Sangam literature.",
+    "summary": "Rolling Nilgiri tea hills, heritage rack-and-pinion mountain railway, and century-old botanical lawns.",
+    "description": "Nestled high in the Blue Mountains at 2,240 metres, Udhagamandalam (Ooty) preserves pine-scented gardens, Eucalyptus groves, and scenic steam-and-diesel runs aboard the UNESCO Nilgiri Mountain Railway. Calm drives south reach Coonoor's quieter tea slopes and high lookouts atop Doddabetta Peak.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -1068,8 +1068,8 @@
     "secondaryCategories": [
       "NATURE"
     ],
-    "summary": "Kodaikanal (ko-DYE-KAH-null, Tamil pronunciation: [ko'ɖaɪ'kaːnəl]) is a town and hill station in Dindigul district in the state of Tamil Nadu, India.",
-    "description": "Kodaikanal (ko-DYE-KAH-null, Tamil pronunciation: [ko'ɖaɪ'kaːnəl]) is a town and hill station in Dindigul district in the state of Tamil Nadu, India. It is situated at an altitude of 2,225 m (7,300 ft) in the Palani Hills of the Western Ghats. Kodaikanal was established in 1845 to serve as a refuge from the high temperatures and tropical diseases during the summer in the plains.",
+    "summary": "Star-shaped hill lake, dramatic shola-forested cliff walks, and crisp Palani Hills cloud cover.",
+    "description": "Set around mist-wrapped Kodai Lake high in Tamil Nadu's Palani Hills, Kodaikanal delights walkers with panoramic ledge paths along Coaker's Walk and soaring granite cliffs at Pillar Rocks. Quiet bicycle loops weave through cool pine forests and sparkling high lakes toward Berijam.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -1141,8 +1141,8 @@
     "secondaryCategories": [
       "HERITAGE"
     ],
-    "summary": "Madurai is a major city in the Indian state of Tamil Nadu.",
-    "description": "Madurai is a major city in the Indian state of Tamil Nadu. It is the cultural capital of Tamil Nadu and the administrative headquarters of Madurai district, which is governed by the Madurai Municipal Corporation established on 1 November 1866. As of the 2011 census, it is the third largest metropolis in Tamil Nadu after Chennai and Coimbatore in terms of population and 27th largest urban agglomeration in India.",
+    "summary": "Soaring multi-tiered Meenakshi gopurams, colonnaded palace courts, and lively Tamil cultural markets.",
+    "description": "Anchored along the Vaigai River for over two millennia, Madurai radiates outward from the towering carved stone gateways and pillared halls of Meenakshi Amman Temple. Nearby walks reveal 17th-century Indo-Saracenic pillars inside Thirumalai Nayakkar Palace, fragrant jasmine stalls, and evening street kitchens.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -1213,8 +1213,8 @@
     "secondaryCategories": [
       "BEACHES"
     ],
-    "summary": "Mamallapuram (also known as Mahabalipuram) is a town in Chengalpattu district in the southeastern Indian state of Tamil Nadu, best known for the UNESCO World Heritage Site of 7th- and 8th-century Hindu Group of Monuments",
-    "description": "Mamallapuram (also known as Mahabalipuram) is a town in Chengalpattu district in the southeastern Indian state of Tamil Nadu, best known for the UNESCO World Heritage Site of 7th- and 8th-century Hindu Group of Monuments at Mahabalipuram. It is one of the famous tourist sites in India. The ancient name of the place is Thirukadalmallai.",
+    "summary": "Pallava sea-facing granite Shore Temple, monolithic rock chariots, and breezy Coromandel waves.",
+    "description": "An hour south of Chennai along the coast, Mamallapuram's UNESCO complex captures seventh-century Pallava mastery across wave-washed Shore Temple, Arjuna's sweeping cliff relief, and Five Rathas stone monoliths. Granite-sculpting workshops still tap chisels in quiet neighborhood lanes behind the beach.",
     "bestMonths": [
       "Nov",
       "Dec",
@@ -1236,9 +1236,9 @@
     ],
     "lat": 12.61972,
     "lng": 80.19444,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg/1280px-A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg",
-    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg",
-    "imageAttribution": "Ms Sarah Welch",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg/1280px-Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg",
+    "imageAttribution": "Swarna1311",
     "imageLicense": "CC BY-SA 4.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "isFeatured": false,
@@ -1274,8 +1274,8 @@
       "HERITAGE",
       "SPIRITUAL"
     ],
-    "summary": "Pondicherry, officially known as Puducherry, is the capital and most populous city of the Union Territory of Puducherry in India.",
-    "description": "Pondicherry, officially known as Puducherry, is the capital and most populous city of the Union Territory of Puducherry in India. The city is in the Puducherry district on the southeast coast of India and is surrounded by the Bay of Bengal to the east and the state of Tamil Nadu, with which it shares most of its culture, heritage, and language.",
+    "summary": "Mustard-walled French Quarter boulevards, seaside promenade sunsets, and peaceful coastal cafes.",
+    "description": "Edged along the Bay of Bengal by rocky Promenade Beach, Puducherry contrasts quiet grid-planned colonial White Town villas draped in bougainvillea with vibrant Tamil heritage quarters nearby. Travelers spend calm days cycling to Sri Aurobindo Ashram lanes, bakeries, and serene Auroville.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -1337,8 +1337,8 @@
       "METRO",
       "NATURE"
     ],
-    "summary": "Visakhapatnam (English: /vɪˌsɑːkəˈpʌtnəm/, Telugu: [ʋiʃaːkʰɐpɐʈnɐm]; formerly known as Vizagapatam, and also referred to as Vizag, Visakha, and Waltair) is the largest and most populous city in the Indian state of Andhra",
-    "description": "Visakhapatnam (English: /vɪˌsɑːkəˈpʌtnəm/, Telugu: [ʋiʃaːkʰɐpɐʈnɐm]; formerly known as Vizagapatam, and also referred to as Vizag, Visakha, and Waltair) is the largest and most populous city in the Indian state of Andhra Pradesh. It is between the Eastern Ghats and the coast of the Bay of Bengal. It is the second largest city on the east coast of India after Chennai, and the fourth largest in South India.",
+    "summary": "Lush Eastern Ghats headlands meeting sweeping Bay of Bengal bays along RK and Rushikonda beaches.",
+    "description": "Framing deep natural harbor waters between forested coastal ridges and sandy surf, Visakhapatnam pairs evening ocean walks along Rama Krishna Beach with scenic hilltop cableways up Kailasagiri. Coastal drives north lead cleanly to clean coves at Rushikonda and ancient Buddhist hills at Thotlakonda.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -1361,9 +1361,9 @@
     ],
     "lat": 17.69389,
     "lng": 83.29222,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/What_is_Shipyard.jpg/1280px-What_is_Shipyard.jpg",
-    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:What_is_Shipyard.jpg",
-    "imageAttribution": "Rams1966",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/RK_Beach_Night.jpg/1280px-RK_Beach_Night.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:RK_Beach_Night.jpg",
+    "imageAttribution": "Av9",
     "imageLicense": "CC BY-SA 4.0",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "isFeatured": false,
@@ -1419,8 +1419,8 @@
     "secondaryCategories": [
       "NATURE"
     ],
-    "summary": "Araku Valley is a hill station in the Alluri Sitharama Raju district of Andhra Pradesh, India, located 111 km from Visakhapatnam.",
-    "description": "Araku Valley is a hill station in the Alluri Sitharama Raju district of Andhra Pradesh, India, located 111 km from Visakhapatnam.",
+    "summary": "Cool Eastern Ghats coffee valleys reached via rail tunnels, bamboo gardens, and Borra limestone caves.",
+    "description": "Nestled in lush tribal highlands inland from Visakhapatnam, Araku Valley unfolds across verdant shade-grown coffee plantations, silver-oak forests, and cascading streams. Scenic Vistadome rail journeys wind past viaducts and bridges right past dramatic illuminated stalactites inside Borra Caves.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -1500,8 +1500,8 @@
     "secondaryCategories": [
       "HERITAGE"
     ],
-    "summary": "Hyderabad is the capital and largest city of the Indian state of Telangana.",
-    "description": "Hyderabad is the capital and largest city of the Indian state of Telangana. It occupies 650 km2 (250 sq mi) on the Deccan Plateau along the banks of the Musi River, in the northern part of Southern India. With an average altitude of 536 m (1,759 ft), much of Hyderabad is situated on hilly terrain around artificial lakes, including the Hussain Sagar lake, predating the city's founding, in the north of the city centre.",
+    "summary": "Four-hundred-year Charminar arches, rugged Golconda citadel walls, Hussain Sagar, and Deccan cuisine.",
+    "description": "Built on undulating Deccan boulders beside Hussain Sagar lake, Hyderabad links bustling Old City pearl and bangle bazaars around Charminar with acoustic stone ramparts climbing Golconda Fort. Rich Biryanis, Irani chai cafes, and massive museum collections at Salar Jung anchor lively weekend itineraries.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -1582,8 +1582,8 @@
     "secondaryCategories": [
       "SPIRITUAL"
     ],
-    "summary": "Warangal (Telugu: [ʋɐrɐŋɡɐl] ), also known as Orugallu, is a city in the Indian state of Telangana and the district headquarters of Warangal district.",
-    "description": "Warangal (Telugu: [ʋɐrɐŋɡɐl] ), also known as Orugallu, is a city in the Indian state of Telangana and the district headquarters of Warangal district. It is the second largest city in Telangana with a population of 811,844 per 2011 Census of India, and spreading over an 406 km2 (157 sq mi). \nWarangal served as the capital of the Kakatiya dynasty which was established in 1163.",
+    "summary": "Sculpted Kakatiya stone gateways, Thousand Pillar Temple halls, and UNESCO Ramappa sandstone artistry.",
+    "description": "Capital of the medieval Kakatiya kingdom on the Deccan plateau, Warangal showcases soaring standalone carved stone toranas at Warangal Fort alongside intricate black-basalt star plans at Thousand Pillar Temple. Nearby forested hills shelter the exquisite UNESCO-listed Ramappa Temple built with floating light bricks.",
     "bestMonths": [
       "Oct",
       "Nov",
@@ -1605,11 +1605,11 @@
     ],
     "lat": 17.9689,
     "lng": 79.5941,
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/2021_view_of_the_Warangal_Museum%2C_Warangal%2C_Telangana.jpg/1280px-2021_view_of_the_Warangal_Museum%2C_Warangal%2C_Telangana.jpg",
-    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:2021_view_of_the_Warangal_Museum,_Warangal,_Telangana.jpg",
-    "imageAttribution": "P. Madhusudan",
-    "imageLicense": "CC0",
-    "imageLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Shiv_Linga_at_Warangal_Fort_Complex.jpg/1280px-Shiv_Linga_at_Warangal_Fort_Complex.jpg",
+    "imageSourcePage": "https://commons.wikimedia.org/wiki/File:Shiv_Linga_at_Warangal_Fort_Complex.jpg",
+    "imageAttribution": "Arnav chatterjee",
+    "imageLicense": "CC BY-SA 4.0",
+    "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "isFeatured": false,
     "spots": [
       {
