@@ -51,7 +51,7 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [retryNonce, setRetryNonce] = React.useState(0);
-  const { savedSlugs, toggleSaved } = usePreviewShortlist();
+  const { savedSlugs, isSynced, toggleSaved } = usePreviewShortlist();
 
   React.useEffect(() => {
     const controller = new AbortController();
@@ -182,12 +182,14 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
                 <Button
                   variant="outline"
                   size="md"
-                  onClick={() => toggleSaved(destination.slug)}
+                  onClick={() =>
+                    void toggleSaved(destination.slug, destination.id, destination)
+                  }
                   aria-pressed={isSaved}
                   aria-label={
                     isSaved
-                      ? `Remove ${destination.name} from local preview shortlist`
-                      : `Add ${destination.name} to local preview shortlist`
+                      ? `Remove ${destination.name} from saved places`
+                      : `Save ${destination.name}`
                   }
                 >
                   <Heart
@@ -201,9 +203,13 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                {isSaved
-                  ? "In local preview shortlist — account syncing opens in Saved Places"
-                  : "Add to local preview shortlist (browser-only, not synced to account)"}
+                {isSynced
+                  ? isSaved
+                    ? "Remove from Saved Places"
+                    : "Save to your account wishlist"
+                  : isSaved
+                    ? "In local preview shortlist — sign in to sync in Saved Places"
+                    : "Add to local preview shortlist (browser-only until sign in)"}
               </TooltipContent>
             </Tooltip>
 
@@ -233,9 +239,13 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
           >
             <span>
               <span className="font-semibold text-ink">
-                Saved to local preview shortlist ({savedSlugs.length})
+                {isSynced
+                  ? `Saved to your account (${savedSlugs.length})`
+                  : `Saved to local preview shortlist (${savedSlugs.length})`}
               </span>{" "}
-              — stored in this browser only until account wishlist syncing launches.
+              {isSynced
+                ? "— synced across destinations and trip plans."
+                : "— stored in this browser only until you sign in."}
             </span>
             <Link
               href="/saved"
@@ -573,7 +583,8 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
                 key={rel.id}
                 dest={rel}
                 isSaved={savedSlugs.includes(rel.slug)}
-                onToggleSave={toggleSaved}
+                isSynced={isSynced}
+                onToggleSave={(s) => void toggleSaved(s, rel.id, rel)}
               />
             ))}
           </div>

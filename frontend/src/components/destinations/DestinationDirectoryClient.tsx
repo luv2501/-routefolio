@@ -150,7 +150,7 @@ export function DestinationDirectoryClient() {
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [retryNonce, setRetryNonce] = React.useState(0);
-  const { savedSlugs, toggleSaved, clearSaved } = usePreviewShortlist();
+  const { savedSlugs, isSynced, toggleSaved, clearSaved } = usePreviewShortlist();
 
   const updateUrlParams = React.useCallback(
     (
@@ -509,7 +509,7 @@ export function DestinationDirectoryClient() {
         ) : null}
       </div>
 
-      {/* Honest Local-Only Wishlist Preview Notice */}
+      {/* Honest Wishlist Status Notice */}
       {savedSlugs.length > 0 ? (
         <div
           role="status"
@@ -517,9 +517,13 @@ export function DestinationDirectoryClient() {
         >
           <p className="text-ink-muted">
             <span className="font-semibold text-ink">
-              Local preview shortlist ({savedSlugs.length})
+              {isSynced
+                ? `Saved Places (${savedSlugs.length})`
+                : `Local preview shortlist (${savedSlugs.length})`}
             </span>{" "}
-            — stored in this browser only, not synced to an account yet.
+            {isSynced
+              ? "— synced with your account."
+              : "— stored in this browser only until you sign in."}
           </p>
           <div className="flex items-center gap-3 shrink-0">
             <Link
@@ -530,7 +534,7 @@ export function DestinationDirectoryClient() {
             </Link>
             <button
               type="button"
-              onClick={clearSaved}
+              onClick={() => void clearSaved()}
               className="rf-focus rounded text-ink-muted hover:text-ink underline underline-offset-2 cursor-pointer"
             >
               Clear
@@ -582,7 +586,8 @@ export function DestinationDirectoryClient() {
                 key={dest.id}
                 dest={dest}
                 isSaved={savedSlugs.includes(dest.slug)}
-                onToggleSave={toggleSaved}
+                isSynced={isSynced}
+                onToggleSave={(slug) => void toggleSaved(slug, dest.id, dest)}
               />
             ))}
           </div>

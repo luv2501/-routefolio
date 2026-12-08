@@ -2,7 +2,7 @@
 
 An AI-first domestic Indian travel planning and sandbox booking platform built as an interview-ready **Modular Monolith** at a strict **₹0 operational cost**.
 
-> **Status:** Milestones 0, 1 & 2 (`COMPLETE`) and Milestone 3 (`M3.1–M3.5` Design System, Navbar/Footer, Landing Page, 100-Destination Catalog & Detail Pages, Photo Credits) verified — next: `M3.6` (`/saved` wishlist & `/how-it-works` planning guide).
+> **Status:** Milestones 0, 1, 2 & 3 (`COMPLETE` — M3.1–M3.8 Design System, Navbar/Footer, Landing Page, 100-Destination Catalog & Detail Pages, `/saved` Wishlist Sync, `/onboarding` Preferences, `/how-it-works` Guide, Photo Credits) verified — next: Milestone 4 (Quota-governed AI Trip Planner & Budget-First Copilot).
 
 ## Key Capabilities (Planned MVP)
 - **Dual-Mode Planning:** Destination-First and Budget-First (Stay + Travel estimates only) grounded across **20 curated Indian destinations** with explicit *"Why recommended"* rationale.

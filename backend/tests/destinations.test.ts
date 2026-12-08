@@ -386,6 +386,26 @@ test("Express destinations routes enforce BFF HMAC integrity and strict Zod quer
       },
     });
     assert.equal(invalidSlugRes.status, 400);
+
+    // /api/v1/saved requires authenticated session even when BFF signature is valid
+    const ts3 = String(Math.floor(Date.now() / 1000));
+    const nonce3 = crypto.randomUUID();
+    const sig3 = computeBffSignature(signingSecret, {
+      timestamp: ts3,
+      nonce: nonce3,
+      method: "GET",
+      path: "/api/v1/saved",
+      bodySha256: bodyHash,
+    });
+    const unauthSavedRes = await fetch(`${baseUrl}/api/v1/saved`, {
+      headers: {
+        "X-BFF-Timestamp": ts3,
+        "X-BFF-Nonce": nonce3,
+        "X-BFF-Body-SHA256": bodyHash,
+        "X-BFF-Signature": sig3,
+      },
+    });
+    assert.equal(unauthSavedRes.status, 401);
   } finally {
     if (prevNodeEnv === undefined) delete process.env.NODE_ENV;
     else process.env.NODE_ENV = prevNodeEnv;
@@ -397,4 +417,107 @@ test("Express destinations routes enforce BFF HMAC integrity and strict Zod quer
       server.close((err) => (err ? reject(err) : resolve()));
     });
   }
+});
+
+test("saved destinations service enforces actor isolation, rejects showcase actors, and persists idempotently", async () => {
+  process.env.NODE_ENV = "test";
+  process.env.DATABASE_URL = "";
+  process.env.BFF_SHARED_SECRET = TEST_BFF_SECRET;
+
+  const { listSavedDestinations, saveDestinationForActor, unsaveDestinationForActor } =
+    await import("../src/modules/destinations/saved.service.js");
+  const { SHOWCASE_FIXTURE_USER_ID } = await import("../src/shared/ownership.js");
+  const { AppError } = await import("../src/middlewares/errorHandler.js");
+
+  const catalog = loadCuratedDestinations();
+  const sampleDest = {
+    ...catalog[0]!,
+    id: "00000000-0000-4000-8000-000000000001",
+    isActive: true,
+  };
+  const savedRows = new Map<
+    string,
+    { createdAt: Date; userId: string; destId: string }
+  >();
+
+  const mockClient = {
+    destination: {
+      async findFirst(args: { where: { id: string; isActive: boolean } }) {
+        if (args.where.id === sampleDest.id && args.where.isActive) {
+          return { id: sampleDest.id, slug: sampleDest.slug };
+        }
+        return null;
+      },
+    },
+    savedDestination: {
+      async findMany(args: unknown) {
+        const where = (args as { where: { userId: string } }).where;
+        return Array.from(savedRows.values())
+          .filter((r) => r.userId === where.userId)
+          .map((r) => ({ createdAt: r.createdAt, destination: sampleDest }));
+      },
+      async upsert(args: unknown) {
+        const key = (
+          args as {
+            where: { userId_destinationId: { userId: string; destinationId: string } };
+          }
+        ).where.userId_destinationId;
+        const mapKey = `${key.userId}:${key.destinationId}`;
+        if (!savedRows.has(mapKey)) {
+          savedRows.set(mapKey, {
+            createdAt: new Date(),
+            userId: key.userId,
+            destId: key.destinationId,
+          });
+        }
+        return {};
+      },
+      async deleteMany(args: { where: { userId: string; destinationId: string } }) {
+        const existed = savedRows.delete(
+          `${args.where.userId}:${args.where.destinationId}`
+        );
+        return { count: existed ? 1 : 0 };
+      },
+    },
+  };
+
+  const actorA = {
+    sessionId: "sess-a",
+    userId: "11111111-1111-4111-8111-111111111111",
+    role: "USER" as const,
+    isDemo: false,
+    displayName: "Traveler A",
+    email: "a@example.com",
+    demoExpiresAt: null,
+    sessionExpiresAt: new Date(Date.now() + 3600_000),
+  };
+  const actorB = {
+    ...actorA,
+    sessionId: "sess-b",
+    userId: "22222222-2222-4222-8222-222222222222",
+    displayName: "Traveler B",
+  };
+
+  await assert.rejects(() =>
+    listSavedDestinations({ ...actorA, userId: SHOWCASE_FIXTURE_USER_ID }, mockClient)
+  );
+
+  await assert.rejects(
+    () =>
+      saveDestinationForActor(actorA, "99999999-9999-4999-8999-999999999999", mockClient),
+    (err: unknown) => err instanceof AppError && err.statusCode === 404
+  );
+
+  await saveDestinationForActor(actorA, sampleDest.id, mockClient);
+  await saveDestinationForActor(actorA, sampleDest.id, mockClient);
+
+  const listA = await listSavedDestinations(actorA, mockClient);
+  const listB = await listSavedDestinations(actorB, mockClient);
+  assert.equal(listA.items.length, 1);
+  assert.equal(listA.savedSlugs[0], sampleDest.slug);
+  assert.equal(listB.items.length, 0);
+
+  await unsaveDestinationForActor(actorA, sampleDest.id, mockClient);
+  const afterRemoveA = await listSavedDestinations(actorA, mockClient);
+  assert.equal(afterRemoveA.items.length, 0);
 });

@@ -15,11 +15,17 @@ import { DestinationPhoto } from "./DestinationPhoto";
 export interface DestinationCardProps {
   dest: DestinationListItem;
   isSaved: boolean;
+  isSynced?: boolean;
   onToggleSave: (slug: string) => void;
 }
 
-/** Shared equal-height 4:3 destination card reused across /destinations and /destinations/[slug]. */
-export function DestinationCard({ dest, isSaved, onToggleSave }: DestinationCardProps) {
+/** Shared equal-height 4:3 destination card reused across /destinations, /destinations/[slug], and /saved. */
+export function DestinationCard({
+  dest,
+  isSaved,
+  isSynced = false,
+  onToggleSave,
+}: DestinationCardProps) {
   return (
     <article className="min-w-0 flex">
       <Card
@@ -65,9 +71,13 @@ export function DestinationCard({ dest, isSaved, onToggleSave }: DestinationCard
               </button>
             </TooltipTrigger>
             <TooltipContent>
-              {isSaved
-                ? "In local preview shortlist — account syncing opens in Saved Places"
-                : "Add to local preview shortlist (browser-only, not synced to account)"}
+              {isSynced
+                ? isSaved
+                  ? "Remove from Saved Places"
+                  : "Save to your account wishlist"
+                : isSaved
+                  ? "In local preview shortlist — sign in to sync in Saved Places"
+                  : "Add to local preview shortlist (browser-only until sign in)"}
             </TooltipContent>
           </Tooltip>
         </div>

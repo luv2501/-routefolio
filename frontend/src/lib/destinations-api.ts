@@ -307,3 +307,43 @@ export async function fetchDestinationBySlug(
   }
   return data.destination;
 }
+
+export interface SavedDestinationsResponse {
+  items: Array<DestinationListItem & { savedAt: string }>;
+  savedIds: string[];
+  savedSlugs: string[];
+}
+
+export async function fetchSavedDestinations(
+  signal?: AbortSignal
+): Promise<SavedDestinationsResponse> {
+  const res = await bffFetch("/saved", {
+    method: "GET",
+    signal,
+  });
+  if (!res.ok) {
+    const err = await readApiError(res, "Unable to load your saved destinations.");
+    throw new Error(err.message);
+  }
+  return (await res.json()) as SavedDestinationsResponse;
+}
+
+export async function saveDestinationBff(destinationId: string): Promise<void> {
+  const res = await bffFetch(`/saved/${encodeURIComponent(destinationId)}`, {
+    method: "POST",
+  });
+  if (!res.ok) {
+    const err = await readApiError(res, "Could not save this destination.");
+    throw new Error(err.message);
+  }
+}
+
+export async function unsaveDestinationBff(destinationId: string): Promise<void> {
+  const res = await bffFetch(`/saved/${encodeURIComponent(destinationId)}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) {
+    const err = await readApiError(res, "Could not remove this saved destination.");
+    throw new Error(err.message);
+  }
+}

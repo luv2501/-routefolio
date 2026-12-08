@@ -22,7 +22,7 @@
 | **Auth** | `GET /api/v1/auth/me` · `POST /api/v1/auth/session/rotate` · `POST /api/v1/auth/logout` · `DELETE /api/v1/auth/account` | Authenticated | Session lookup, atomic token rotation, token revocation, cascade account & data deletion |
 | **Preferences** | `GET /api/v1/preferences` · `PUT /api/v1/preferences` · `DELETE /api/v1/preferences` | `user`, `demo_user` | Requires `optInConsent: true` to store preferences; `DELETE` wipes & increments version |
 | **Destinations** | `GET /api/v1/destinations` · `GET /api/v1/destinations/:slug` | Public | Filters by `q`, `region`, `category`, `month`, `maxBudgetPaise`, `featuredOnly`, `sort`, `page`, `pageSize`; detail returns `curatedSpots`, sample sandbox stays/transports in paise, and `relatedDestinations` |
-| **Saved** | `GET /api/v1/saved` · `POST/DELETE /api/v1/saved/:destinationId` | Authenticated | Wishlist toggle synced across discovery cards & `/saved` |
+| **Saved** | `GET /api/v1/saved` · `POST/DELETE /api/v1/saved/:destinationId` | `user`, `demo_user`, `admin` | Implemented inside `destinations` module; validates UUID `destinationId`, isolates non-showcase actors, idempotent save/unsave synced across cards, detail pages & `/saved` |
 | **Planner / AI** | `POST /api/v1/planner/budget-match` · `POST /api/v1/planner/generate` | Public (Quota) | Enforces per-user & global AI quotas; actor-isolated cache; zero PII sent to LLM |
 | **Trips** | `GET/POST /api/v1/trips` · `GET/PATCH/DELETE /api/v1/trips/:tripId` | Owner Only | Supports manual stop editing (`add/edit/reorder/delete`) |
 | **AI Copilot** | `POST /api/v1/trips/:tripId/ai-suggest` · `POST /apply-suggestion` | Owner Only | `ai-suggest` stores `pendingAiPatch`; `apply-suggestion` commits only after approval |
