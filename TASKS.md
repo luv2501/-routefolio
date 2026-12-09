@@ -34,7 +34,8 @@
 - [x] `M3.4` Curated destinations catalog (`/destinations`), backend catalog & detail endpoints (`/api/v1/destinations/*`), centralized catalog photo credits (`/legal/photo-credits`), and full catalog `/plan` handoff
 - [x] `M3.5` Destination detail guide (`/destinations/[slug]`), related database recommendations, sandbox stay & transit benchmarks, Google Maps deep links, and wishlist preview sync
 - [x] `M3.6` Saved destinations wishlist (`/saved`), backend `/api/v1/saved` sync, `/onboarding` travel preferences & session controls, `/how-it-works` planning guide, responsive layout & frontend finishing (`M3.6–M3.8` approved)
-- [ ] **M4:** Quota-governed AI planner (Gemini -> Groq -> Deterministic), Budget-First recommendations & Copilot approval diff
+## Milestone 4 — AI Planner, Copilot & Saved Trips (`COMPLETE` · Live Gemini Key Pending Activation)
+- [x] `M4` Quota-governed AI planner (`Gemini 3.5 Flash-Lite` Free Tier -> `Deterministic` Indian planner fallback), zero-PII prompt filtering, actor-isolated caching, `/plan` dual-mode studio & `Refine your trip` approval diff, `/trips`, `/trips/[tripId]`, and privacy-safe revocable `/trips/share/[shareToken]` *(functional implementation complete and verified via mocked Gemini + deterministic fallback; set `GEMINI_API_KEY` in `backend/.env` when ready for live Google AI Studio calls)*
 - [ ] **M5:** Provider Adapter discovery (`/discover`) + MapLibre/OpenFreeMap interactive maps + Google Maps deep links
 - [ ] **M6:** Atomic sandbox booking & internal payment simulator (`/bookings/*`), `/trips`, `/settings`, and minimal `/admin`
 - [ ] **M7:** Security audit, automated unit/API/E2E tests, and ₹0 deployment (`Vercel Hobby` + `Render Free` + `Neon` + `Upstash`)

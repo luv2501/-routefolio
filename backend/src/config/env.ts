@@ -87,6 +87,18 @@ const envSchema = z.object({
   RATE_LIMIT_PUBLIC_MAX: z.coerce.number().int().min(5).max(1000).default(60),
   RATE_LIMIT_AUTH_MAX: z.coerce.number().int().min(5).max(1000).default(120),
   RATE_LIMIT_SENSITIVE_MAX: z.coerce.number().int().min(1).max(200).default(15),
+  GEMINI_API_KEY: z.string().optional(),
+  GEMINI_MODEL: z.string().trim().min(1).default("gemini-3.5-flash-lite"),
+  GEMINI_API_BASE_URL: z
+    .string()
+    .optional()
+    .default("https://generativelanguage.googleapis.com/v1beta"),
+  GEMINI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(30000).default(9000),
+  AI_GLOBAL_DAILY_QUOTA: z.coerce.number().int().min(1).max(10000).default(400),
+  AI_GLOBAL_RPM_QUOTA: z.coerce.number().int().min(1).max(500).default(10),
+  AI_ACTOR_DAILY_QUOTA: z.coerce.number().int().min(1).max(500).default(25),
+  AI_ACTOR_RPM_QUOTA: z.coerce.number().int().min(1).max(120).default(4),
+  AI_CACHE_TTL_SECONDS: z.coerce.number().int().min(60).max(86400).default(21600),
 });
 
 assertNoLivePaymentKeys();
@@ -174,6 +186,11 @@ if (otpPepper && otpPepper.length < 16) {
   throw new Error("OTP_PEPPER must be at least 16 characters long when set.");
 }
 
+const geminiApiKey = parsed.data.GEMINI_API_KEY?.trim() || undefined;
+const geminiApiBaseUrl =
+  validateOptionalHttpUrl(parsed.data.GEMINI_API_BASE_URL, "GEMINI_API_BASE_URL") ??
+  "https://generativelanguage.googleapis.com/v1beta";
+
 if (parsed.data.NODE_ENV === "production") {
   if (!databaseUrl) {
     throw new Error("DATABASE_URL is required in production environment.");
@@ -208,5 +225,14 @@ export const env = {
   rateLimitPublicMax: parsed.data.RATE_LIMIT_PUBLIC_MAX,
   rateLimitAuthMax: parsed.data.RATE_LIMIT_AUTH_MAX,
   rateLimitSensitiveMax: parsed.data.RATE_LIMIT_SENSITIVE_MAX,
+  geminiApiKey,
+  geminiModel: parsed.data.GEMINI_MODEL,
+  geminiApiBaseUrl,
+  geminiTimeoutMs: parsed.data.GEMINI_TIMEOUT_MS,
+  aiGlobalDailyQuota: parsed.data.AI_GLOBAL_DAILY_QUOTA,
+  aiGlobalRpmQuota: parsed.data.AI_GLOBAL_RPM_QUOTA,
+  aiActorDailyQuota: parsed.data.AI_ACTOR_DAILY_QUOTA,
+  aiActorRpmQuota: parsed.data.AI_ACTOR_RPM_QUOTA,
+  aiCacheTtlSeconds: parsed.data.AI_CACHE_TTL_SECONDS,
   isProduction: parsed.data.NODE_ENV === "production",
 } as const;

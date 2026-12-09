@@ -558,7 +558,7 @@ export function DestinationDirectoryClient() {
         <ErrorState
           title="Could not load destinations"
           message={error}
-          fallbackNote="Our curated catalog runs through the Neon PostgreSQL database. Check your connection or try refreshing in a moment."
+          fallbackNote="Our curated Indian destination guide is temporarily unreachable. Check your connection or try refreshing in a moment."
           onRetry={() => setRetryNonce((n) => n + 1)}
           action={
             hasActiveFilters ? (

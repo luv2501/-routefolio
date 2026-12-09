@@ -291,6 +291,7 @@ model Trip {
   guestDraftTokenHash  String?      @map("guest_draft_token_hash")
   guestExpiresAt       DateTime?    @map("guest_expires_at")
   destinationId        String       @map("destination_id") @db.Uuid
+  title                String?
   originCity           String       @map("origin_city")
   startDate            DateTime     @map("start_date") @db.Date
   endDate              DateTime     @map("end_date") @db.Date
