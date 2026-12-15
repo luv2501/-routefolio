@@ -255,6 +255,7 @@ model SandboxHotel {
 
   destination  Destination   @relation(fields: [destinationId], references: [id], onDelete: Cascade)
   bookingItems BookingItem[]
+  selectedByTrips Trip[]     @relation("TripSelectedHotel")
 
   @@index([destinationId, tier, isActive])
   @@index([pricePerNightPaise])
@@ -266,6 +267,12 @@ model SandboxTransport {
   destinationId       String        @map("destination_id") @db.Uuid
   code                String        @unique
   originCity          String        @map("origin_city")
+  originCode          String?       @map("origin_code")
+  originTerminal      String?       @map("origin_terminal")
+  arrivalCity         String?       @map("arrival_city")
+  arrivalCode         String?       @map("arrival_code")
+  arrivalTerminal     String?       @map("arrival_terminal")
+  onwardTransferNote  String?       @map("onward_transfer_note")
   mode                TransportMode
   carrierName         String        @map("carrier_name")
   departureTime       String        @map("departure_time")
@@ -276,8 +283,9 @@ model SandboxTransport {
   createdAt           DateTime      @default(now()) @map("created_at")
   updatedAt           DateTime      @updatedAt @map("updated_at")
 
-  destination  Destination   @relation(fields: [destinationId], references: [id], onDelete: Cascade)
-  bookingItems BookingItem[]
+  destination     Destination   @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  bookingItems    BookingItem[]
+  selectedByTrips Trip[]        @relation("TripSelectedTransport")
 
   @@index([destinationId, originCity, mode, isActive])
   @@index([originCity, mode, isActive])
@@ -291,6 +299,8 @@ model Trip {
   guestDraftTokenHash  String?      @map("guest_draft_token_hash")
   guestExpiresAt       DateTime?    @map("guest_expires_at")
   destinationId        String       @map("destination_id") @db.Uuid
+  selectedHotelId      String?      @map("selected_hotel_id") @db.Uuid
+  selectedTransportId  String?      @map("selected_transport_id") @db.Uuid
   title                String?
   originCity           String       @map("origin_city")
   startDate            DateTime     @map("start_date") @db.Date
@@ -304,16 +314,20 @@ model Trip {
   createdAt            DateTime     @default(now()) @map("created_at")
   updatedAt            DateTime     @updatedAt @map("updated_at")
 
-  user        User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  destination Destination @relation(fields: [destinationId], references: [id], onDelete: Restrict)
-  days        TripDay[]
-  shares      TripShare[]
-  bookings    Booking[]
+  user              User?             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  destination       Destination       @relation(fields: [destinationId], references: [id], onDelete: Restrict)
+  selectedHotel     SandboxHotel?     @relation("TripSelectedHotel", fields: [selectedHotelId], references: [id], onDelete: SetNull)
+  selectedTransport SandboxTransport? @relation("TripSelectedTransport", fields: [selectedTransportId], references: [id], onDelete: SetNull)
+  days              TripDay[]
+  shares            TripShare[]
+  bookings          Booking[]
 
   @@index([userId])
   @@index([guestDraftTokenHash, guestExpiresAt])
   @@index([guestExpiresAt])
   @@index([destinationId])
+  @@index([selectedHotelId])
+  @@index([selectedTransportId])
   @@map("trips")
 }
 

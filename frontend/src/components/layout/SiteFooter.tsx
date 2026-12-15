@@ -139,7 +139,7 @@ export function SiteFooter() {
             href="/legal/photo-credits"
             className="rf-focus shrink-0 rounded underline underline-offset-2 hover:text-ink transition-colors"
           >
-            Photo Credits
+            Credits &amp; Licenses
           </Link>
         </div>
       </div>

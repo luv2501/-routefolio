@@ -1,0 +1,311 @@
+{
+  "source": "OpenStreetMap (Overpass & Photon ODbL)",
+  "license": "ODbL (© OpenStreetMap contributors)",
+  "licenseUrl": "https://www.openstreetmap.org/copyright",
+  "verifiedDate": "2026-12-10",
+  "destinationsCovered": 7,
+  "totalReferences": 19,
+  "hotelsBySlug": {
+    "khajuraho": [],
+    "bhopal": [],
+    "ujjain": [],
+    "pachmarhi": [],
+    "kanha": [],
+    "orchha": [],
+    "chitrakote-falls": [],
+    "mainpat": [],
+    "kolkata": [],
+    "darjeeling": [],
+    "sundarbans": [],
+    "kalimpong": [
+      {
+        "osmId": "node/697273372",
+        "name": "Mayfair Himalayan Spa Resort Kalimpong",
+        "category": "hotel",
+        "locality": "Kalimpong",
+        "lat": 27.06445,
+        "lng": 88.46814,
+        "amenities": [
+          "Wi-Fi listed"
+        ],
+        "osmUrl": "https://www.openstreetmap.org/node/697273372"
+      }
+    ],
+    "konark": [
+      {
+        "osmId": "node/2815696103",
+        "name": "Panthanivas",
+        "category": "hotel",
+        "locality": "Konark",
+        "lat": 19.88736,
+        "lng": 86.0981,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/2815696103"
+      }
+    ],
+    "chilika-lake": [],
+    "bodh-gaya": [
+      {
+        "osmId": "node/3395307557",
+        "name": "Hotel Tathagat",
+        "category": "hotel",
+        "locality": "Bodh Gaya",
+        "lat": 24.69631,
+        "lng": 84.98948,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/3395307557"
+      },
+      {
+        "osmId": "node/3895481007",
+        "name": "Subhash",
+        "category": "guest_house",
+        "locality": "Bodh Gaya",
+        "lat": 24.69906,
+        "lng": 84.9886,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/3895481007"
+      },
+      {
+        "osmId": "node/3895481008",
+        "name": "Sawangboon",
+        "category": "guest_house",
+        "locality": "Bodh Gaya",
+        "lat": 24.6997,
+        "lng": 84.98916,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/3895481008"
+      },
+      {
+        "osmId": "node/3895481009",
+        "name": "Dhamma",
+        "category": "guest_house",
+        "locality": "Bodh Gaya",
+        "lat": 24.69992,
+        "lng": 84.98942,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/3895481009"
+      }
+    ],
+    "nalanda-rajgir": [],
+    "ranchi": [],
+    "netarhat": [],
+    "puri": [],
+    "port-blair": [],
+    "havelock-island": [],
+    "neil-island": [],
+    "agatti-island": [],
+    "srinagar": [],
+    "gulmarg": [],
+    "pahalgam": [],
+    "sonamarg": [],
+    "leh": [],
+    "nubra-valley": [],
+    "pangong-tso": [],
+    "manali": [],
+    "shimla": [],
+    "dharamshala": [],
+    "spiti-valley": [],
+    "rishikesh": [],
+    "nainital": [],
+    "mussoorie": [],
+    "auli": [],
+    "jim-corbett": [],
+    "amritsar": [],
+    "kurukshetra": [],
+    "chandigarh": [],
+    "new-delhi": [],
+    "agra": [],
+    "varanasi": [],
+    "lucknow": [
+      {
+        "osmId": "node/534503057",
+        "name": "Shiva Guest House",
+        "category": "guest_house",
+        "locality": "Lucknow",
+        "lat": 26.8602,
+        "lng": 80.98668,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/534503057"
+      },
+      {
+        "osmId": "node/1666774337",
+        "name": "Gemini Continental",
+        "category": "hotel",
+        "locality": "Lucknow",
+        "lat": 26.85259,
+        "lng": 80.93632,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/1666774337"
+      },
+      {
+        "osmId": "node/2322522420",
+        "name": "Hotel Metro",
+        "category": "hotel",
+        "locality": "Lucknow",
+        "lat": 26.81867,
+        "lng": 80.90789,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/2322522420"
+      },
+      {
+        "osmId": "node/3305357103",
+        "name": "Hotel ANR",
+        "category": "hotel",
+        "locality": "Lucknow",
+        "lat": 26.83719,
+        "lng": 80.92146,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/3305357103"
+      }
+    ],
+    "gangtok": [
+      {
+        "osmId": "node/2114200026",
+        "name": "Mintokling Guesthouse",
+        "category": "hotel",
+        "locality": "Gangtok",
+        "lat": 27.32948,
+        "lng": 88.61514,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/2114200026"
+      },
+      {
+        "osmId": "node/4168451291",
+        "name": "Hotel Primula Food and lodge",
+        "category": "hotel",
+        "locality": "Gangtok",
+        "lat": 27.33101,
+        "lng": 88.61145,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/4168451291"
+      },
+      {
+        "osmId": "node/4510889893",
+        "name": "view fresh",
+        "category": "hotel",
+        "locality": "Gangtok",
+        "lat": 27.32628,
+        "lng": 88.61311,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/4510889893"
+      },
+      {
+        "osmId": "node/4783979844",
+        "name": "Hotel Pandim",
+        "category": "hotel",
+        "locality": "Gangtok",
+        "lat": 27.32772,
+        "lng": 88.61431,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/4783979844"
+      }
+    ],
+    "pelling": [
+      {
+        "osmId": "node/12459912624",
+        "name": "Kotheybari Homestay",
+        "category": "guest_house",
+        "locality": "Pelling",
+        "lat": 27.14316,
+        "lng": 88.18343,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/12459912624"
+      }
+    ],
+    "kaziranga": [],
+    "majuli": [
+      {
+        "osmId": "node/4544266989",
+        "name": "Subansiri Lodge",
+        "category": "guest_house",
+        "locality": "Majuli",
+        "lat": 26.98492,
+        "lng": 94.16926,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/4544266989"
+      },
+      {
+        "osmId": "node/5459478932",
+        "name": "Jyoti home",
+        "category": "hotel",
+        "locality": "garamur saru satra road",
+        "lat": 26.94781,
+        "lng": 94.16608,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/5459478932"
+      },
+      {
+        "osmId": "node/7080101386",
+        "name": "LUHIT RIVER VIEW BAMBOO COTTAGE",
+        "category": "hotel",
+        "locality": "Majuli",
+        "lat": 26.99641,
+        "lng": 94.16264,
+        "amenities": [],
+        "osmUrl": "https://www.openstreetmap.org/node/7080101386"
+      },
+      {
+        "osmId": "node/10271364509",
+        "name": "MAHESWAR LAND",
+        "category": "hotel",
+        "locality": "Garmur, Gopalgur",
+        "lat": 26.98409,
+        "lng": 94.1651,
+        "amenities": [
+          "Wi-Fi listed"
+        ],
+        "osmUrl": "https://www.openstreetmap.org/node/10271364509"
+      }
+    ],
+    "shillong": [],
+    "cherrapunji": [],
+    "tawang": [],
+    "ziro-valley": [],
+    "kohima": [],
+    "loktak-lake": [],
+    "agartala": [],
+    "aizawl": [],
+    "munnar": [],
+    "alleppey": [],
+    "kochi": [],
+    "wayanad": [],
+    "thekkady": [],
+    "varkala": [],
+    "hampi": [],
+    "coorg": [],
+    "bengaluru": [],
+    "mysuru": [],
+    "gokarna": [],
+    "chikmagalur": [],
+    "chennai": [],
+    "ooty": [],
+    "kodaikanal": [],
+    "madurai": [],
+    "mahabalipuram": [],
+    "puducherry": [],
+    "visakhapatnam": [],
+    "araku-valley": [],
+    "hyderabad": [],
+    "warangal": [],
+    "jaipur": [],
+    "udaipur": [],
+    "jodhpur": [],
+    "jaisalmer": [],
+    "pushkar": [],
+    "mount-abu": [],
+    "ranthambore": [],
+    "rann-of-kutch": [],
+    "gir-forest": [],
+    "dwarka": [],
+    "ahmedabad": [],
+    "kevadia": [],
+    "mumbai": [],
+    "lonavala": [],
+    "mahabaleshwar": [],
+    "ellora-ajanta": [],
+    "alibaug": [],
+    "palolem-goa": [],
+    "panaji-goa": [],
+    "diu": []
+  }
+}

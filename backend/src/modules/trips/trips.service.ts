@@ -42,6 +42,8 @@ export interface SavedTripSummaryDto {
   nights: number;
   travelersCount: number;
   planningMode: "DESTINATION_FIRST" | "BUDGET_FIRST";
+  selectedHotelId: string | null;
+  selectedTransportId: string | null;
   estStayTravelPaise: number;
   recommendationReason: string | null;
   dayCount: number;
@@ -71,6 +73,7 @@ export interface SavedTripDayDto {
 }
 
 export interface PendingTripPatchDto {
+  hasChanges?: boolean;
   summary: string;
   changeNotes: string[];
   proposedDays: PlannedDayDto[];
@@ -101,6 +104,8 @@ export interface SavedTripDetailDto {
   nights: number;
   travelersCount: number;
   planningMode: "DESTINATION_FIRST" | "BUDGET_FIRST";
+  selectedHotelId: string | null;
+  selectedTransportId: string | null;
   estStayTravelPaise: number;
   recommendationReason: string | null;
   budgetBreakdown: BudgetEstimateBreakdown;
@@ -196,6 +201,8 @@ export async function listOwnedTrips(
       nights: true,
       travelersCount: true,
       planningMode: true,
+      selectedHotelId: true,
+      selectedTransportId: true,
       estStayTravelPaise: true,
       recommendationReason: true,
       pendingAiPatch: true,
@@ -237,6 +244,8 @@ export async function listOwnedTrips(
     nights: row.nights,
     travelersCount: row.travelersCount,
     planningMode: row.planningMode,
+    selectedHotelId: row.selectedHotelId,
+    selectedTransportId: row.selectedTransportId,
     estStayTravelPaise: row.estStayTravelPaise,
     recommendationReason: row.recommendationReason,
     dayCount: row.days.length,
@@ -300,6 +309,12 @@ export async function createOwnedTrip(
           id: true,
           code: true,
           originCity: true,
+          originCode: true,
+          originTerminal: true,
+          arrivalCity: true,
+          arrivalCode: true,
+          arrivalTerminal: true,
+          onwardTransferNote: true,
           mode: true,
           carrierName: true,
           departureTime: true,
@@ -319,6 +334,27 @@ export async function createOwnedTrip(
     );
   }
 
+  if (
+    input.selectedHotelId &&
+    !destination.sandboxHotels.some((h) => h.id === input.selectedHotelId)
+  ) {
+    throw new AppError(
+      400,
+      "INVALID_INVENTORY_SELECTION",
+      "Selected sandbox stay does not belong to this destination or is inactive."
+    );
+  }
+  if (
+    input.selectedTransportId &&
+    !destination.sandboxTransports.some((t) => t.id === input.selectedTransportId)
+  ) {
+    throw new AppError(
+      400,
+      "INVALID_INVENTORY_SELECTION",
+      "Selected sandbox transport route does not belong to this destination or is inactive."
+    );
+  }
+
   const nights = computeDateDiffNights(input.startDate, input.endDate);
   const prefs = await getActorPreferences(auth);
   const stayTier = input.stayTier ?? (prefs.optInConsent ? prefs.stayTier : "BALANCED");
@@ -334,6 +370,8 @@ export async function createOwnedTrip(
     travelersCount: input.travelersCount,
     stayTier,
     transportMode,
+    selectedHotelId: input.selectedHotelId ?? null,
+    selectedTransportId: input.selectedTransportId ?? null,
   });
 
   const normalizedDays = input.days
@@ -367,6 +405,8 @@ export async function createOwnedTrip(
         nights,
         travelersCount: input.travelersCount,
         planningMode: input.planningMode,
+        selectedHotelId: estimate.sampleHotel.id,
+        selectedTransportId: estimate.sampleTransport.id,
         estStayTravelPaise: estimate.estStayTravelPaise,
         recommendationReason: input.recommendationReason ?? null,
         days: {
@@ -405,6 +445,8 @@ export async function getOwnedTripById(
       nights: true,
       travelersCount: true,
       planningMode: true,
+      selectedHotelId: true,
+      selectedTransportId: true,
       estStayTravelPaise: true,
       recommendationReason: true,
       pendingAiPatch: true,
@@ -463,6 +505,12 @@ export async function getOwnedTripById(
               id: true,
               code: true,
               originCity: true,
+              originCode: true,
+              originTerminal: true,
+              arrivalCity: true,
+              arrivalCode: true,
+              arrivalTerminal: true,
+              onwardTransferNote: true,
               mode: true,
               carrierName: true,
               departureTime: true,
@@ -520,6 +568,8 @@ export async function getOwnedTripById(
     travelersCount: row.travelersCount,
     stayTier,
     transportMode,
+    selectedHotelId: row.selectedHotelId,
+    selectedTransportId: row.selectedTransportId,
   });
 
   return {
@@ -545,6 +595,8 @@ export async function getOwnedTripById(
     nights: row.nights,
     travelersCount: row.travelersCount,
     planningMode: row.planningMode,
+    selectedHotelId: row.selectedHotelId ?? budgetBreakdown.sampleHotel.id,
+    selectedTransportId: row.selectedTransportId ?? budgetBreakdown.sampleTransport.id,
     estStayTravelPaise: row.estStayTravelPaise,
     recommendationReason: row.recommendationReason,
     budgetBreakdown,
@@ -564,6 +616,7 @@ export async function getOwnedTripById(
         lat: s.lat,
         lng: s.lng,
         isAiGenerated: s.isAiGenerated,
+        isUnverified: s.lat === null && s.isAiGenerated,
       })),
     })),
     createdAt: row.createdAt.toISOString(),
@@ -592,6 +645,8 @@ export async function updateOwnedTrip(
       endDate: true,
       nights: true,
       travelersCount: true,
+      selectedHotelId: true,
+      selectedTransportId: true,
       estStayTravelPaise: true,
       destination: {
         select: {
@@ -622,6 +677,12 @@ export async function updateOwnedTrip(
               id: true,
               code: true,
               originCity: true,
+              originCode: true,
+              originTerminal: true,
+              arrivalCity: true,
+              arrivalCode: true,
+              arrivalTerminal: true,
+              onwardTransferNote: true,
               mode: true,
               carrierName: true,
               departureTime: true,
@@ -658,6 +719,34 @@ export async function updateOwnedTrip(
   const transportMode =
     input.transportMode ?? (prefs.optInConsent ? prefs.transportMode : "ANY");
 
+  const nextSelectedHotelId =
+    input.selectedHotelId !== undefined ? input.selectedHotelId : existing.selectedHotelId;
+  const nextSelectedTransportId =
+    input.selectedTransportId !== undefined
+      ? input.selectedTransportId
+      : existing.selectedTransportId;
+
+  if (
+    nextSelectedHotelId &&
+    !existing.destination.sandboxHotels.some((h) => h.id === nextSelectedHotelId)
+  ) {
+    throw new AppError(
+      400,
+      "INVALID_INVENTORY_SELECTION",
+      "Selected sandbox stay does not belong to this destination or is inactive."
+    );
+  }
+  if (
+    nextSelectedTransportId &&
+    !existing.destination.sandboxTransports.some((t) => t.id === nextSelectedTransportId)
+  ) {
+    throw new AppError(
+      400,
+      "INVALID_INVENTORY_SELECTION",
+      "Selected sandbox transport route does not belong to this destination or is inactive."
+    );
+  }
+
   const nextEstimate = computeStayAndTravelEstimate({
     destination: existing.destination,
     hotels: existing.destination.sandboxHotels as PlannerHotelCandidate[],
@@ -667,15 +756,19 @@ export async function updateOwnedTrip(
     travelersCount: nextTravelers,
     stayTier,
     transportMode,
+    selectedHotelId: nextSelectedHotelId,
+    selectedTransportId: nextSelectedTransportId,
   });
 
   await prisma.$transaction(async (tx) => {
-    const updateData: Prisma.TripUpdateInput = {
+    const updateData: Prisma.TripUncheckedUpdateInput = {
       originCity: nextOrigin,
       startDate: addUtcDaysDate(nextStartIso, 0),
       endDate: addUtcDaysDate(nextEndIso, 0),
       nights: nextNights,
       travelersCount: nextTravelers,
+      selectedHotelId: nextEstimate.sampleHotel.id,
+      selectedTransportId: nextEstimate.sampleTransport.id,
       estStayTravelPaise: nextEstimate.estStayTravelPaise,
     };
 
@@ -767,6 +860,9 @@ export async function suggestAiPatchForOwnedTrip(
   const ownerWhere = scopeOwnedTripWhere(auth.userId);
 
   const trip = await getOwnedTripById(auth, tripId);
+  const spotSlugByNormalizedTitle = new Map(
+    trip.curatedSpots.map((spot) => [spot.name.trim().toLowerCase(), spot.slug])
+  );
 
   const proposal = await suggestCopilotPatch({
     input: {
@@ -775,21 +871,27 @@ export async function suggestAiPatchForOwnedTrip(
       startDate: trip.startDate,
       nights: trip.nights,
       travelersCount: trip.travelersCount,
+      budgetPaise: trip.estStayTravelPaise,
       instruction: input.instruction,
-      stayTier: input.stayTier,
-      transportMode: input.transportMode,
+      stayTier: input.stayTier ?? trip.budgetBreakdown.stayTier,
+      transportMode: input.transportMode ?? trip.budgetBreakdown.sampleTransport.mode,
       pace: input.pace,
       currentDays: trip.days.map((d) => ({
         dayNumber: d.dayNumber,
         theme: `Day ${d.dayNumber} in ${trip.destination.name}`,
         stops:
           d.stops.length > 0
-            ? d.stops.map((s) => ({
-                timeSlot: s.timeSlot,
-                curatedSpotSlug: null,
-                title: s.title,
-                notes: s.notes || `Explore ${s.title}`,
-              }))
+            ? d.stops.map((s) => {
+                const matchedSlug =
+                  spotSlugByNormalizedTitle.get(s.title.trim().toLowerCase()) ?? null;
+                return {
+                  timeSlot: s.timeSlot,
+                  curatedSpotSlug: matchedSlug,
+                  title: s.title,
+                  notes: s.notes || `Explore ${s.title}`,
+                  isUnverified: !matchedSlug && s.lat === null && s.isAiGenerated,
+                };
+              })
             : [
                 {
                   timeSlot: "Morning",
@@ -805,6 +907,7 @@ export async function suggestAiPatchForOwnedTrip(
   });
 
   const pendingPatch: PendingTripPatchDto = {
+    hasChanges: proposal.hasChanges,
     summary: proposal.summary,
     changeNotes: proposal.changeNotes,
     proposedDays: proposal.proposedDays,
@@ -812,15 +915,17 @@ export async function suggestAiPatchForOwnedTrip(
     createdAt: new Date().toISOString(),
   };
 
-  await prisma.trip.updateMany({
-    where: {
-      id: tripId,
-      ...ownerWhere,
-    },
-    data: {
-      pendingAiPatch: pendingPatch as unknown as Prisma.InputJsonValue,
-    },
-  });
+  if (proposal.hasChanges) {
+    await prisma.trip.updateMany({
+      where: {
+        id: tripId,
+        ...ownerWhere,
+      },
+      data: {
+        pendingAiPatch: pendingPatch as unknown as Prisma.InputJsonValue,
+      },
+    });
+  }
 
   return pendingPatch;
 }
@@ -889,8 +994,8 @@ export async function applyAiPatchForOwnedTrip(
                   timeSlot: stop.timeSlot,
                   title: stop.title,
                   notes: stop.notes ?? null,
-                  lat: stop.lat ?? row.destination.lat,
-                  lng: stop.lng ?? row.destination.lng,
+                  lat: stop.isUnverified ? null : (stop.lat ?? row.destination.lat),
+                  lng: stop.isUnverified ? null : (stop.lng ?? row.destination.lng),
                   isAiGenerated: Boolean(stop.isAiGenerated),
                 })),
               },

@@ -76,6 +76,8 @@ export const createTripSchema = z
       .default("DESTINATION_FIRST"),
     stayTier: z.enum(STAY_TIERS).optional(),
     transportMode: z.enum(PLANNER_TRANSPORT_MODES).optional(),
+    selectedHotelId: z.string().uuid().nullable().optional(),
+    selectedTransportId: z.string().uuid().nullable().optional(),
     recommendationReason: z.string().trim().max(400).nullable().optional(),
     days: z.array(tripDayInputSchema).min(1).max(15),
   })
@@ -113,6 +115,8 @@ export const updateTripSchema = z
     travelersCount: z.number().int().min(1).max(8).optional(),
     stayTier: z.enum(STAY_TIERS).optional(),
     transportMode: z.enum(PLANNER_TRANSPORT_MODES).optional(),
+    selectedHotelId: z.string().uuid().nullable().optional(),
+    selectedTransportId: z.string().uuid().nullable().optional(),
     recommendationReason: z.string().trim().max(400).nullable().optional(),
     days: z.array(tripDayInputSchema).min(1).max(15).optional(),
   })

@@ -98,6 +98,64 @@ export default function PhotoCreditsPage() {
 
         <CatalogPhotoCreditsRegistry />
 
+        <section
+          aria-labelledby="data-credits-heading"
+          className="space-y-3 rounded-xl border border-border-subtle bg-surface p-5 sm:p-6"
+        >
+          <h2
+            id="data-credits-heading"
+            className="font-display text-xl font-bold tracking-tight text-ink"
+          >
+            Maps, Weather &amp; Open Reference Data Licenses
+          </h2>
+          <ul className="space-y-2 text-xs leading-relaxed text-ink-muted">
+            <li>
+              <strong className="text-ink">Maps &amp; Basemap Tiles:</strong> MapLibre GL
+              JS (BSD-3-Clause), OpenFreeMap &amp; OpenMapTiles (CC BY 4.0), and map data{" "}
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-ink"
+              >
+                © OpenStreetMap contributors (ODbL)
+              </a>
+              .
+            </li>
+            <li>
+              <strong className="text-ink">Weather Forecasts:</strong> Weather data by{" "}
+              <a
+                href="https://open-meteo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-ink"
+              >
+                Open-Meteo.com (CC BY 4.0)
+              </a>{" "}
+              using national meteorological models (non-commercial usage, up to 16-day
+              horizon).
+            </li>
+            <li>
+              <strong className="text-ink">Road Route Geometry:</strong> Driving routes
+              and distances computed with OSRM (BSD-2-Clause) over OpenStreetMap ODbL
+              road networks (excludes live traffic).
+            </li>
+            <li>
+              <strong className="text-ink">Airports &amp; Property References:</strong>{" "}
+              Indian airport names and coordinates sourced from{" "}
+              <a
+                href="https://ourairports.com/data/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-ink"
+              >
+                OurAirports (CC0 Public Domain)
+              </a>
+              ; nearby property names and locations sourced from OpenStreetMap (ODbL).
+            </li>
+          </ul>
+        </section>
+
         <Card variant="muted" className="p-5 text-xs leading-relaxed text-ink-muted">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <p className="max-w-2xl">

@@ -13,8 +13,14 @@ export type PlannerTransportMode = "ANY" | "FLIGHT" | "TRAIN" | "BUS";
 export type TripPaceCode = "RELAXED" | "BALANCED" | "FAST";
 export type StopTimeSlot = "Morning" | "Afternoon" | "Evening";
 
+export type PlannerAiProviderName =
+  | "gemini"
+  | "groq"
+  | "openrouter"
+  | "deterministic";
+
 export interface PlannerAiMeta {
-  provider: "gemini" | "deterministic";
+  provider: PlannerAiProviderName;
   model: string;
   cached: boolean;
   cacheScope: "actor" | "public";
@@ -29,8 +35,13 @@ export interface PlannerAiMeta {
 
 export interface PlannerStatusDto {
   activePrimaryProvider: string;
+  activeModel?: string;
   fallbackProvider: string;
+  liveAiAvailable?: boolean;
+  configuredProviders?: PlannerAiProviderName[];
   geminiConfigured: boolean;
+  groqConfigured?: boolean;
+  openrouterConfigured?: boolean;
   geminiModel: string;
   freeTierOnly: true;
   quotas: {
@@ -66,6 +77,12 @@ export interface BudgetEstimateBreakdown {
     id: string | null;
     code: string | null;
     originCity: string;
+    originCode: string | null;
+    originTerminal: string | null;
+    arrivalCity: string | null;
+    arrivalCode: string | null;
+    arrivalTerminal: string | null;
+    onwardTransferNote: string | null;
     mode: "FLIGHT" | "TRAIN" | "BUS";
     carrierName: string;
     oneWayPerPersonPaise: number;
@@ -103,6 +120,7 @@ export interface PlannedDayStop {
   lat: number | null;
   lng: number | null;
   isAiGenerated: boolean;
+  isUnverified?: boolean;
 }
 
 export interface PlannedDay {
@@ -131,6 +149,7 @@ export interface GeneratePlanResponse {
 export interface CopilotPatchResponse {
   applied: false;
   requiresUserApproval: true;
+  hasChanges?: boolean;
   destinationSlug: string;
   summary: string;
   changeNotes: string[];
@@ -187,6 +206,8 @@ export async function generateTripPlanBff(
     stayTier?: StayTierCode;
     transportMode?: PlannerTransportMode;
     pace?: TripPaceCode;
+    hotelId?: string;
+    transportId?: string;
   },
   signal?: AbortSignal
 ): Promise<GeneratePlanResponse> {

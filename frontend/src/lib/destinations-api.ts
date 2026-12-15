@@ -1,5 +1,6 @@
 import { bffFetch } from "@/lib/api-client";
 import { readApiError } from "@/lib/auth/types";
+import type { OsmHotelReference } from "@/lib/discovery-api";
 
 export type DestinationCategoryCode =
   "MOUNTAINS" | "BEACHES" | "HERITAGE" | "NATURE" | "SPIRITUAL" | "METRO";
@@ -79,12 +80,20 @@ export interface DestinationSampleTransport {
   id: string;
   code: string;
   originCity: string;
+  originCode?: string | null;
+  originTerminal?: string | null;
+  arrivalCity?: string | null;
+  arrivalCode?: string | null;
+  arrivalTerminal?: string | null;
+  onwardTransferNote?: string | null;
   mode: "FLIGHT" | "TRAIN" | "BUS";
   carrierName: string;
   departureTime: string;
   durationMins: number;
   pricePerPersonPaise: number;
   isSandbox: boolean;
+  arrivalAirportName?: string | null;
+  arrivalCoords?: { lat: number; lng: number } | null;
 }
 
 export interface DestinationDetail extends DestinationListItem {
@@ -92,6 +101,7 @@ export interface DestinationDetail extends DestinationListItem {
   curatedSpots: DestinationCuratedSpot[];
   sampleStays: DestinationSampleStay[];
   sampleTransports: DestinationSampleTransport[];
+  realHotelReferences?: OsmHotelReference[];
   relatedDestinations: DestinationListItem[];
 }
 
@@ -250,9 +260,9 @@ export function formatTransportModeLabel(mode: "FLIGHT" | "TRAIN" | "BUS"): stri
 export function formatDurationCompact(mins: number): string {
   const hours = Math.floor(mins / 60);
   const remMins = mins % 60;
-  if (hours === 0) return `${remMins}m`;
-  if (remMins === 0) return `${hours}h`;
-  return `${hours}h ${remMins}m`;
+  if (hours === 0) return `${remMins} min`;
+  if (remMins === 0) return `${hours} hr`;
+  return `${hours} hr ${remMins} min`;
 }
 
 export async function fetchDestinations(

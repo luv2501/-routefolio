@@ -101,7 +101,7 @@ export function buildPlannerCacheKey(params: {
   auth?: AuthContext;
   optInConsent: boolean;
   prefVersion: number;
-  operation: "budget_match" | "generate_plan";
+  operation: "budget_match" | "generate_plan" | "copilot_suggest";
   normalizedContext: unknown;
 }): string {
   const digest = hashPlannerPayload(params.normalizedContext);

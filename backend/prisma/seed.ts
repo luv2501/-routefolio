@@ -173,13 +173,21 @@ export async function runSeed(externalPrisma?: PrismaClient): Promise<{
       }
 
       const transports = buildSandboxTransportsForDestination(dest);
+      const validTransportCodes: string[] = [];
       for (const tr of transports) {
+        validTransportCodes.push(tr.code);
         await prisma.sandboxTransport.upsert({
           where: { code: tr.code },
           create: {
             destinationId: savedDest.id,
             code: tr.code,
             originCity: tr.originCity,
+            originCode: tr.originCode,
+            originTerminal: tr.originTerminal,
+            arrivalCity: tr.arrivalCity,
+            arrivalCode: tr.arrivalCode,
+            arrivalTerminal: tr.arrivalTerminal,
+            onwardTransferNote: tr.onwardTransferNote,
             mode: tr.mode,
             carrierName: tr.carrierName,
             departureTime: tr.departureTime,
@@ -191,6 +199,12 @@ export async function runSeed(externalPrisma?: PrismaClient): Promise<{
           update: {
             destinationId: savedDest.id,
             originCity: tr.originCity,
+            originCode: tr.originCode,
+            originTerminal: tr.originTerminal,
+            arrivalCity: tr.arrivalCity,
+            arrivalCode: tr.arrivalCode,
+            arrivalTerminal: tr.arrivalTerminal,
+            onwardTransferNote: tr.onwardTransferNote,
             mode: tr.mode,
             carrierName: tr.carrierName,
             departureTime: tr.departureTime,
@@ -202,6 +216,16 @@ export async function runSeed(externalPrisma?: PrismaClient): Promise<{
         });
         totalTransports += 1;
       }
+
+      // Safely retire removed/unrealistic historical route codes without deleting FK references
+      await prisma.sandboxTransport.updateMany({
+        where: {
+          destinationId: savedDest.id,
+          code: { notIn: validTransportCodes },
+          isActive: true,
+        },
+        data: { isActive: false },
+      });
     }
 
     // Seed non-login showcase invariant fixture (3-night Munnar trip + balanced sandbox booking)

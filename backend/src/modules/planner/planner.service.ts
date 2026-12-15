@@ -14,16 +14,33 @@ import {
   type PreferencesResponse,
 } from "../preferences/preferences.service.js";
 import {
+  extractRequestedDayNumber,
+  matchAttractionFromInstruction,
+  normalizeAttractionText,
+} from "./attractionMatcher.js";
+import {
+  getDestinationWeather,
+  type DestinationWeatherDto,
+} from "../discovery/weather.service.js";
+import {
   buildWhitelistedBudgetMatchContext,
   buildWhitelistedCopilotContext,
   buildWhitelistedGeneratePlanContext,
+  type GroundedInventoryPromptHint,
+  type GroundedRoutingPromptHint,
+  type GroundedWeatherPromptHint,
   type WhitelistedPlannerPreferences,
 } from "./aiPrivacy.js";
 import {
   AiProviderError,
+  ChainedAiPlannerProvider,
+  createGroqPlannerProvider,
+  createOpenRouterPlannerProvider,
+  createPrimaryAiProvider,
   DeterministicPlannerProvider,
   GeminiPlannerProvider,
   type PlannerAiProvider,
+  type PlannerAiProviderName,
 } from "./aiProvider.js";
 import {
   buildPlannerCacheKey,
@@ -91,10 +108,18 @@ export interface PlannerServiceDependencies {
   cacheStore?: PlannerCacheStore;
   counterFn?: RateCounterFn;
   getPreferencesFn?: (auth: AuthContext) => Promise<PreferencesResponse>;
+  getWeatherFn?: (params: {
+    slug: string;
+    name: string;
+    lat: number;
+    lng: number;
+    startDate?: string | null;
+    endDate?: string | null;
+  }) => Promise<DestinationWeatherDto>;
 }
 
 export interface PlannerAiMeta {
-  provider: "gemini" | "deterministic";
+  provider: PlannerAiProviderName;
   model: string;
   cached: boolean;
   cacheScope: "actor" | "public";
@@ -135,6 +160,7 @@ export interface PlannedDayStopDto {
   lat: number | null;
   lng: number | null;
   isAiGenerated: boolean;
+  isUnverified?: boolean;
 }
 
 export interface PlannedDayDto {
@@ -163,6 +189,7 @@ export interface GeneratePlanResponseDto {
 export interface CopilotPatchResponseDto {
   applied: false;
   requiresUserApproval: true;
+  hasChanges: boolean;
   destinationSlug: string;
   summary: string;
   changeNotes: string[];
@@ -273,6 +300,118 @@ function toPublicDestinationItem(
   };
 }
 
+const ISLAND_SLUGS = new Set([
+  "havelock-island",
+  "neil-island",
+  "port-blair",
+  "agatti-island",
+  "bangaram",
+  "minicoy",
+  "kavaratti",
+]);
+
+function buildGroundedInventoryAndRoutingHints(params: {
+  destinationSlug: string;
+  nearestHubCity: string;
+  breakdown: BudgetEstimateBreakdown;
+}): {
+  groundedInventory: GroundedInventoryPromptHint;
+  routingContext: GroundedRoutingPromptHint;
+} {
+  const tr = params.breakdown.sampleTransport;
+  const gatewayParts = [
+    tr.originCode && tr.arrivalCode
+      ? `${tr.originCode}->${tr.arrivalCode}`
+      : `${tr.originCity}->${tr.arrivalCity ?? params.destinationSlug}`,
+    tr.arrivalTerminal,
+    tr.onwardTransferNote,
+  ].filter(Boolean);
+
+  const isIslandOrFerryConnected =
+    ISLAND_SLUGS.has(params.destinationSlug.toLowerCase()) ||
+    /ferry|boat|seaplane/i.test(tr.onwardTransferNote ?? "");
+
+  return {
+    groundedInventory: {
+      stayName: params.breakdown.sampleHotel.name,
+      stayTier: params.breakdown.stayTier,
+      transportMode: tr.mode,
+      transportCarrier: tr.carrierName,
+      gatewaySummary: gatewayParts.join(" · ").slice(0, 180) || null,
+      pricingNote: "sandbox_estimates_only",
+    },
+    routingContext: {
+      isIslandOrFerryConnected,
+      transferNote:
+        tr.onwardTransferNote ??
+        `Arrive via ${tr.arrivalCity ?? params.nearestHubCity} (${tr.mode.toLowerCase()}) and follow local road transfers.`,
+    },
+  };
+}
+
+async function resolveOptionalWeatherHint(params: {
+  slug: string;
+  name: string;
+  lat: number;
+  lng: number;
+  startDate?: string;
+  endDate?: string;
+  getWeatherFn?: PlannerServiceDependencies["getWeatherFn"];
+}): Promise<GroundedWeatherPromptHint | undefined> {
+  if (!params.getWeatherFn && env.nodeEnv === "test") {
+    return undefined;
+  }
+  const loader = params.getWeatherFn ?? getDestinationWeather;
+  try {
+    const weather = await Promise.race([
+      loader({
+        slug: params.slug,
+        name: params.name,
+        lat: params.lat,
+        lng: params.lng,
+        startDate: params.startDate,
+        endDate: params.endDate,
+      }),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 1800)),
+    ]);
+    if (!weather || weather.status !== "ok") return undefined;
+
+    const matchingDays =
+      params.startDate && params.endDate
+        ? weather.daily.filter(
+            (d) => d.date >= params.startDate! && d.date <= params.endDate!
+          )
+        : weather.daily.slice(0, 4);
+
+    if (matchingDays.length === 0) {
+      return {
+        withinForecastWindow: false,
+        summary: "Trip dates sit beyond Open-Meteo 16-day horizon; rely on seasonal norms.",
+        tempRangeC: null,
+        maxRainChancePct: null,
+      };
+    }
+
+    const minC = Math.min(...matchingDays.map((d) => d.minTempC));
+    const maxC = Math.max(...matchingDays.map((d) => d.maxTempC));
+    const rainValues = matchingDays
+      .map((d) => d.rainProbPct)
+      .filter((v): v is number => typeof v === "number");
+    const maxRain = rainValues.length > 0 ? Math.max(...rainValues) : null;
+
+    return {
+      withinForecastWindow: true,
+      summary: weather.current
+        ? `Currently ${weather.current.tempC}°C (${weather.current.conditionLabel}).`
+        : "Open-Meteo 16-day forecast active.",
+      tempRangeC: `${minC}–${maxC}°C`,
+      maxRainChancePct: maxRain,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 async function executeWithQuotaAndFallback<TResult>(params: {
   actorKey: string;
   cacheKey: string;
@@ -288,18 +427,19 @@ async function executeWithQuotaAndFallback<TResult>(params: {
   if (cached && typeof cached === "object") {
     const entry = cached as {
       result?: TResult;
-      provider?: "gemini" | "deterministic";
+      provider?: PlannerAiProviderName;
       model?: string;
     };
     if (entry.result) {
+      const provider = entry.provider ?? params.fallback.name;
       return {
         result: entry.result,
         aiMeta: {
-          provider: entry.provider ?? params.fallback.name,
+          provider,
           model: entry.model ?? params.fallback.model,
           cached: true,
           cacheScope: params.cacheScope,
-          fallbackUsed: (entry.provider ?? params.fallback.name) !== params.primary.name,
+          fallbackUsed: provider === params.fallback.name,
           degradedReason: null,
           consentApplied: params.consentApplied,
           quotaRemaining: null,
@@ -320,11 +460,15 @@ async function executeWithQuotaAndFallback<TResult>(params: {
     if (quotaDecision.allowed) {
       try {
         const result = await params.runProvider(params.primary);
+        const served = params.primary.getServedMeta?.() ?? {
+          provider: params.primary.name,
+          model: params.primary.model,
+        };
         await params.cacheStore.set(
           params.cacheKey,
           {
-            provider: params.primary.name,
-            model: params.primary.model,
+            provider: served.provider,
+            model: served.model,
             result,
           },
           env.aiCacheTtlSeconds
@@ -332,8 +476,8 @@ async function executeWithQuotaAndFallback<TResult>(params: {
         return {
           result,
           aiMeta: {
-            provider: params.primary.name,
-            model: params.primary.model,
+            provider: served.provider,
+            model: served.model,
             cached: false,
             cacheScope: params.cacheScope,
             fallbackUsed: false,
@@ -393,8 +537,13 @@ async function executeWithQuotaAndFallback<TResult>(params: {
 
 export function getPlannerStatus(deps?: { primaryProvider?: PlannerAiProvider }): {
   activePrimaryProvider: string;
+  activeModel: string;
   fallbackProvider: string;
+  liveAiAvailable: boolean;
+  configuredProviders: PlannerAiProviderName[];
   geminiConfigured: boolean;
+  groqConfigured: boolean;
+  openrouterConfigured: boolean;
   geminiModel: string;
   freeTierOnly: true;
   quotas: {
@@ -404,13 +553,29 @@ export function getPlannerStatus(deps?: { primaryProvider?: PlannerAiProvider })
     globalDaily: number;
   };
 } {
-  const primary = deps?.primaryProvider ?? new GeminiPlannerProvider();
+  const primary = deps?.primaryProvider ?? createPrimaryAiProvider();
+  const gemini = new GeminiPlannerProvider();
+  const groq = createGroqPlannerProvider();
+  const openrouter = createOpenRouterPlannerProvider();
+
+  const configuredProviders: PlannerAiProviderName[] =
+    primary instanceof ChainedAiPlannerProvider
+      ? primary.configuredProviders.map((p) => p.name)
+      : primary.isConfigured()
+        ? [primary.name]
+        : [];
+
   const configured = primary.isConfigured();
   return {
     activePrimaryProvider: configured ? primary.name : "deterministic",
+    activeModel: configured ? primary.model : "deterministic-indian-planner-v1",
     fallbackProvider: "deterministic",
-    geminiConfigured: configured,
-    geminiModel: primary.model,
+    liveAiAvailable: configured,
+    configuredProviders,
+    geminiConfigured: gemini.isConfigured(),
+    groqConfigured: groq.isConfigured(),
+    openrouterConfigured: openrouter.isConfigured(),
+    geminiModel: gemini.model,
     freeTierOnly: true,
     quotas: {
       actorRpm: env.aiActorRpmQuota,
@@ -436,7 +601,7 @@ export async function matchDestinationsByBudget(
   deps: PlannerServiceDependencies = {}
 ): Promise<BudgetMatchResponseDto> {
   const dataClient = deps.dataClient ?? (getPrisma() as unknown as PlannerDataClient);
-  const primary = deps.primaryProvider ?? new GeminiPlannerProvider();
+  const primary = deps.primaryProvider ?? createPrimaryAiProvider();
   const fallback = deps.fallbackProvider ?? new DeterministicPlannerProvider();
   const cacheStore = deps.cacheStore ?? createDefaultPlannerCacheStore();
 
@@ -486,6 +651,12 @@ export async function matchDestinationsByBudget(
           id: true,
           code: true,
           originCity: true,
+          originCode: true,
+          originTerminal: true,
+          arrivalCity: true,
+          arrivalCode: true,
+          arrivalTerminal: true,
+          onwardTransferNote: true,
           mode: true,
           carrierName: true,
           departureTime: true,
@@ -635,7 +806,7 @@ export async function generateTripPlan(
   deps: PlannerServiceDependencies = {}
 ): Promise<GeneratePlanResponseDto> {
   const dataClient = deps.dataClient ?? (getPrisma() as unknown as PlannerDataClient);
-  const primary = deps.primaryProvider ?? new GeminiPlannerProvider();
+  const primary = deps.primaryProvider ?? createPrimaryAiProvider();
   const fallback = deps.fallbackProvider ?? new DeterministicPlannerProvider();
   const cacheStore = deps.cacheStore ?? createDefaultPlannerCacheStore();
 
@@ -680,6 +851,12 @@ export async function generateTripPlan(
           id: true,
           code: true,
           originCity: true,
+          originCode: true,
+          originTerminal: true,
+          arrivalCity: true,
+          arrivalCode: true,
+          arrivalTerminal: true,
+          onwardTransferNote: true,
           mode: true,
           carrierName: true,
           departureTime: true,
@@ -700,6 +877,27 @@ export async function generateTripPlan(
   }
 
   const nights = computeDateDiffNights(params.input.startDate, params.input.endDate);
+  if (
+    params.input.hotelId &&
+    !row.sandboxHotels.some((h) => h.id === params.input.hotelId)
+  ) {
+    throw new AppError(
+      400,
+      "INVALID_INVENTORY_SELECTION",
+      "Selected sandbox stay does not belong to this destination or is inactive."
+    );
+  }
+  if (
+    params.input.transportId &&
+    !row.sandboxTransports.some((t) => t.id === params.input.transportId)
+  ) {
+    throw new AppError(
+      400,
+      "INVALID_INVENTORY_SELECTION",
+      "Selected sandbox transport route does not belong to this destination or is inactive."
+    );
+  }
+
   const { effectivePrefs, optInConsent, prefVersion } = await resolveEffectivePreferences(
     {
       auth: params.auth,
@@ -719,11 +917,28 @@ export async function generateTripPlan(
     travelersCount: params.input.travelersCount,
     stayTier: effectivePrefs.stayTier,
     transportMode: effectivePrefs.transportMode,
+    selectedHotelId: params.input.hotelId ?? null,
+    selectedTransportId: params.input.transportId ?? null,
   });
 
   const curatedSpots = row.curatedSpots ?? [];
   const spotBySlug = new Map(curatedSpots.map((spot) => [spot.slug, spot]));
   const travelMonth = resolvePlannerMonth(params.input.startDate);
+
+  const { groundedInventory, routingContext } = buildGroundedInventoryAndRoutingHints({
+    destinationSlug: row.slug,
+    nearestHubCity: row.nearestHubCity,
+    breakdown: budgetBreakdown,
+  });
+  const weatherContext = await resolveOptionalWeatherHint({
+    slug: row.slug,
+    name: row.name,
+    lat: row.lat,
+    lng: row.lng,
+    startDate: params.input.startDate,
+    endDate: params.input.endDate,
+    getWeatherFn: deps.getWeatherFn,
+  });
 
   const promptContext = buildWhitelistedGeneratePlanContext({
     originCity: params.input.originCity,
@@ -736,6 +951,9 @@ export async function generateTripPlan(
     budgetPaise: params.input.budgetPaise ?? null,
     estStayTravelPaise: budgetBreakdown.estStayTravelPaise,
     effectivePrefs,
+    groundedInventory,
+    weatherContext,
+    routingContext,
     curatedSpots,
   });
 
@@ -828,7 +1046,7 @@ export async function suggestCopilotPatch(
   deps: PlannerServiceDependencies = {}
 ): Promise<CopilotPatchResponseDto> {
   const dataClient = deps.dataClient ?? (getPrisma() as unknown as PlannerDataClient);
-  const primary = deps.primaryProvider ?? new GeminiPlannerProvider();
+  const primary = deps.primaryProvider ?? createPrimaryAiProvider();
   const fallback = deps.fallbackProvider ?? new DeterministicPlannerProvider();
   const cacheStore = deps.cacheStore ?? createDefaultPlannerCacheStore();
 
@@ -854,8 +1072,39 @@ export async function suggestCopilotPatch(
           sourceUrl: true,
         },
       },
-      sandboxHotels: { where: { isActive: true }, take: 1, select: { id: true } },
-      sandboxTransports: { where: { isActive: true }, take: 1, select: { id: true } },
+      sandboxHotels: {
+        where: { isActive: true },
+        select: {
+          id: true,
+          code: true,
+          name: true,
+          tier: true,
+          locality: true,
+          pricePerNightPaise: true,
+          amenities: true,
+          isSandbox: true,
+        },
+      },
+      sandboxTransports: {
+        where: { isActive: true },
+        select: {
+          id: true,
+          code: true,
+          originCity: true,
+          originCode: true,
+          originTerminal: true,
+          arrivalCity: true,
+          arrivalCode: true,
+          arrivalTerminal: true,
+          onwardTransferNote: true,
+          mode: true,
+          carrierName: true,
+          departureTime: true,
+          durationMins: true,
+          pricePerPersonPaise: true,
+          isSandbox: true,
+        },
+      },
     },
   })) as DestinationWithInventoryRow | null;
 
@@ -879,6 +1128,36 @@ export async function suggestCopilotPatch(
 
   const curatedSpots = row.curatedSpots ?? [];
   const spotBySlug = new Map(curatedSpots.map((spot) => [spot.slug, spot]));
+  const baseDate =
+    params.startDate ?? params.input.startDate ?? new Date().toISOString().slice(0, 10);
+  const copilotEndDate = addUtcDaysIso(baseDate, params.input.nights);
+
+  const breakdown = computeStayAndTravelEstimate({
+    destination: row,
+    hotels: row.sandboxHotels,
+    transports: row.sandboxTransports,
+    originCity: params.input.originCity,
+    nights: params.input.nights,
+    travelersCount: params.input.travelersCount,
+    stayTier: effectivePrefs.stayTier,
+    transportMode: effectivePrefs.transportMode,
+  });
+
+  const { groundedInventory, routingContext } = buildGroundedInventoryAndRoutingHints({
+    destinationSlug: row.slug,
+    nearestHubCity: row.nearestHubCity,
+    breakdown,
+  });
+
+  const weatherContext = await resolveOptionalWeatherHint({
+    slug: row.slug,
+    name: row.name,
+    lat: row.lat,
+    lng: row.lng,
+    startDate: baseDate,
+    endDate: copilotEndDate,
+    getWeatherFn: deps.getWeatherFn,
+  });
 
   const promptContext = buildWhitelistedCopilotContext({
     originCity: params.input.originCity,
@@ -886,8 +1165,13 @@ export async function suggestCopilotPatch(
     destinationName: row.name,
     nights: params.input.nights,
     travelersCount: params.input.travelersCount,
+    budgetPaise: params.input.budgetPaise ?? breakdown.estStayTravelPaise,
     instruction: params.input.instruction,
     effectivePrefs,
+    groundedInventory,
+    weatherContext,
+    routingContext,
+    destinationActivities: row.activities,
     currentDays: params.input.currentDays,
     curatedSpots,
   });
@@ -902,7 +1186,7 @@ export async function suggestCopilotPatch(
     auth: params.auth,
     optInConsent,
     prefVersion,
-    operation: "generate_plan",
+    operation: "copilot_suggest",
     normalizedContext: promptContext,
   });
 
@@ -920,39 +1204,177 @@ export async function suggestCopilotPatch(
     });
 
   const usedAi = aiMeta.provider !== "deterministic";
-  const baseDate =
-    params.startDate ?? params.input.startDate ?? new Date().toISOString().slice(0, 10);
+  const requestedDay = extractRequestedDayNumber(
+    params.input.instruction,
+    params.input.currentDays.length
+  );
+  const isCrossDayMove = /\b(to\s+day\s*\d+|between\s+days?|from\s+day\s*\d+)\b/i.test(
+    params.input.instruction
+  );
 
-  const proposedDays: PlannedDayDto[] = patch.days
+  // Enforce global scope & duplicate safety before presenting any proposal (Live AI or Fallback)
+  const seenSlugsPost = new Set<string>();
+  const seenTitlesPost = new Set<string>();
+  const rawProposedDays: PlannedDayDto[] = patch.days
     .sort((a, b) => a.dayNumber - b.dayNumber)
     .slice(0, params.input.nights + 1)
-    .map((day, idx) => ({
-      dayNumber: idx + 1,
-      tripDate: addUtcDaysIso(baseDate, idx),
-      theme: day.theme,
-      stops: day.stops.map((stop, stopIdx) => {
-        const spot = stop.curatedSpotSlug
-          ? spotBySlug.get(stop.curatedSpotSlug)
-          : undefined;
+    .map((day, idx) => {
+      const dayNum = idx + 1;
+      const inputDay = params.input.currentDays.find((d) => d.dayNumber === dayNum);
+
+      // Protect non-requested days from unrelated AI mutations
+      if (
+        requestedDay !== null &&
+        requestedDay >= 1 &&
+        requestedDay <= params.input.currentDays.length &&
+        !isCrossDayMove &&
+        dayNum !== requestedDay &&
+        inputDay
+      ) {
         return {
-          sortOrder: stopIdx + 1,
-          timeSlot: stop.timeSlot,
-          curatedSpotSlug: spot ? spot.slug : null,
-          title: spot ? spot.name : stop.title,
-          notes: stop.notes,
-          lat: spot ? spot.lat : row.lat,
-          lng: spot ? spot.lng : row.lng,
-          isAiGenerated: usedAi,
+          dayNumber: dayNum,
+          tripDate: addUtcDaysIso(baseDate, idx),
+          theme: inputDay.theme,
+          stops: inputDay.stops.map((s, sIdx) => {
+            const spot = s.curatedSpotSlug ? spotBySlug.get(s.curatedSpotSlug) : undefined;
+            const isUnverified = !spot && Boolean(s.isUnverified);
+            if (spot) seenSlugsPost.add(spot.slug);
+            seenTitlesPost.add(normalizeAttractionText(spot ? spot.name : s.title));
+            return {
+              sortOrder: sIdx + 1,
+              timeSlot: s.timeSlot,
+              curatedSpotSlug: spot ? spot.slug : null,
+              title: spot ? spot.name : s.title,
+              notes: s.notes,
+              lat: spot ? spot.lat : isUnverified ? null : row.lat,
+              lng: spot ? spot.lng : isUnverified ? null : row.lng,
+              isAiGenerated: false,
+              isUnverified,
+            };
+          }),
         };
-      }),
-    }));
+      }
+
+      return {
+        dayNumber: dayNum,
+        tripDate: addUtcDaysIso(baseDate, idx),
+        theme: day.theme,
+        stops: day.stops.map((stop, stopIdx) => {
+          const spot =
+            stop.curatedSpotSlug && !seenSlugsPost.has(stop.curatedSpotSlug)
+              ? spotBySlug.get(stop.curatedSpotSlug)
+              : undefined;
+          const cleanTitle = spot ? spot.name : stop.title;
+          const titleKey = normalizeAttractionText(cleanTitle);
+          const dedupedSpot =
+            spot && !seenTitlesPost.has(titleKey) ? spot : undefined;
+          if (dedupedSpot) seenSlugsPost.add(dedupedSpot.slug);
+          seenTitlesPost.add(titleKey);
+          const isUnverified = !dedupedSpot && Boolean(stop.isUnverified);
+          return {
+            sortOrder: stopIdx + 1,
+            timeSlot: stop.timeSlot,
+            curatedSpotSlug: dedupedSpot ? dedupedSpot.slug : null,
+            title: cleanTitle,
+            notes: stop.notes,
+            // Never fabricate coordinates for unverified non-catalog place recommendations
+            lat: dedupedSpot ? dedupedSpot.lat : isUnverified ? null : row.lat,
+            lng: dedupedSpot ? dedupedSpot.lng : isUnverified ? null : row.lng,
+            isAiGenerated: usedAi,
+            isUnverified,
+          };
+        }),
+      };
+    });
+
+  // Guard Live AI / fallback outputs against out-of-range days or ambiguous generic references
+  const allScheduledRefs = params.input.currentDays.flatMap((d) =>
+    d.stops.map((s, sIdx) => ({
+      id: `${d.dayNumber}:${sIdx}`,
+      slug: s.curatedSpotSlug ?? null,
+      title: s.title,
+      dayNumber: d.dayNumber,
+      meta: { dayNumber: d.dayNumber },
+    }))
+  );
+  const needsDisambiguation =
+    /\b(remove|delete|drop|skip|omit|replace|swap|move|shift)\b/i.test(
+      params.input.instruction
+    )
+      ? matchAttractionFromInstruction(
+          params.input.instruction.split(/\b(?:with|for|to|by)\b/i)[0] ??
+            params.input.instruction,
+          requestedDay !== null
+            ? allScheduledRefs.filter((c) => c.dayNumber === requestedDay)
+            : allScheduledRefs
+        )
+      : ({ status: "none" } as const);
+
+  const isInvalidDayRequest =
+    requestedDay !== null &&
+    (requestedDay < 1 || requestedDay > params.input.currentDays.length);
+  const rejectMutation =
+    isInvalidDayRequest || needsDisambiguation.status === "ambiguous";
+
+  const proposedDays: PlannedDayDto[] = rejectMutation
+    ? params.input.currentDays.map((d, idx) => ({
+        dayNumber: idx + 1,
+        tripDate: addUtcDaysIso(baseDate, idx),
+        theme: d.theme,
+        stops: d.stops.map((s, sIdx) => {
+          const spot = s.curatedSpotSlug ? spotBySlug.get(s.curatedSpotSlug) : undefined;
+          const isUnverified = !spot && Boolean(s.isUnverified);
+          return {
+            sortOrder: sIdx + 1,
+            timeSlot: s.timeSlot,
+            curatedSpotSlug: spot ? spot.slug : null,
+            title: spot ? spot.name : s.title,
+            notes: s.notes,
+            lat: spot ? spot.lat : isUnverified ? null : row.lat,
+            lng: spot ? spot.lng : isUnverified ? null : row.lng,
+            isAiGenerated: false,
+            isUnverified,
+          };
+        }),
+      }))
+    : rawProposedDays;
+
+  const finalSummary =
+    needsDisambiguation.status === "ambiguous"
+      ? needsDisambiguation.reason
+      : patch.summary;
+  const finalChangeNotes =
+    needsDisambiguation.status === "ambiguous"
+      ? [needsDisambiguation.reason]
+      : patch.changeNotes;
+
+  const currentFingerprint = JSON.stringify(
+    params.input.currentDays.map((d) => ({
+      dayNumber: d.dayNumber,
+      stops: d.stops.map((s) => ({
+        timeSlot: s.timeSlot,
+        title: normalizeAttractionText(s.title),
+      })),
+    }))
+  );
+  const proposedFingerprint = JSON.stringify(
+    proposedDays.map((d) => ({
+      dayNumber: d.dayNumber,
+      stops: d.stops.map((s) => ({
+        timeSlot: s.timeSlot,
+        title: normalizeAttractionText(s.title),
+      })),
+    }))
+  );
+  const hasChanges = !rejectMutation && currentFingerprint !== proposedFingerprint;
 
   return {
     applied: false,
     requiresUserApproval: true,
+    hasChanges,
     destinationSlug: row.slug,
-    summary: patch.summary,
-    changeNotes: patch.changeNotes,
+    summary: finalSummary,
+    changeNotes: finalChangeNotes,
     proposedDays,
     aiMeta,
   };

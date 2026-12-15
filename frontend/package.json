@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "copy-maplibre": "node -e \"const fs=require('fs'),p=require('path'); fs.mkdirSync('public/vendor/maplibre',{recursive:true}); for(const f of ['maplibre-gl-worker.mjs','maplibre-gl-shared.mjs']) fs.copyFileSync(p.join('node_modules/maplibre-gl/dist',f),p.join('public/vendor/maplibre',f));\"",
+    "prebuild": "npm run copy-maplibre",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
@@ -17,6 +19,7 @@
     "@radix-ui/react-select": "^2.4.2",
     "@radix-ui/react-tooltip": "^1.4.2",
     "lucide-react": "^1.88.0",
+    "maplibre-gl": "^6.21.0",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

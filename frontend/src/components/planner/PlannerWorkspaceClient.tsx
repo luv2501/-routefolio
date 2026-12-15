@@ -19,6 +19,20 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { DestinationPhoto } from "@/components/destinations/DestinationPhoto";
+import { WeatherSummaryCard } from "@/components/destinations/WeatherSummaryCard";
+import {
+  LazyRoutefolioMap,
+  type MapPinItem,
+} from "@/components/maps/LazyRoutefolioMap";
+import {
+  useRoadRouteOverlay,
+  type RoadWaypointInput,
+} from "@/components/maps/useRoadRouteOverlay";
+import {
+  buildGoogleMapsDirectionsUrl,
+  buildGoogleMapsPlaceUrl,
+  isValidIndiaCoord,
+} from "@/lib/maps";
 import {
   Badge,
   Button,
@@ -42,6 +56,7 @@ import {
   type DestinationCuratedSpot,
   type IndiaRegionCode,
   fetchDestinations,
+  formatDurationCompact,
 } from "@/lib/destinations-api";
 import {
   BUDGET_PRESETS,
@@ -157,7 +172,13 @@ export function PlannerWorkspaceClient() {
       ? parsedTravelers
       : 2;
 
-  const hasAutoOrigin = initialOrigin.length >= 2;
+  const initialSelectedHotelId = (searchParams.get("hotelId") ?? "").trim() || null;
+  const initialSelectedTransportId =
+    (searchParams.get("transportId") ?? "").trim() || null;
+  const hasAutoOrigin =
+    initialOrigin.length >= 2 ||
+    Boolean(initialSelectedHotelId) ||
+    Boolean(initialSelectedTransportId);
 
   const todayIso = useTodayIso();
   const defaultStart = todayIso ? addDaysIso(todayIso, 14) : "";
@@ -186,10 +207,37 @@ export function PlannerWorkspaceClient() {
   >("");
   const [budgetRegion, setBudgetRegion] = React.useState<"" | IndiaRegionCode>("");
 
-  const [stayTierOverride, setStayTierOverride] = React.useState<"" | StayTierCode>("");
+  const initialStayTierRaw = (searchParams.get("stayTier") ?? "").trim().toUpperCase();
+  const initialStayTier: "" | StayTierCode =
+    initialStayTierRaw === "BUDGET" ||
+    initialStayTierRaw === "BALANCED" ||
+    initialStayTierRaw === "COMFORT"
+      ? initialStayTierRaw
+      : "";
+  const initialTransportRaw = (searchParams.get("transport") ?? "").trim().toUpperCase();
+  const initialTransport: "" | PlannerTransportMode =
+    initialTransportRaw === "FLIGHT" ||
+    initialTransportRaw === "TRAIN" ||
+    initialTransportRaw === "BUS" ||
+    initialTransportRaw === "ANY"
+      ? initialTransportRaw
+      : "";
+  const initialSelectedHotelName = searchParams.get("hotelName")?.trim() || "";
+  const initialSelectedTransportName =
+    searchParams.get("transportName")?.trim() || "";
+
+  const [stayTierOverride, setStayTierOverride] = React.useState<"" | StayTierCode>(
+    initialStayTier
+  );
   const [transportOverride, setTransportOverride] = React.useState<
     "" | PlannerTransportMode
-  >("");
+  >(initialTransport);
+  const [selectedHotelId, setSelectedHotelId] = React.useState<string | null>(
+    initialSelectedHotelId
+  );
+  const [selectedTransportId, setSelectedTransportId] = React.useState<string | null>(
+    initialSelectedTransportId
+  );
   const [paceOverride, setPaceOverride] = React.useState<"" | TripPaceCode>("");
 
   const [catalogOptions, setCatalogOptions] = React.useState<
@@ -208,6 +256,7 @@ export function PlannerWorkspaceClient() {
   );
   const [activeDays, setActiveDays] = React.useState<PlannedDay[]>([]);
   const [selectedDayNum, setSelectedDayNum] = React.useState(1);
+  const [selectedStopIndex, setSelectedStopIndex] = React.useState<number | null>(null);
   const [curatedSpots, setCuratedSpots] = React.useState<DestinationCuratedSpot[]>([]);
   const [spotToAddSlug, setSpotToAddSlug] = React.useState("");
   const [mobileTab, setMobileTab] = React.useState<MobileWorkspaceTab>("plan");
@@ -343,6 +392,14 @@ export function PlannerWorkspaceClient() {
             stayTier: stayTierOverride || undefined,
             transportMode: transportOverride || undefined,
             pace: paceOverride || undefined,
+            hotelId:
+              opts?.overrideSlug && opts.overrideSlug !== initialDestSlug
+                ? undefined
+                : selectedHotelId || undefined,
+            transportId:
+              opts?.overrideSlug && opts.overrideSlug !== initialDestSlug
+                ? undefined
+                : selectedTransportId || undefined,
           }),
           fetchDestinationSpotsDetailBff(targetSlug),
         ]);
@@ -367,8 +424,11 @@ export function PlannerWorkspaceClient() {
     [
       destinationSlug,
       endDate,
+      initialDestSlug,
       originCity,
       paceOverride,
+      selectedHotelId,
+      selectedTransportId,
       startDate,
       stayTierOverride,
       transportOverride,
@@ -471,6 +531,7 @@ export function PlannerWorkspaceClient() {
         };
       })
     );
+    setSelectedStopIndex(null);
   }
 
   function handleRemoveStop(dayNumber: number, stopIndex: number) {
@@ -484,39 +545,63 @@ export function PlannerWorkspaceClient() {
         return { ...day, stops: remaining };
       })
     );
+    setSelectedStopIndex(null);
   }
 
-  function handleAddCuratedSpot(dayNumber: number) {
-    const spot = curatedSpots.find((s) => s.slug === spotToAddSlug);
-    if (!spot) return;
-
-    setActiveDays((prev) =>
-      prev.map((day) => {
-        if (day.dayNumber !== dayNumber) return day;
-        const usedSlots = new Set(day.stops.map((s) => s.timeSlot));
-        const timeSlot = !usedSlots.has("Afternoon")
-          ? "Afternoon"
-          : !usedSlots.has("Evening")
-            ? "Evening"
-            : "Morning";
-        return {
-          ...day,
-          stops: [
-            ...day.stops,
-            {
-              sortOrder: day.stops.length + 1,
-              timeSlot,
-              curatedSpotSlug: spot.slug,
-              title: spot.name,
-              notes: spot.description,
-              lat: spot.lat,
-              lng: spot.lng,
-              isAiGenerated: false,
-            },
-          ],
-        };
-      })
+  function isSpotScheduledAnywhere(
+    daysList: PlannedDay[],
+    spot: DestinationCuratedSpot
+  ): boolean {
+    const cleanName = spot.name.trim().toLowerCase();
+    return daysList.some((day) =>
+      day.stops.some(
+        (stop) =>
+          stop.curatedSpotSlug === spot.slug ||
+          stop.title.trim().toLowerCase() === cleanName
+      )
     );
+  }
+
+  function handleAddCuratedSpot(dayNumber: number, targetSlug?: string) {
+    const slugToUse = targetSlug ?? spotToAddSlug;
+    const spot = curatedSpots.find((s) => s.slug === slugToUse);
+    if (!spot) return;
+    if (isSpotScheduledAnywhere(activeDays, spot)) return;
+
+    const updatedDays = activeDays.map((day) => {
+      if (day.dayNumber !== dayNumber) return day;
+      const usedSlots = new Set(day.stops.map((s) => s.timeSlot));
+      const timeSlot: "Morning" | "Afternoon" | "Evening" = !usedSlots.has("Afternoon")
+        ? "Afternoon"
+        : !usedSlots.has("Evening")
+          ? "Evening"
+          : "Morning";
+      return {
+        ...day,
+        stops: [
+          ...day.stops,
+          {
+            sortOrder: day.stops.length + 1,
+            timeSlot,
+            curatedSpotSlug: spot.slug,
+            title: spot.name,
+            notes: spot.description,
+            lat: spot.lat,
+            lng: spot.lng,
+            isAiGenerated: false,
+          },
+        ],
+      };
+    });
+
+    setActiveDays(updatedDays);
+    setSelectedStopIndex(null);
+    const nextUnscheduled = curatedSpots.find(
+      (s) => !isSpotScheduledAnywhere(updatedDays, s)
+    );
+    if (nextUnscheduled) {
+      setSpotToAddSlug(nextUnscheduled.slug);
+    }
   }
 
   async function handleCopilotSend(instruction: string) {
@@ -554,16 +639,30 @@ export function PlannerWorkspaceClient() {
         })),
       });
 
-      setPendingProposal(proposal);
-      setCopilotMessages((prev) => [
-        ...prev,
-        {
-          id: `ast-${Date.now()}`,
-          role: "assistant",
-          text: `${proposal.summary} Review the changes below and choose "Apply suggestion" to update your day-by-day plan.`,
-          aiMeta: proposal.aiMeta,
-        },
-      ]);
+      if (proposal.hasChanges === false) {
+        setPendingProposal(null);
+        setCopilotMessages((prev) => [
+          ...prev,
+          {
+            id: `ast-${Date.now()}`,
+            role: "assistant",
+            text: proposal.changeNotes[0]
+              ? `${proposal.summary} ${proposal.changeNotes[0]}`
+              : proposal.summary,
+          },
+        ]);
+      } else {
+        setPendingProposal(proposal);
+        setCopilotMessages((prev) => [
+          ...prev,
+          {
+            id: `ast-${Date.now()}`,
+            role: "assistant",
+            text: proposal.summary,
+            aiMeta: proposal.aiMeta,
+          },
+        ]);
+      }
     } catch (err) {
       setCopilotError(
         err instanceof Error ? err.message : "Could not prepare refinement suggestions."
@@ -577,6 +676,7 @@ export function PlannerWorkspaceClient() {
     if (!pendingProposal) return;
     setActiveDays(pendingProposal.proposedDays);
     setPendingProposal(null);
+    setSelectedStopIndex(null);
     setCopilotMessages((prev) => [
       ...prev,
       {
@@ -613,6 +713,12 @@ export function PlannerWorkspaceClient() {
       planningMode: budgetResult ? "BUDGET_FIRST" : "DESTINATION_FIRST",
       stayTier: stayTierOverride || undefined,
       transportMode: transportOverride || undefined,
+      selectedHotelId:
+        generatedPlan.budgetBreakdown.sampleHotel.id ?? selectedHotelId ?? undefined,
+      selectedTransportId:
+        generatedPlan.budgetBreakdown.sampleTransport.id ??
+        selectedTransportId ??
+        undefined,
       recommendationReason: generatedPlan.recommendationReason,
       days: activeDays.map((day) => ({
         dayNumber: day.dayNumber,
@@ -767,6 +873,26 @@ export function PlannerWorkspaceClient() {
   const currentDay =
     activeDays.find((d) => d.dayNumber === selectedDayNum) ?? activeDays[0] ?? null;
 
+  const dayRoadWaypoints = React.useMemo<RoadWaypointInput[]>(() => {
+    if (!currentDay) return [];
+    return currentDay.stops
+      .filter((stop) => isValidIndiaCoord(stop.lat, stop.lng))
+      .map((stop) => ({
+        lat: stop.lat as number,
+        lng: stop.lng as number,
+        label: stop.title,
+      }));
+  }, [currentDay]);
+
+  const dayRoadRoute = useRoadRouteOverlay({
+    destinationSlug: generatedPlan?.destination.slug,
+    waypoints: dayRoadWaypoints,
+    enabled:
+      planningMode === "DESTINATION_FIRST" &&
+      Boolean(generatedPlan) &&
+      dayRoadWaypoints.length >= 2,
+  });
+
   const shareUrlPath = shareToken ? `/trips/share/${shareToken}` : null;
 
   return (
@@ -864,7 +990,11 @@ export function PlannerWorkspaceClient() {
                     <select
                       id="planner-destination-select"
                       value={destinationSlug}
-                      onChange={(e) => setDestinationSlug(e.target.value)}
+                      onChange={(e) => {
+                        setDestinationSlug(e.target.value);
+                        setSelectedHotelId(null);
+                        setSelectedTransportId(null);
+                      }}
                       className="rf-focus h-10 w-full rounded-md border border-border-subtle bg-surface px-3 text-xs text-ink"
                     >
                       {destinationOptions.map((option) => (
@@ -1016,9 +1146,10 @@ export function PlannerWorkspaceClient() {
                 <select
                   aria-label="Stay comfort tier"
                   value={stayTierOverride}
-                  onChange={(e) =>
-                    setStayTierOverride(e.target.value as "" | StayTierCode)
-                  }
+                  onChange={(e) => {
+                    setStayTierOverride(e.target.value as "" | StayTierCode);
+                    setSelectedHotelId(null);
+                  }}
                   className="h-8 rounded-md border border-border-subtle bg-surface px-2 text-[11px] text-ink"
                 >
                   <option value="">Stay: Profile / Balanced</option>
@@ -1030,9 +1161,10 @@ export function PlannerWorkspaceClient() {
                 <select
                   aria-label="Preferred transport mode"
                   value={transportOverride}
-                  onChange={(e) =>
-                    setTransportOverride(e.target.value as "" | PlannerTransportMode)
-                  }
+                  onChange={(e) => {
+                    setTransportOverride(e.target.value as "" | PlannerTransportMode);
+                    setSelectedTransportId(null);
+                  }}
                   className="h-8 rounded-md border border-border-subtle bg-surface px-2 text-[11px] text-ink"
                 >
                   <option value="">Transit: Any mode</option>
@@ -1505,7 +1637,10 @@ export function PlannerWorkspaceClient() {
                           type="button"
                           role="tab"
                           aria-selected={currentDay?.dayNumber === day.dayNumber}
-                          onClick={() => setSelectedDayNum(day.dayNumber)}
+                          onClick={() => {
+                            setSelectedDayNum(day.dayNumber);
+                            setSelectedStopIndex(null);
+                          }}
                           className={cn(
                             "rf-focus rounded-md border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors cursor-pointer",
                             currentDay?.dayNumber === day.dayNumber
@@ -1533,46 +1668,186 @@ export function PlannerWorkspaceClient() {
                       <DayTimelineList
                         dayNumber={currentDay.dayNumber}
                         stops={currentDay.stops}
+                        selectedStopIndex={selectedStopIndex}
+                        onSelectStop={(idx) => setSelectedStopIndex(idx)}
                         onMoveStop={handleMoveStop}
                         onRemoveStop={handleRemoveStop}
                       />
 
+                      {(() => {
+                        const dayPins: MapPinItem[] = [];
+                        currentDay.stops.forEach((stop, idx) => {
+                          const stopLat = stop.lat;
+                          const stopLng = stop.lng;
+                          if (
+                            !isValidIndiaCoord(stopLat, stopLng) ||
+                            typeof stopLng !== "number"
+                          ) {
+                            return;
+                          }
+                          dayPins.push({
+                            id: `day-${currentDay.dayNumber}-stop-${idx}`,
+                            lat: stopLat,
+                            lng: stopLng,
+                            label: stop.title,
+                            sublabel: `${stop.timeSlot} · Stop ${idx + 1}`,
+                            kind: "sequence",
+                            sequenceNumber: idx + 1,
+                            googleMapsUrl: buildGoogleMapsPlaceUrl({
+                              lat: stopLat,
+                              lng: stopLng,
+                              query: stop.title,
+                            }),
+                          });
+                        });
+                        if (dayPins.length === 0) return null;
+                        const directionsUrl = buildGoogleMapsDirectionsUrl(dayPins);
+                        return (
+                          <div className="pt-2">
+                            <LazyRoutefolioMap
+                              title={`Day ${currentDay.dayNumber} in ${generatedPlan.destination.name}`}
+                              pins={dayPins}
+                              selectedPinId={
+                                selectedStopIndex !== null
+                                  ? `day-${currentDay.dayNumber}-stop-${selectedStopIndex}`
+                                  : null
+                              }
+                              onSelectPin={(pinId) => {
+                                const parsed = Number(pinId.split("-stop-")[1]);
+                                if (Number.isInteger(parsed)) {
+                                  setSelectedStopIndex(parsed);
+                                }
+                              }}
+                              showSequencePolyline
+                              roadRoute={dayRoadRoute}
+                              sequenceDisclaimer="Illustrative visit sequence only — pin order matches Day stops, not actual road routes, distances, or live traffic."
+                              heightClassName="h-64 sm:h-72"
+                              headerAction={
+                                directionsUrl ? (
+                                  <a
+                                    href={directionsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className={buttonClasses({
+                                      variant: "outline",
+                                      size: "sm",
+                                    })}
+                                  >
+                                    <span>Directions in Google Maps</span>
+                                    <ExternalLink
+                                      className="h-3 w-3"
+                                      aria-hidden="true"
+                                    />
+                                  </a>
+                                ) : null
+                              }
+                            />
+                          </div>
+                        );
+                      })()}
+
                       {curatedSpots.length > 0 ? (
-                        <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
-                          <select
-                            aria-label="Add highlighted place to current day"
-                            value={spotToAddSlug}
-                            onChange={(e) => setSpotToAddSlug(e.target.value)}
-                            className="h-9 flex-1 min-w-44 rounded-md border border-border-subtle bg-surface px-2.5 text-xs text-ink"
-                          >
-                            {curatedSpots.map((spot) => (
-                              <option key={spot.slug} value={spot.slug}>
-                                {spot.name} ({spot.category} · {spot.defaultDurationMins}{" "}
-                                mins)
-                              </option>
-                            ))}
-                          </select>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleAddCuratedSpot(currentDay.dayNumber)}
-                          >
-                            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Add spot to Day {currentDay.dayNumber}</span>
-                          </Button>
-                        </div>
+                        (() => {
+                          const unscheduledSpots = curatedSpots.filter(
+                            (s) => !isSpotScheduledAnywhere(activeDays, s)
+                          );
+                          const effectiveSelection =
+                            unscheduledSpots.some((s) => s.slug === spotToAddSlug)
+                              ? spotToAddSlug
+                              : (unscheduledSpots[0]?.slug ?? spotToAddSlug);
+                          return (
+                            <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
+                              <select
+                                aria-label="Add recommended stop to current day"
+                                value={effectiveSelection}
+                                onChange={(e) => setSpotToAddSlug(e.target.value)}
+                                disabled={unscheduledSpots.length === 0}
+                                className="h-9 flex-1 min-w-44 rounded-md border border-border-subtle bg-surface px-2.5 text-xs text-ink disabled:opacity-60"
+                              >
+                                {curatedSpots.map((spot) => {
+                                  const scheduled = isSpotScheduledAnywhere(activeDays, spot);
+                                  return (
+                                    <option
+                                      key={spot.slug}
+                                      value={spot.slug}
+                                      disabled={scheduled}
+                                    >
+                                      {spot.name} ({spot.category} ·{" "}
+                                      {formatDurationCompact(spot.defaultDurationMins)}
+                                      {scheduled ? " · Already in trip" : ""})
+                                    </option>
+                                  );
+                                })}
+                              </select>
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                disabled={unscheduledSpots.length === 0}
+                                onClick={() =>
+                                  handleAddCuratedSpot(
+                                    currentDay.dayNumber,
+                                    effectiveSelection
+                                  )
+                                }
+                              >
+                                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>
+                                  {unscheduledSpots.length === 0
+                                    ? "All stops included"
+                                    : `Add stop to Day ${currentDay.dayNumber}`}
+                                </span>
+                              </Button>
+                            </div>
+                          );
+                        })()
                       ) : null}
                     </CardContent>
                   ) : null}
                 </Card>
 
-                <div className={cn(mobileTab !== "budget" && "hidden lg:block")}>
+                <div className={cn(mobileTab !== "budget" && "hidden lg:block", "space-y-3")}>
+                  {selectedHotelId || selectedTransportId || initialSelectedHotelName || initialSelectedTransportName ? (
+                    <div className="rounded-lg border border-brand/25 bg-surface px-4 py-2.5 text-xs text-ink">
+                      <span className="font-semibold text-brand">
+                        Matched from Discovery:
+                      </span>{" "}
+                      {[
+                        generatedPlan.budgetBreakdown.sampleHotel.name || initialSelectedHotelName,
+                        generatedPlan.budgetBreakdown.sampleTransport.carrierName ||
+                          initialSelectedTransportName,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}{" "}
+                      (exact selection applied and recalculated on server).
+                    </div>
+                  ) : null}
                   <BudgetBreakdownCard
                     estimate={generatedPlan.budgetBreakdown}
                     targetBudgetPaise={
                       budgetResult ? budgetResult.budgetPaise : undefined
                     }
+                    discoverHref={`/discover?destination=${encodeURIComponent(
+                      generatedPlan.destination.slug
+                    )}&origin=${encodeURIComponent(originCity)}&start=${encodeURIComponent(
+                      startDate
+                    )}&end=${encodeURIComponent(endDate)}&travelers=${travelersCount}${
+                      generatedPlan.budgetBreakdown.sampleHotel.id
+                        ? `&hotelId=${encodeURIComponent(generatedPlan.budgetBreakdown.sampleHotel.id)}`
+                        : ""
+                    }${
+                      generatedPlan.budgetBreakdown.sampleTransport.id
+                        ? `&transportId=${encodeURIComponent(generatedPlan.budgetBreakdown.sampleTransport.id)}`
+                        : ""
+                    }`}
+                  />
+
+                  <WeatherSummaryCard
+                    slug={generatedPlan.destination.slug}
+                    destinationName={generatedPlan.destination.name}
+                    startDate={startDate}
+                    endDate={endDate}
+                    compact
                   />
                 </div>
               </div>

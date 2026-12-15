@@ -1,4 +1,10 @@
 import type { Prisma } from "../../generated/prisma/client.js";
+import {
+  getOsmHotelReferencesForSlug,
+  resolveAirportByIata,
+  type OsmHotelReference,
+} from "../../shared/referenceData.js";
+import { resolveValidatedHubCoords } from "../../shared/hubCoords.js";
 import { AppError } from "../../middlewares/errorHandler.js";
 import { getPrisma } from "../../shared/prisma.js";
 import type {
@@ -64,12 +70,20 @@ export interface DestinationSampleTransportDto {
   id: string;
   code: string;
   originCity: string;
+  originCode?: string | null;
+  originTerminal?: string | null;
+  arrivalCity?: string | null;
+  arrivalCode?: string | null;
+  arrivalTerminal?: string | null;
+  onwardTransferNote?: string | null;
   mode: "FLIGHT" | "TRAIN" | "BUS";
   carrierName: string;
   departureTime: string;
   durationMins: number;
   pricePerPersonPaise: number;
   isSandbox: boolean;
+  arrivalAirportName?: string | null;
+  arrivalCoords?: { lat: number; lng: number } | null;
 }
 
 export interface DestinationDetailDto extends DestinationListItemDto {
@@ -77,6 +91,7 @@ export interface DestinationDetailDto extends DestinationListItemDto {
   curatedSpots: DestinationCuratedSpotDto[];
   sampleStays: DestinationSampleStayDto[];
   sampleTransports: DestinationSampleTransportDto[];
+  realHotelReferences: OsmHotelReference[];
   relatedDestinations: DestinationListItemDto[];
 }
 
@@ -303,6 +318,12 @@ export async function getDestinationBySlug(
           id: true,
           code: true,
           originCity: true,
+          originCode: true,
+          originTerminal: true,
+          arrivalCity: true,
+          arrivalCode: true,
+          arrivalTerminal: true,
+          onwardTransferNote: true,
           mode: true,
           carrierName: true,
           departureTime: true,
@@ -379,7 +400,22 @@ export async function getDestinationBySlug(
     isFeatured: typed.isFeatured,
     curatedSpots: typed.curatedSpots,
     sampleStays: typed.sandboxHotels,
-    sampleTransports: typed.sandboxTransports,
+    sampleTransports: typed.sandboxTransports.map((t) => {
+      const airport = t.mode === "FLIGHT" ? resolveAirportByIata(t.arrivalCode) : null;
+      const arrivalName = t.arrivalCity ?? typed.name;
+      const coords =
+        (airport ? { lat: airport.lat, lng: airport.lng } : null) ??
+        resolveValidatedHubCoords(arrivalName) ??
+        (arrivalName.toLowerCase() === typed.name.toLowerCase()
+          ? { lat: typed.lat, lng: typed.lng }
+          : null);
+      return {
+        ...t,
+        arrivalAirportName: airport?.name ?? null,
+        arrivalCoords: coords,
+      };
+    }),
+    realHotelReferences: getOsmHotelReferencesForSlug(typed.slug),
     relatedDestinations,
   };
 }

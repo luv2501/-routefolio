@@ -72,6 +72,8 @@ export const generatePlanRequestSchema = z
     stayTier: z.enum(STAY_TIERS).optional(),
     transportMode: z.enum(PLANNER_TRANSPORT_MODES).optional(),
     pace: z.enum(TRIP_PACES).optional(),
+    hotelId: z.string().uuid().optional(),
+    transportId: z.string().uuid().optional(),
   })
   .strict()
   .superRefine((data, ctx) => {
@@ -117,6 +119,7 @@ export const aiPlanStopOutputSchema = z
     curatedSpotSlug: z.string().trim().min(1).max(120).nullable().optional(),
     title: z.string().trim().min(3).max(120),
     notes: z.string().trim().min(8).max(260),
+    isUnverified: z.boolean().optional(),
   })
   .strict();
 
@@ -149,6 +152,7 @@ export const copilotInputDaySchema = z
             curatedSpotSlug: z.string().trim().min(1).max(120).nullable().optional(),
             title: z.string().trim().min(1).max(160),
             notes: z.string().trim().min(1).max(600),
+            isUnverified: z.boolean().optional(),
           })
           .strict()
       )
@@ -171,6 +175,7 @@ export const copilotRequestSchema = z
       .optional(),
     nights: z.number().int().min(1).max(14),
     travelersCount: z.number().int().min(1).max(8).default(2),
+    budgetPaise: z.number().int().min(200_000).max(100_000_000).optional(),
     instruction: z.string().trim().min(3).max(280),
     stayTier: z.enum(STAY_TIERS).optional(),
     transportMode: z.enum(PLANNER_TRANSPORT_MODES).optional(),

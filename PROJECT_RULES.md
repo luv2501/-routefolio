@@ -4,8 +4,8 @@
 - **Developer Personally Owns:** Product scope, branding/logo/typography/colors, architecture sign-off, DB schema & API design approvals, external console setups (Vercel, Render, Neon, Upstash, Google OAuth, Gemini), manual testing, Git/GitHub management, and deployments.
 - **Batch-Based Implementation Mode (M1–M7):**
   - Execute approved milestone batches sequentially, verifying each subtask before moving to the next.
-  - Diagnose and fix routine build, lint, or test errors independently without disabling TypeScript strict mode, suppressing errors, or bypassing security checks.
-  - Stop immediately and report any unresolved architectural, security, or credential blocker; mark tasks complete in `TASKS.md` only after observed passing verification.
+  - Diagnose and fix code, type, and test errors cleanly without disabling TypeScript strict mode, suppressing errors, or bypassing security checks.
+  - Stop immediately when manual input, credential setup, or approval is required; mark tasks complete in `TASKS.md` only after verified results.
   - Report concisely per batch: completed tasks, changed files, observed test results, required manual actions, and important technical decisions.
 
 ## 2. Strict ₹0 Budget & Free-Tier Rules
@@ -24,5 +24,5 @@
 - Avoid unnecessary dependencies, premature microservices, or overengineering.
 - Never run destructive commands, commit to Git, push to GitHub, or deploy without explicit developer approval.
 - Keep `planning/` approved previews and assets untouched unless explicitly instructed.
-- **Execution Efficiency:** Batch related edits before verifying, run targeted checks for modified files/functionality instead of repeating already-green checks unnecessarily, skip full production builds after minor CSS/typography/copy adjustments, avoid unnecessary dev-server restarts or redundant browser audits of unchanged pages, and run the full CI pipeline once at final milestone approval before committing (always keeping full test depth for authentication, security, database, and payment changes).
-- Reuse approved components and verified logic, keep updates concise, and solve routine build, test, and debugging tasks independently without delegating terminal steps to the developer.
+- **Strict Credit-Saving Execution Rules:** Use minimum necessary reasoning and tool calls, focus primarily on code implementation and complex debugging, avoid external API research unless requested, avoid automatic browser testing/screenshots/visual audits, and delegate routine terminal commands, server startups/restarts, and manual UI verification to the developer with exact commands and expected results.
+- Batch related changes before verification, do not rescan unchanged files, reuse prior passing test results, run only essential affected tests, do not repeat passing lint/typecheck/build commands, delegate full CI verification to GitHub Actions, keep explanations concise, and stop when manual input or approval is required — never compromising security, data integrity, or essential functionality.

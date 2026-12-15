@@ -29,6 +29,8 @@ export interface SavedTripSummary {
   nights: number;
   travelersCount: number;
   planningMode: "DESTINATION_FIRST" | "BUDGET_FIRST";
+  selectedHotelId: string | null;
+  selectedTransportId: string | null;
   estStayTravelPaise: number;
   recommendationReason: string | null;
   dayCount: number;
@@ -58,6 +60,7 @@ export interface SavedTripDay {
 }
 
 export interface PendingTripPatch {
+  hasChanges?: boolean;
   summary: string;
   changeNotes: string[];
   proposedDays: PlannedDay[];
@@ -88,6 +91,8 @@ export interface SavedTripDetail {
   nights: number;
   travelersCount: number;
   planningMode: "DESTINATION_FIRST" | "BUDGET_FIRST";
+  selectedHotelId: string | null;
+  selectedTransportId: string | null;
   estStayTravelPaise: number;
   recommendationReason: string | null;
   budgetBreakdown: BudgetEstimateBreakdown;
@@ -171,6 +176,8 @@ export async function createOwnedTripBff(payload: {
   planningMode: "DESTINATION_FIRST" | "BUDGET_FIRST";
   stayTier?: StayTierCode;
   transportMode?: PlannerTransportMode;
+  selectedHotelId?: string | null;
+  selectedTransportId?: string | null;
   recommendationReason?: string | null;
   days: TripDayInput[];
 }): Promise<SavedTripDetail> {
@@ -212,6 +219,8 @@ export async function updateOwnedTripBff(
     travelersCount?: number;
     stayTier?: StayTierCode;
     transportMode?: PlannerTransportMode;
+    selectedHotelId?: string | null;
+    selectedTransportId?: string | null;
     recommendationReason?: string | null;
     days?: TripDayInput[];
   }

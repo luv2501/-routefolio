@@ -851,3 +851,804 @@ test("HTTP /api/v1/planner/* enforces BFF signature and validates request payloa
     else process.env.BFF_SHARED_SECRET = prevSecret;
   }
 });
+
+test("OpenAI-compatible providers (Groq/OpenRouter) chain cleanly, preserve grounding, and prevent hallucinated spots", async () => {
+  const {
+    ChainedAiPlannerProvider,
+    createOpenRouterPlannerProvider,
+    GeminiPlannerProvider,
+  } = await import("../src/modules/planner/aiProvider.js");
+  const { resetTestPlannerCache } = await import("../src/modules/planner/aiQuotaAndCache.js");
+  const { generateTripPlan, getPlannerStatus, suggestCopilotPatch } = await import(
+    "../src/modules/planner/planner.service.js"
+  );
+  resetTestPlannerCache();
+
+  const { rows, dataClient } = createSeededCatalogPlannerClient();
+  const munnar = rows.find((r) => r.slug === "munnar")!;
+  const spotSlug = munnar.curatedSpots![0]!.slug;
+  const spotName = munnar.curatedSpots![0]!.name;
+  const secondSpotSlug = munnar.curatedSpots![1]?.slug ?? spotSlug;
+
+  // Gemini 429 rate limits -> ChainedAiPlannerProvider seamlessly fails over to OpenRouter Free
+  const failingGemini = new GeminiPlannerProvider({
+    apiKey: "mock-gemini-key",
+    fetchFn: async () => new Response("{}", { status: 429 }),
+  });
+
+  let capturedOpenRouterPrompt = "";
+  const mockOpenRouter = createOpenRouterPlannerProvider({
+    apiKey: "mock-openrouter-key",
+    model: "openrouter/free",
+    fetchFn: async (_url, init) => {
+      capturedOpenRouterPrompt = String(init?.body ?? "");
+      const bodyParsed = JSON.parse(capturedOpenRouterPrompt) as {
+        messages: Array<{ content: string }>;
+      };
+      const userPrompt = bodyParsed.messages[1]?.content ?? "";
+      const isCopilot = userPrompt.includes("copilot_suggest");
+
+      const content = isCopilot
+        ? JSON.stringify({
+            summary: `Swapped Day 1 sightseeing in Munnar safely`,
+            changeNotes: [`Replaced stop with curated ${secondSpotSlug}`],
+            days: [
+              {
+                dayNumber: 1,
+                theme: "Updated Tea Estates Day",
+                stops: [
+                  {
+                    timeSlot: "Morning",
+                    curatedSpotSlug: secondSpotSlug,
+                    title: "Catalog Attraction",
+                    notes: "Explore the curated hills cleanly after arrival.",
+                  },
+                  {
+                    timeSlot: "Afternoon",
+                    curatedSpotSlug: "hallucinated-nonexistent-spot",
+                    title: "Local Tea Walk",
+                    notes: "Enjoy scenery near your stay.",
+                  },
+                ],
+              },
+            ],
+          })
+        : JSON.stringify({
+            recommendationReason:
+              "Grounded Munnar getaway matching balanced stays, weather, and mountain transfers.",
+            days: [
+              {
+                dayNumber: 1,
+                theme: "Arrival & Tea Valley",
+                stops: [
+                  {
+                    timeSlot: "Morning",
+                    curatedSpotSlug: null,
+                    title: "Arrive via Cochin gateway",
+                    notes: "Road transfer toward Munnar tea estates.",
+                  },
+                  {
+                    timeSlot: "Afternoon",
+                    curatedSpotSlug: spotSlug,
+                    title: spotName,
+                    notes: "Explore verified Munnar attraction with relaxed pace.",
+                  },
+                ],
+              },
+            ],
+          });
+
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { content } }],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    },
+  });
+
+  const chain = new ChainedAiPlannerProvider([failingGemini, mockOpenRouter]);
+  const status = getPlannerStatus({ primaryProvider: chain });
+  assert.equal(status.liveAiAvailable, true);
+  assert.deepEqual(status.configuredProviders, ["gemini", "openrouter"]);
+
+  const { store } = createMemoryCacheStore();
+  const plan = await generateTripPlan(
+    {
+      input: {
+        destinationSlug: "munnar",
+        originCity: "Bengaluru",
+        startDate: "2026-12-18",
+        endDate: "2026-12-20",
+        travelersCount: 2,
+      },
+    },
+    {
+      dataClient,
+      primaryProvider: chain,
+      cacheStore: store,
+      counterFn: async () => ({
+        count: 1,
+        resetAt: new Date(Date.now() + 60_000),
+        backend: "memory",
+      }),
+      getWeatherFn: async ({ slug, name }) => ({
+        status: "ok",
+        destinationSlug: slug,
+        destinationName: name,
+        provider: "Open-Meteo",
+        attribution: "Open-Meteo CC BY 4.0",
+        attributionUrl: "https://open-meteo.com/",
+        forecastWindowDays: 16,
+        current: {
+          tempC: 19,
+          humidityPct: 72,
+          windKmh: 8,
+          weatherCode: 2,
+          conditionLabel: "Partly cloudy",
+          category: "partly_cloudy",
+          observedAt: "2026-12-16T09:00",
+        },
+        daily: [
+          {
+            date: "2026-12-18",
+            minTempC: 12,
+            maxTempC: 21,
+            rainProbPct: 15,
+            weatherCode: 1,
+            conditionLabel: "Partly cloudy",
+            category: "partly_cloudy",
+          },
+        ],
+        requestedRange: {
+          startDate: "2026-12-18",
+          endDate: "2026-12-20",
+          datesWithinForecastWindow: 1,
+          hasDatesOutsideForecastWindow: false,
+          note: null,
+        },
+        cached: false,
+      }),
+    }
+  );
+
+  assert.equal(plan.aiMeta.provider, "openrouter");
+  assert.equal(plan.aiMeta.model, "openrouter/free");
+  assert.equal(plan.aiMeta.fallbackUsed, false);
+  assert.ok(capturedOpenRouterPrompt.includes("groundedInventory"));
+  assert.ok(capturedOpenRouterPrompt.includes("weatherContext"));
+  assert.ok(capturedOpenRouterPrompt.includes("routingContext"));
+  assert.ok(capturedOpenRouterPrompt.includes("12–21°C"));
+
+  // Verify Copilot uses its own cache namespace (not generate_plan) and strips hallucinated slugs
+  const copilotPatch = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "munnar",
+        originCity: "Bengaluru",
+        startDate: "2026-12-18",
+        nights: 2,
+        travelersCount: 2,
+        instruction: "Swap afternoon stop with another tea estate sight",
+        currentDays: plan.days.map((d) => ({
+          dayNumber: d.dayNumber,
+          theme: d.theme,
+          stops: d.stops.map((s) => ({
+            timeSlot: s.timeSlot,
+            curatedSpotSlug: s.curatedSpotSlug,
+            title: s.title,
+            notes: s.notes,
+          })),
+        })),
+      },
+    },
+    {
+      dataClient,
+      primaryProvider: chain,
+      cacheStore: store,
+      counterFn: async () => ({
+        count: 2,
+        resetAt: new Date(Date.now() + 60_000),
+        backend: "memory",
+      }),
+    }
+  );
+
+  assert.equal(copilotPatch.applied, false);
+  assert.equal(copilotPatch.requiresUserApproval, true);
+  assert.equal(copilotPatch.aiMeta.provider, "openrouter");
+  assert.equal(copilotPatch.proposedDays[0]!.stops[0]!.curatedSpotSlug, secondSpotSlug);
+  assert.equal(
+    copilotPatch.proposedDays[0]!.stops[1]!.curatedSpotSlug,
+    null,
+    "Non-catalog spot slugs must be stripped safely"
+  );
+});
+
+test("Deterministic planner/Copilot prevent duplicate attractions, fix Gangtok/hotel names, and handle exhausted spots honestly", async () => {
+  const { DeterministicPlannerProvider } = await import("../src/modules/planner/aiProvider.js");
+  const { resetTestPlannerCache } = await import("../src/modules/planner/aiQuotaAndCache.js");
+  const { generateTripPlan, suggestCopilotPatch } = await import(
+    "../src/modules/planner/planner.service.js"
+  );
+  resetTestPlannerCache();
+
+  const { rows, dataClient } = createSeededCatalogPlannerClient();
+  const gangtok = rows.find((r) => r.slug === "gangtok")!;
+  const munnar = rows.find((r) => r.slug === "munnar")!;
+  assert.equal(gangtok.nearestHubCity, "Siliguri (Bagdogra)");
+  assert.ok(!gangtok.sandboxHotels.some((h) => h.name.includes("Deccan")));
+  assert.ok(!munnar.sandboxHotels.some((h) => h.name.includes("Himalayan")));
+
+  const offline = new DeterministicPlannerProvider();
+  const longPlan = await generateTripPlan(
+    {
+      input: {
+        destinationSlug: "gangtok",
+        originCity: "Kolkata",
+        startDate: "2027-01-10",
+        endDate: "2027-01-17",
+        travelersCount: 2,
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+
+  const scheduledSlugs = longPlan.days
+    .flatMap((d) => d.stops)
+    .map((s) => s.curatedSpotSlug)
+    .filter((s): s is string => Boolean(s));
+  assert.equal(
+    new Set(scheduledSlugs).size,
+    scheduledSlugs.length,
+    "Same curated attraction must never repeat across multi-day plans"
+  );
+
+  // Copilot recommends an unused destination activity beyond catalog cleanly with unverified coords=null
+  const recActivityPatch = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "gangtok",
+        originCity: "Kolkata",
+        startDate: "2027-01-10",
+        nights: 7,
+        travelersCount: 2,
+        instruction: "Add another attraction stop on Day 2",
+        currentDays: longPlan.days.map((d) => ({
+          dayNumber: d.dayNumber,
+          theme: d.theme,
+          stops: d.stops.map((s) => ({
+            timeSlot: s.timeSlot,
+            curatedSpotSlug: s.curatedSpotSlug,
+            title: s.title,
+            notes: s.notes,
+          })),
+        })),
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+
+  assert.equal(recActivityPatch.hasChanges, true);
+  const addedUnverified = recActivityPatch.proposedDays[1]!.stops.find(
+    (s) => s.isUnverified === true
+  );
+  assert.ok(addedUnverified, "Should add unverified destination activity without fabricated coords");
+  assert.equal(addedUnverified.lat, null);
+  assert.equal(addedUnverified.lng, null);
+
+  // When ALL curated spots AND destination activities are already scheduled, refuse duplicate addition
+  const fullDays = longPlan.days.map((d, idx) =>
+    idx === 2
+      ? {
+          ...d,
+          stops: [
+            ...d.stops,
+            ...gangtok.activities.map((act) => ({
+              timeSlot: "Evening" as const,
+              curatedSpotSlug: null,
+              title: act,
+              notes: "Scheduled activity",
+            })),
+          ],
+        }
+      : d
+  );
+  const exhaustedPatch = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "gangtok",
+        originCity: "Kolkata",
+        startDate: "2027-01-10",
+        nights: 7,
+        travelersCount: 2,
+        instruction: "Add another attraction stop on Day 2",
+        currentDays: fullDays.map((d) => ({
+          dayNumber: d.dayNumber,
+          theme: d.theme,
+          stops: d.stops.map((s) => ({
+            timeSlot: s.timeSlot,
+            curatedSpotSlug: s.curatedSpotSlug,
+            title: s.title,
+            notes: s.notes,
+          })),
+        })),
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+
+  assert.equal(exhaustedPatch.hasChanges, false);
+  assert.ok(exhaustedPatch.summary.toLowerCase().includes("already"));
+  const afterSlugs = exhaustedPatch.proposedDays
+    .flatMap((d) => d.stops)
+    .map((s) => s.curatedSpotSlug)
+    .filter((s): s is string => Boolean(s));
+  assert.equal(new Set(afterSlugs).size, afterSlugs.length);
+
+  // Explicit invalid day check
+  const invalidDayPatch = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "gangtok",
+        originCity: "Kolkata",
+        startDate: "2027-01-10",
+        nights: 7,
+        travelersCount: 2,
+        instruction: "Make Day 12 more relaxed",
+        currentDays: longPlan.days.map((d) => ({
+          dayNumber: d.dayNumber,
+          theme: d.theme,
+          stops: d.stops.map((s) => ({
+            timeSlot: s.timeSlot,
+            curatedSpotSlug: s.curatedSpotSlug,
+            title: s.title,
+            notes: s.notes,
+          })),
+        })),
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.ok(invalidDayPatch.summary.includes("Day 12"));
+  assert.ok(invalidDayPatch.summary.toLowerCase().includes("unchanged"));
+  assert.equal(invalidDayPatch.hasChanges, false);
+
+  // Named removal when ALL curated spots are already scheduled (Gangtok reproduction across any destination)
+  const targetStopTitle = gangtok.curatedSpots![0]!.name;
+  const removePatch = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "gangtok",
+        originCity: "Kolkata",
+        startDate: "2027-01-10",
+        nights: 7,
+        travelersCount: 2,
+        instruction: `Remove ${targetStopTitle}`,
+        currentDays: longPlan.days.map((d) => ({
+          dayNumber: d.dayNumber,
+          theme: d.theme,
+          stops: d.stops.map((s) => ({
+            timeSlot: s.timeSlot,
+            curatedSpotSlug: s.curatedSpotSlug,
+            title: s.title,
+            notes: s.notes,
+          })),
+        })),
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.equal(removePatch.hasChanges, true);
+  assert.ok(removePatch.summary.includes("removed"));
+  assert.equal(
+    removePatch.proposedDays.flatMap((d) => d.stops).some((s) => s.title === targetStopTitle),
+    false
+  );
+
+  // Unverified destination-specific recommendation on another destination (Udaipur) never fabricates coordinates
+  const udaipurPlan = await generateTripPlan(
+    {
+      input: {
+        destinationSlug: "udaipur",
+        originCity: "Jaipur",
+        startDate: "2027-01-10",
+        endDate: "2027-01-13",
+        travelersCount: 2,
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+
+  const recommendPatch = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "udaipur",
+        originCity: "Jaipur",
+        startDate: "2027-01-10",
+        nights: 3,
+        travelersCount: 2,
+        instruction: "Recommend a local activity on Day 2",
+        currentDays: udaipurPlan.days.map((d) => ({
+          dayNumber: d.dayNumber,
+          theme: d.theme,
+          stops: d.stops.map((s) => ({
+            timeSlot: s.timeSlot,
+            curatedSpotSlug: s.curatedSpotSlug,
+            title: s.title,
+            notes: s.notes,
+          })),
+        })),
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.equal(recommendPatch.hasChanges, true);
+});
+
+test("Copilot attraction matching avoids generic-noun cross-matches and clarifies ambiguities across destinations", async () => {
+  const { DeterministicPlannerProvider } = await import("../src/modules/planner/aiProvider.js");
+  const { resetTestPlannerCache } = await import("../src/modules/planner/aiQuotaAndCache.js");
+  const { generateTripPlan, suggestCopilotPatch } = await import(
+    "../src/modules/planner/planner.service.js"
+  );
+  resetTestPlannerCache();
+
+  const { dataClient } = createSeededCatalogPlannerClient();
+  const offline = new DeterministicPlannerProvider();
+
+  const gangtokPlan = await generateTripPlan(
+    {
+      input: {
+        destinationSlug: "gangtok",
+        originCity: "Kolkata",
+        startDate: "2027-02-10",
+        endDate: "2027-02-13",
+        travelersCount: 2,
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+
+  const gangtokDaysWithTwoMonasteries = [
+    {
+      dayNumber: 1,
+      theme: gangtokPlan.days[0]?.theme ?? "Day 1",
+      stops: [
+        {
+          timeSlot: "Morning" as const,
+          curatedSpotSlug: "rumtek-monastery",
+          title: "Rumtek Monastery",
+          notes: "Hilltop monastery visit.",
+        },
+        {
+          timeSlot: "Afternoon" as const,
+          curatedSpotSlug: "mg-marg",
+          title: "MG Marg",
+          notes: "Promenade walk.",
+        },
+      ],
+    },
+    {
+      dayNumber: 2,
+      theme: gangtokPlan.days[1]?.theme ?? "Day 2",
+      stops: [
+        {
+          timeSlot: "Morning" as const,
+          curatedSpotSlug: "enchey-monastery",
+          title: "Enchey Monastery",
+          notes: "Historic monastery overlooking Gangtok.",
+        },
+        {
+          timeSlot: "Afternoon" as const,
+          curatedSpotSlug: "ban-jhakri-falls",
+          title: "Ban Jhakri Falls",
+          notes: "Wooded waterfall park.",
+        },
+      ],
+    },
+    {
+      dayNumber: 3,
+      theme: gangtokPlan.days[2]?.theme ?? "Day 3",
+      stops: [
+        {
+          timeSlot: "Morning" as const,
+          curatedSpotSlug: "tashi-viewpoint",
+          title: "Tashi Viewpoint",
+          notes: "Mountain viewpoint.",
+        },
+      ],
+    },
+  ];
+
+  // 1. Removing "Rumtek Monastery" must ONLY remove Rumtek Monastery and preserve Enchey Monastery and MG Marg
+  const exactRemove = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "gangtok",
+        originCity: "Kolkata",
+        startDate: "2027-02-10",
+        nights: 3,
+        travelersCount: 2,
+        instruction: "Remove Rumtek Monastery",
+        currentDays: gangtokDaysWithTwoMonasteries,
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.equal(exactRemove.hasChanges, true);
+  assert.equal(
+    exactRemove.proposedDays.some((d) => d.stops.some((s) => s.title === "Rumtek Monastery")),
+    false
+  );
+  assert.equal(
+    exactRemove.proposedDays.find((d) => d.dayNumber === 2)?.stops.some((s) => s.title === "Enchey Monastery"),
+    true
+  );
+  assert.equal(
+    exactRemove.proposedDays.find((d) => d.dayNumber === 1)?.stops.some((s) => s.title === "MG Marg"),
+    true
+  );
+
+  // 2. Ambiguous bare generic noun ("Remove monastery") must ask for clarification with zero changes
+  const ambiguousRemove = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "gangtok",
+        originCity: "Kolkata",
+        startDate: "2027-02-10",
+        nights: 3,
+        travelersCount: 2,
+        instruction: "Remove monastery",
+        currentDays: gangtokDaysWithTwoMonasteries,
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.equal(ambiguousRemove.hasChanges, false);
+  assert.match(ambiguousRemove.summary, /Rumtek Monastery/i);
+  assert.match(ambiguousRemove.summary, /Enchey Monastery/i);
+  assert.equal(
+    ambiguousRemove.proposedDays.flatMap((d) => d.stops).length,
+    gangtokDaysWithTwoMonasteries.flatMap((d) => d.stops).length
+  );
+
+  // 3. Synthetic pair across another destination (Udaipur lakes & palaces): "Replace Fateh Sagar Lake" preserves Lake Pichola, "Move temple" clarifies
+  const udaipurSimilarDays = [
+    {
+      dayNumber: 1,
+      theme: "Lakes & Old City",
+      stops: [
+        {
+          timeSlot: "Morning" as const,
+          curatedSpotSlug: "city-palace-udaipur",
+          title: "City Palace Udaipur",
+          notes: "Lakeside palace complex.",
+        },
+        {
+          timeSlot: "Afternoon" as const,
+          curatedSpotSlug: "lake-pichola",
+          title: "Lake Pichola",
+          notes: "Heritage lakefront.",
+        },
+      ],
+    },
+    {
+      dayNumber: 2,
+      theme: "Hills & Temples",
+      stops: [
+        {
+          timeSlot: "Morning" as const,
+          curatedSpotSlug: "fateh-sagar-lake",
+          title: "Fateh Sagar Lake",
+          notes: "Scenic lake promenade.",
+        },
+        {
+          timeSlot: "Afternoon" as const,
+          curatedSpotSlug: "jagdish-temple",
+          title: "Jagdish Temple",
+          notes: "Carved sandstone temple.",
+        },
+      ],
+    },
+    {
+      dayNumber: 3,
+      theme: "Outskirts",
+      stops: [
+        {
+          timeSlot: "Morning" as const,
+          curatedSpotSlug: "eklingji-temple",
+          title: "Eklingji Temple",
+          notes: "Ancient temple complex.",
+        },
+      ],
+    },
+  ];
+
+  const replaceFatehSagar = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "udaipur",
+        originCity: "Jaipur",
+        startDate: "2027-03-05",
+        nights: 3,
+        travelersCount: 2,
+        instruction: "Replace Fateh Sagar Lake on Day 2",
+        currentDays: udaipurSimilarDays,
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.equal(replaceFatehSagar.hasChanges, true);
+  assert.equal(
+    replaceFatehSagar.proposedDays.find((d) => d.dayNumber === 1)?.stops.length,
+    2
+  );
+  assert.equal(
+    replaceFatehSagar.proposedDays.find((d) => d.dayNumber === 1)?.stops.some((s) => s.title === "Lake Pichola"),
+    true
+  );
+  assert.equal(
+    replaceFatehSagar.proposedDays.find((d) => d.dayNumber === 2)?.stops.some((s) => s.title === "Fateh Sagar Lake"),
+    false
+  );
+  assert.equal(
+    replaceFatehSagar.proposedDays.find((d) => d.dayNumber === 2)?.stops.some((s) => s.title === "Jagdish Temple"),
+    true
+  );
+
+  // Ambiguous generic move ("Move temple to Evening") with Jagdish Temple and Eklingji Temple
+  const ambiguousTempleMove = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "udaipur",
+        originCity: "Jaipur",
+        startDate: "2027-03-05",
+        nights: 3,
+        travelersCount: 2,
+        instruction: "Move temple to Evening",
+        currentDays: udaipurSimilarDays,
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.equal(ambiguousTempleMove.hasChanges, false);
+  assert.match(ambiguousTempleMove.summary, /Jagdish Temple/i);
+  assert.match(ambiguousTempleMove.summary, /Eklingji Temple/i);
+
+  // Move specific stop ("Move Jagdish Temple to Day 3") preserves unrelated Day 1 stops and avoids duplicates
+  const moveTempleToDay3 = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "udaipur",
+        originCity: "Jaipur",
+        startDate: "2027-03-05",
+        nights: 3,
+        travelersCount: 2,
+        instruction: "Move Jagdish Temple to Day 3",
+        currentDays: udaipurSimilarDays,
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.equal(moveTempleToDay3.hasChanges, true);
+  assert.equal(
+    moveTempleToDay3.proposedDays.find((d) => d.dayNumber === 2)?.stops.some((s) => s.title === "Jagdish Temple"),
+    false
+  );
+  assert.equal(
+    moveTempleToDay3.proposedDays.find((d) => d.dayNumber === 3)?.stops.some((s) => s.title === "Jagdish Temple"),
+    true
+  );
+  assert.deepEqual(
+    moveTempleToDay3.proposedDays
+      .find((d) => d.dayNumber === 1)
+      ?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title })),
+    udaipurSimilarDays[0]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title }))
+  );
+
+  // Rearrange Day 1 preserves Day 2 and Day 3 verbatim
+  const rearrangeDay1 = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "udaipur",
+        originCity: "Jaipur",
+        startDate: "2027-03-05",
+        nights: 3,
+        travelersCount: 2,
+        instruction: "Rearrange Day 1",
+        currentDays: udaipurSimilarDays,
+      },
+    },
+    { dataClient, primaryProvider: offline, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.equal(rearrangeDay1.hasChanges, true);
+  assert.deepEqual(
+    rearrangeDay1.proposedDays[1]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title })),
+    udaipurSimilarDays[1]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title }))
+  );
+  assert.deepEqual(
+    rearrangeDay1.proposedDays[2]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title })),
+    udaipurSimilarDays[2]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title }))
+  );
+
+  // 4. Live AI provider guard: if an AI model illegally mutates Day 1 when user asked only about Day 2, post-validator restores Day 1 verbatim
+  const scopedGuardProvider = Object.assign(Object.create(offline), {
+    name: "gemini" as const,
+    model: "gemini-mock",
+    isConfigured: () => true,
+    async suggestPlanRefinement() {
+      return {
+        summary: "Updated Day 2 and accidentally altered Day 1.",
+        changeNotes: ["Removed Fateh Sagar Lake on Day 2."],
+        days: [
+          {
+            dayNumber: 1,
+            theme: "Unauthorized Day 1 Edit",
+            stops: [
+              {
+                timeSlot: "Morning" as const,
+                curatedSpotSlug: "city-palace-udaipur",
+                title: "City Palace Udaipur",
+                notes: "Unauthorized removal of Lake Pichola.",
+              },
+            ],
+          },
+          {
+            dayNumber: 2,
+            theme: udaipurSimilarDays[1]!.theme,
+            stops: [udaipurSimilarDays[1]!.stops[1]!],
+          },
+          udaipurSimilarDays[2]!,
+        ],
+      };
+    },
+  });
+
+  const guardedLivePatch = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "udaipur",
+        originCity: "Jaipur",
+        startDate: "2027-03-05",
+        nights: 3,
+        travelersCount: 2,
+        instruction: "Remove Fateh Sagar Lake on Day 2",
+        currentDays: udaipurSimilarDays,
+      },
+    },
+    { dataClient, primaryProvider: scopedGuardProvider, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.equal(guardedLivePatch.hasChanges, true);
+  assert.deepEqual(
+    guardedLivePatch.proposedDays[0]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title })),
+    udaipurSimilarDays[0]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title }))
+  );
+  assert.equal(
+    guardedLivePatch.proposedDays[1]?.stops.some((s) => s.title === "Fateh Sagar Lake"),
+    false
+  );
+  assert.equal(
+    guardedLivePatch.proposedDays[1]?.stops.some((s) => s.title === "Jagdish Temple"),
+    true
+  );
+
+  // Live AI provider guard: ambiguous bare generic noun ("Remove temple") rejects unauthorized mutation before user approval
+  const ambiguousLiveGuardPatch = await suggestCopilotPatch(
+    {
+      input: {
+        destinationSlug: "udaipur",
+        originCity: "Jaipur",
+        startDate: "2027-03-05",
+        nights: 3,
+        travelersCount: 2,
+        instruction: "Remove temple",
+        currentDays: udaipurSimilarDays,
+      },
+    },
+    { dataClient, primaryProvider: scopedGuardProvider, cacheStore: createMemoryCacheStore().store }
+  );
+  assert.equal(ambiguousLiveGuardPatch.hasChanges, false);
+  assert.match(ambiguousLiveGuardPatch.summary, /Jagdish Temple/i);
+  assert.match(ambiguousLiveGuardPatch.summary, /Eklingji Temple/i);
+});

@@ -94,11 +94,28 @@ const envSchema = z.object({
     .optional()
     .default("https://generativelanguage.googleapis.com/v1beta"),
   GEMINI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(30000).default(9000),
+  GROQ_API_KEY: z.string().optional(),
+  GROQ_MODEL: z.string().trim().min(1).default("openai/gpt-oss-20b"),
+  GROQ_API_BASE_URL: z
+    .string()
+    .optional()
+    .default("https://api.groq.com/openai/v1"),
+  OPENROUTER_API_KEY: z.string().optional(),
+  OPENROUTER_MODEL: z.string().trim().min(1).default("openrouter/free"),
+  OPENROUTER_API_BASE_URL: z
+    .string()
+    .optional()
+    .default("https://openrouter.ai/api/v1"),
+  AI_PRIMARY_PROVIDER: z
+    .enum(["auto", "gemini", "groq", "openrouter"])
+    .default("auto"),
   AI_GLOBAL_DAILY_QUOTA: z.coerce.number().int().min(1).max(10000).default(400),
   AI_GLOBAL_RPM_QUOTA: z.coerce.number().int().min(1).max(500).default(10),
   AI_ACTOR_DAILY_QUOTA: z.coerce.number().int().min(1).max(500).default(25),
   AI_ACTOR_RPM_QUOTA: z.coerce.number().int().min(1).max(120).default(4),
   AI_CACHE_TTL_SECONDS: z.coerce.number().int().min(60).max(86400).default(21600),
+  OPEN_METEO_ENABLED: z.string().optional().default("true"),
+  ROUTING_OSRM_ENABLED: z.string().optional().default("true"),
 });
 
 assertNoLivePaymentKeys();
@@ -190,6 +207,16 @@ const geminiApiKey = parsed.data.GEMINI_API_KEY?.trim() || undefined;
 const geminiApiBaseUrl =
   validateOptionalHttpUrl(parsed.data.GEMINI_API_BASE_URL, "GEMINI_API_BASE_URL") ??
   "https://generativelanguage.googleapis.com/v1beta";
+const groqApiKey = parsed.data.GROQ_API_KEY?.trim() || undefined;
+const groqApiBaseUrl =
+  validateOptionalHttpUrl(parsed.data.GROQ_API_BASE_URL, "GROQ_API_BASE_URL") ??
+  "https://api.groq.com/openai/v1";
+const openrouterApiKey = parsed.data.OPENROUTER_API_KEY?.trim() || undefined;
+const openrouterApiBaseUrl =
+  validateOptionalHttpUrl(
+    parsed.data.OPENROUTER_API_BASE_URL,
+    "OPENROUTER_API_BASE_URL"
+  ) ?? "https://openrouter.ai/api/v1";
 
 if (parsed.data.NODE_ENV === "production") {
   if (!databaseUrl) {
@@ -229,10 +256,19 @@ export const env = {
   geminiModel: parsed.data.GEMINI_MODEL,
   geminiApiBaseUrl,
   geminiTimeoutMs: parsed.data.GEMINI_TIMEOUT_MS,
+  groqApiKey,
+  groqModel: parsed.data.GROQ_MODEL,
+  groqApiBaseUrl,
+  openrouterApiKey,
+  openrouterModel: parsed.data.OPENROUTER_MODEL,
+  openrouterApiBaseUrl,
+  aiPrimaryProvider: parsed.data.AI_PRIMARY_PROVIDER,
   aiGlobalDailyQuota: parsed.data.AI_GLOBAL_DAILY_QUOTA,
   aiGlobalRpmQuota: parsed.data.AI_GLOBAL_RPM_QUOTA,
   aiActorDailyQuota: parsed.data.AI_ACTOR_DAILY_QUOTA,
   aiActorRpmQuota: parsed.data.AI_ACTOR_RPM_QUOTA,
   aiCacheTtlSeconds: parsed.data.AI_CACHE_TTL_SECONDS,
+  openMeteoEnabled: parsed.data.OPEN_METEO_ENABLED.trim().toLowerCase() !== "false",
+  routingOsrmEnabled: parsed.data.ROUTING_OSRM_ENABLED.trim().toLowerCase() !== "false",
   isProduction: parsed.data.NODE_ENV === "production",
 } as const;

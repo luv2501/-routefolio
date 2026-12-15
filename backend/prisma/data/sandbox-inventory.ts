@@ -1,4 +1,9 @@
 import type { DestinationSeed } from "./catalog-loader.js";
+import {
+  DESTINATION_TRANSPORT_PROFILES,
+  ORIGIN_HUB_PROFILES,
+  type DestinationTransportProfile,
+} from "./transport-registry.js";
 
 export interface SandboxHotelSeed {
   destinationSlug: string;
@@ -15,6 +20,12 @@ export interface SandboxTransportSeed {
   destinationSlug: string;
   code: string;
   originCity: string;
+  originCode: string;
+  originTerminal: string;
+  arrivalCity: string;
+  arrivalCode: string;
+  arrivalTerminal: string;
+  onwardTransferNote: string | null;
   mode: "FLIGHT" | "TRAIN" | "BUS";
   carrierName: string;
   departureTime: string;
@@ -22,28 +33,6 @@ export interface SandboxTransportSeed {
   pricePerPersonPaise: number;
   isSandbox: true;
 }
-
-const HUB_COORDS: Record<string, { lat: number; lng: number }> = {
-  Delhi: { lat: 28.6139, lng: 77.209 },
-  Mumbai: { lat: 19.076, lng: 72.8777 },
-  Bengaluru: { lat: 12.9716, lng: 77.5946 },
-  Chennai: { lat: 13.0827, lng: 80.2707 },
-  Kolkata: { lat: 22.5726, lng: 88.3639 },
-  Hyderabad: { lat: 17.385, lng: 78.4867 },
-  Guwahati: { lat: 26.1445, lng: 91.7362 },
-  Kochi: { lat: 9.9312, lng: 76.2673 },
-  Ahmedabad: { lat: 23.0225, lng: 72.5714 },
-  Jaipur: { lat: 26.9124, lng: 75.7873 },
-  Chandigarh: { lat: 30.7333, lng: 76.7794 },
-  Bhopal: { lat: 23.2599, lng: 77.4126 },
-  Bhubaneswar: { lat: 20.2961, lng: 85.8245 },
-  Patna: { lat: 25.5941, lng: 85.1376 },
-  Lucknow: { lat: 26.8467, lng: 80.9462 },
-  Varanasi: { lat: 25.3176, lng: 82.9739 },
-  Srinagar: { lat: 34.0837, lng: 74.7973 },
-  Leh: { lat: 34.1526, lng: 77.5771 },
-  Ranchi: { lat: 23.3441, lng: 85.3096 },
-};
 
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const toRad = (deg: number) => (deg * Math.PI) / 180;
@@ -66,42 +55,59 @@ function hotelArchetypeNames(dest: DestinationSeed): {
   BALANCED: string;
   COMFORT: string;
 } {
+  const isHimalayan = dest.region === "NORTH" || dest.region === "NORTHEAST";
+  const isSouthernHills = dest.region === "SOUTH" || dest.region === "WEST";
+
   switch (dest.category) {
     case "MOUNTAINS":
+      if (isHimalayan) {
+        return {
+          BUDGET: `Himalayan Pine Lodge — ${dest.name}`,
+          BALANCED: `Alpine Crest Hotel — ${dest.name}`,
+          COMFORT: `Himalayan Timber Retreat — ${dest.name}`,
+        };
+      }
+      if (isSouthernHills) {
+        return {
+          BUDGET: `Mist Valley Hostel — ${dest.name}`,
+          BALANCED: `Highland Ridge Hotel — ${dest.name}`,
+          COMFORT: `Plantation Estate Retreat — ${dest.name}`,
+        };
+      }
       return {
-        BUDGET: `Pineview Backpacker Lodge — ${dest.name} (Sandbox)`,
-        BALANCED: `Deccan Mist Ridge Hotel — ${dest.name} (Sandbox)`,
-        COMFORT: `Himalayan Timber Retreat — ${dest.name} (Sandbox)`,
+        BUDGET: `Pineview Backpacker Lodge — ${dest.name}`,
+        BALANCED: `Valley Ridge Hotel — ${dest.name}`,
+        COMFORT: `Hilltop Timber Retreat — ${dest.name}`,
       };
     case "BEACHES":
       return {
-        BUDGET: `Shoreside Coastal Stay — ${dest.name} (Sandbox)`,
-        BALANCED: `Palm Breeze Boutique Villas — ${dest.name} (Sandbox)`,
-        COMFORT: `Bayfront Horizon Resort — ${dest.name} (Sandbox)`,
+        BUDGET: `Shoreside Coastal Stay — ${dest.name}`,
+        BALANCED: `Palm Breeze Boutique Villas — ${dest.name}`,
+        COMFORT: `Seaview Horizon Resort — ${dest.name}`,
       };
     case "HERITAGE":
       return {
-        BUDGET: `Old Quarter Guesthouse — ${dest.name} (Sandbox)`,
-        BALANCED: `Courtyard Heritage Inn — ${dest.name} (Sandbox)`,
-        COMFORT: `Grand Stone Manor — ${dest.name} (Sandbox)`,
+        BUDGET: `Old Quarter Guesthouse — ${dest.name}`,
+        BALANCED: `Courtyard Heritage Inn — ${dest.name}`,
+        COMFORT: `Grand Stone Manor — ${dest.name}`,
       };
     case "NATURE":
       return {
-        BUDGET: `Trailhead Eco Hostel — ${dest.name} (Sandbox)`,
-        BALANCED: `Canopy Meadow Cabins — ${dest.name} (Sandbox)`,
-        COMFORT: `Reserve Edge Sanctuary Lodge — ${dest.name} (Sandbox)`,
+        BUDGET: `Trailhead Eco Hostel — ${dest.name}`,
+        BALANCED: `Canopy Meadow Cabins — ${dest.name}`,
+        COMFORT: `Reserve Edge Sanctuary Lodge — ${dest.name}`,
       };
     case "SPIRITUAL":
       return {
-        BUDGET: `Ghatside Pilgrim Inn — ${dest.name} (Sandbox)`,
-        BALANCED: `Serene Courtyard Stay — ${dest.name} (Sandbox)`,
-        COMFORT: `Riverbank Heritage Suites — ${dest.name} (Sandbox)`,
+        BUDGET: `Pilgrim Courtyard Inn — ${dest.name}`,
+        BALANCED: `Serene Heritage Stay — ${dest.name}`,
+        COMFORT: `Sanctuary Garden Suites — ${dest.name}`,
       };
     case "METRO":
       return {
-        BUDGET: `Central Transit Pods — ${dest.name} (Sandbox)`,
-        BALANCED: `Botanical Avenue Hotel — ${dest.name} (Sandbox)`,
-        COMFORT: `City Skyline Residency — ${dest.name} (Sandbox)`,
+        BUDGET: `Central Transit Pods — ${dest.name}`,
+        BALANCED: `Botanical Avenue Hotel — ${dest.name}`,
+        COMFORT: `City Skyline Residency — ${dest.name}`,
       };
   }
 }
@@ -112,7 +118,6 @@ export function buildSandboxHotelsForDestination(
   const names = hotelArchetypeNames(dest);
   const baseNights = Math.max(2, dest.idealNightsMin);
 
-  // Allocate ~58% of stay+travel budget estimate to stay across idealNightsMin
   const budgetNightPaise = roundTo50RupeesInPaise(
     (dest.budgetLowPaise * 0.55) / baseNights
   );
@@ -129,7 +134,7 @@ export function buildSandboxHotelsForDestination(
       code: `htl-${dest.slug}-budget`,
       name: names.BUDGET,
       tier: "BUDGET",
-      locality: `${dest.name} Town Centre (Simulated)`,
+      locality: `${dest.name} Town Centre`,
       pricePerNightPaise: budgetNightPaise,
       amenities: ["Wi-Fi", "Fan / Heater", "24h Desk"],
       isSandbox: true,
@@ -139,7 +144,7 @@ export function buildSandboxHotelsForDestination(
       code: `htl-${dest.slug}-balanced`,
       name: names.BALANCED,
       tier: "BALANCED",
-      locality: `${dest.name} Scenic Quarter (Simulated)`,
+      locality: `${dest.name} Scenic Quarter`,
       pricePerNightPaise: balancedNightPaise,
       amenities: ["Wi-Fi", "Breakfast Option", "AC / Climate Control", "Parking"],
       isSandbox: true,
@@ -149,7 +154,7 @@ export function buildSandboxHotelsForDestination(
       code: `htl-${dest.slug}-comfort`,
       name: names.COMFORT,
       tier: "COMFORT",
-      locality: `${dest.name} Panorama Zone (Simulated)`,
+      locality: `${dest.name} Panorama Zone`,
       pricePerNightPaise: comfortNightPaise,
       amenities: [
         "Wi-Fi",
@@ -162,119 +167,268 @@ export function buildSandboxHotelsForDestination(
   ];
 }
 
-function selectOriginHubs(dest: DestinationSeed): string[] {
-  const hubs: string[] = [];
-  if (HUB_COORDS[dest.nearestHubCity]) {
-    hubs.push(dest.nearestHubCity);
-  }
-  const nationalConnectors =
-    dest.region === "SOUTH"
-      ? ["Bengaluru", "Chennai", "Mumbai"]
-      : dest.region === "EAST" || dest.region === "NORTHEAST"
-        ? ["Kolkata", "Delhi"]
-        : dest.region === "WEST"
-          ? ["Mumbai", "Delhi", "Ahmedabad"]
-          : dest.region === "ISLANDS"
-            ? ["Chennai", "Kolkata", "Kochi"]
-            : ["Delhi", "Mumbai"];
+const GATEWAY_COORDS: Record<string, { lat: number; lng: number }> = {
+  Jammu: { lat: 32.7064, lng: 74.8806 },
+  Siliguri: { lat: 26.6836, lng: 88.4437 },
+  "Siliguri (Bagdogra)": { lat: 26.6812, lng: 88.3286 },
+  Dehradun: { lat: 30.1897, lng: 78.1803 },
+  Pantnagar: { lat: 29.0334, lng: 79.4737 },
+  Kathgodam: { lat: 29.2636, lng: 79.5469 },
+  Ramnagar: { lat: 29.3948, lng: 79.1265 },
+  Kalka: { lat: 30.8371, lng: 76.9396 },
+  Pathankot: { lat: 32.2654, lng: 75.6526 },
+  Gaya: { lat: 24.7443, lng: 84.9512 },
+  Raipur: { lat: 21.1804, lng: 81.7388 },
+  Jagdalpur: { lat: 19.0715, lng: 82.0434 },
+  Jabalpur: { lat: 23.1778, lng: 80.052 },
+  Indore: { lat: 22.7218, lng: 75.8011 },
+  Gwalior: { lat: 26.2933, lng: 78.2278 },
+  Jhansi: { lat: 25.4484, lng: 78.5685 },
+  "Aluva / Ernakulam": { lat: 10.1076, lng: 76.3516 },
+  Kozhikode: { lat: 11.1368, lng: 75.9553 },
+  Madurai: { lat: 9.8345, lng: 78.0934 },
+  Thiruvananthapuram: { lat: 8.4821, lng: 76.9201 },
+  Coimbatore: { lat: 11.03, lng: 77.0434 },
+  Mettupalayam: { lat: 11.2994, lng: 76.9347 },
+  "Kodai Road": { lat: 10.172, lng: 77.893 },
+  Mangaluru: { lat: 12.9613, lng: 74.8901 },
+  Hubballi: { lat: 15.3617, lng: 75.0849 },
+  Hosapete: { lat: 15.2689, lng: 76.3909 },
+  Pune: { lat: 18.5821, lng: 73.9197 },
+  "Chhatrapati Sambhajinagar": { lat: 19.8627, lng: 75.3981 },
+  "Dabolim (Goa)": { lat: 15.3808, lng: 73.8314 },
+  "Dabolim (South Goa)": { lat: 15.3808, lng: 73.8314 },
+  "Goa (Mopa / Dabolim)": { lat: 15.7364, lng: 73.8636 },
+  "Madgaon (Margao)": { lat: 15.2698, lng: 73.9693 },
+  Bhuj: { lat: 23.2878, lng: 69.6702 },
+  Jamnagar: { lat: 22.4655, lng: 70.0126 },
+  Rajkot: { lat: 22.3092, lng: 70.7795 },
+  Vadodara: { lat: 22.3362, lng: 73.2263 },
+  "Sawai Madhopur": { lat: 26.0211, lng: 76.3519 },
+  "Abu Road": { lat: 24.477, lng: 72.782 },
+  "Kishangarh (Ajmer)": { lat: 26.5906, lng: 74.8125 },
+  Jorhat: { lat: 26.7315, lng: 94.1755 },
+  Dimapur: { lat: 25.8839, lng: 93.7711 },
+  Imphal: { lat: 24.76, lng: 93.8967 },
+  "Itanagar (Hollongi)": { lat: 26.9708, lng: 93.7775 },
+  "Sri Vijaya Puram (Port Blair)": { lat: 11.6412, lng: 92.7297 },
+};
 
-  for (const h of nationalConnectors) {
-    if (!hubs.includes(h)) hubs.push(h);
-    if (hubs.length >= 3) break;
+function resolveGatewayCoords(
+  gatewayCity: string,
+  dest: DestinationSeed
+): { lat: number; lng: number } {
+  if (ORIGIN_HUB_PROFILES[gatewayCity]) {
+    return {
+      lat: ORIGIN_HUB_PROFILES[gatewayCity]!.lat,
+      lng: ORIGIN_HUB_PROFILES[gatewayCity]!.lng,
+    };
   }
-  return hubs;
+  if (GATEWAY_COORDS[gatewayCity]) {
+    return GATEWAY_COORDS[gatewayCity]!;
+  }
+  return { lat: dest.lat, lng: dest.lng };
+}
+
+function resolveBusDurationMins(
+  straightKm: number,
+  terrain: DestinationTransportProfile["terrain"]
+): number {
+  // Real Indian road winding factor vs straight-line distance
+  const windingFactor =
+    terrain === "HIMALAYAN"
+      ? 2.1
+      : terrain === "GHATS"
+        ? 1.55
+        : 1.22;
+  const roadKm = straightKm * windingFactor;
+  const speedKmH =
+    terrain === "HIMALAYAN"
+      ? 31
+      : terrain === "GHATS"
+        ? 38
+        : 50;
+  return Math.max(95, Math.round((roadKm / speedKmH) * 60 + 20));
+}
+
+function resolveTrainDurationMins(
+  straightKm: number,
+  terrain: DestinationTransportProfile["terrain"]
+): number {
+  const trackKm = straightKm * 1.18;
+  const speedKmH =
+    terrain === "HIMALAYAN"
+      ? 52
+      : terrain === "GHATS"
+        ? 56
+        : 64;
+  return Math.max(105, Math.round((trackKm / speedKmH) * 60 + 15));
+}
+
+function selectRailOrigins(
+  dest: DestinationSeed,
+  profile: DestinationTransportProfile
+): string[] {
+  const rail = profile.railGateway;
+  if (!rail) return [];
+
+  const candidates: string[] = [];
+  const regionalDefaults =
+    dest.region === "SOUTH"
+      ? ["Bengaluru", "Chennai", "Hyderabad", "Kochi", "Mumbai"]
+      : dest.region === "EAST"
+        ? ["Kolkata", "Patna", "Bhubaneswar", "Delhi"]
+        : dest.region === "NORTHEAST"
+          ? ["Guwahati", "Kolkata", "Delhi"]
+          : dest.region === "WEST"
+            ? ["Mumbai", "Ahmedabad", "Jaipur", "Delhi"]
+            : dest.region === "CENTRAL"
+              ? ["Delhi", "Bhopal", "Mumbai", "Hyderabad"]
+              : ["Delhi", "Chandigarh", "Jaipur", "Lucknow"];
+
+  if (ORIGIN_HUB_PROFILES[dest.nearestHubCity]?.rail) {
+    candidates.push(dest.nearestHubCity);
+  }
+  for (const hub of regionalDefaults) {
+    if (!candidates.includes(hub) && ORIGIN_HUB_PROFILES[hub]?.rail) {
+      candidates.push(hub);
+    }
+    if (candidates.length >= 3) break;
+  }
+
+  return candidates.filter((originCity) => {
+    const hub = ORIGIN_HUB_PROFILES[originCity];
+    if (!hub || !hub.rail) return false;
+    if (hub.rail.code === rail.code) return false;
+    if (originCity.toLowerCase() === rail.city.toLowerCase()) return false;
+    if (rail.excludeOrigins?.includes(originCity)) return false;
+
+    const distanceKm = haversineKm(hub.lat, hub.lng, dest.lat, dest.lng);
+    return distanceKm >= 55 && distanceKm <= 2200;
+  });
 }
 
 export function buildSandboxTransportsForDestination(
   dest: DestinationSeed
 ): SandboxTransportSeed[] {
+  const profile = DESTINATION_TRANSPORT_PROFILES[dest.slug];
+  if (!profile) {
+    throw new Error(
+      `Missing verified transport profile in transport-registry.ts for '${dest.slug}'.`
+    );
+  }
+
   const routes: SandboxTransportSeed[] = [];
-  const originHubs = selectOriginHubs(dest);
-  const isIsland = dest.region === "ISLANDS";
+  const isIsland = dest.region === "ISLANDS" || profile.terrain === "ISLAND";
 
-  for (const originCity of originHubs) {
-    const hub = HUB_COORDS[originCity];
-    if (!hub) continue;
-    const distanceKm = haversineKm(hub.lat, hub.lng, dest.lat, dest.lng);
-    if (distanceKm < 35) {
-      // Origin hub is the destination itself; skip zero-distance intercity legs
-      continue;
-    }
+  // 1. Geographically verified FLIGHTS (only supported domestic airport pairs)
+  if (profile.flightGateway) {
+    const fg = profile.flightGateway;
+    for (const originCity of fg.supportedOrigins) {
+      const originHub = ORIGIN_HUB_PROFILES[originCity];
+      if (!originHub?.airport) continue;
+      if (originHub.airport.iata === fg.iata) continue;
+      if (originCity.toLowerCase() === fg.city.toLowerCase()) continue;
 
-    const originSlug = originCity.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-
-    // 1. Flight route for islands or longer corridors (> 260 km)
-    if (isIsland || distanceKm >= 260) {
-      const flightMins = Math.max(65, Math.round((distanceKm / 710) * 60 + 40));
+      const arrivalCoords = resolveGatewayCoords(fg.city, dest);
+      const distanceKm = Math.max(
+        180,
+        haversineKm(originHub.lat, originHub.lng, arrivalCoords.lat, arrivalCoords.lng)
+      );
+      const flightMins = Math.max(55, Math.round((distanceKm / 710) * 60 + 35));
       const baseAirPaise = isIsland
         ? roundTo50RupeesInPaise(550000 + distanceKm * 320)
         : roundTo50RupeesInPaise(280000 + distanceKm * 280);
+      const originSlug = originCity.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
       routes.push({
         destinationSlug: dest.slug,
         code: `trn-${dest.slug}-${originSlug}-flight`,
         originCity,
+        originCode: originHub.airport.iata,
+        originTerminal: originHub.airport.name,
+        arrivalCity: fg.city,
+        arrivalCode: fg.iata,
+        arrivalTerminal: fg.airportName,
+        onwardTransferNote: fg.onwardNote,
         mode: "FLIGHT",
-        carrierName: "IndiAir Regional (Sandbox)",
+        carrierName: "IndiAir Regional",
         departureTime: isIsland ? "07:15" : "08:30",
         durationMins: flightMins,
         pricePerPersonPaise: baseAirPaise,
         isSandbox: true,
       });
     }
+  }
 
-    // 2. Train route for mainland destinations within practical rail corridor
-    if (!isIsland && distanceKm <= 2200) {
-      const trainMins = Math.max(90, Math.round((distanceKm / 56) * 60 + 25));
-      const trainPaise = roundTo50RupeesInPaise(45000 + distanceKm * 125);
+  // 2. Geographically verified TRAINS (real station codes + gateway transfer notes)
+  if (profile.railGateway && !isIsland) {
+    const rg = profile.railGateway;
+    const railOrigins = selectRailOrigins(dest, profile);
+    for (const originCity of railOrigins) {
+      const originHub = ORIGIN_HUB_PROFILES[originCity]!;
+      const arrivalCoords = resolveGatewayCoords(rg.city, dest);
+      const distanceKm = Math.max(
+        60,
+        haversineKm(originHub.lat, originHub.lng, arrivalCoords.lat, arrivalCoords.lng)
+      );
+      const originSlug = originCity.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
       routes.push({
         destinationSlug: dest.slug,
         code: `trn-${dest.slug}-${originSlug}-train`,
         originCity,
+        originCode: originHub.rail!.code,
+        originTerminal: originHub.rail!.stationName,
+        arrivalCity: rg.city,
+        arrivalCode: rg.code,
+        arrivalTerminal: rg.stationName,
+        onwardTransferNote: rg.onwardNote,
         mode: "TRAIN",
-        carrierName: "RailConnect Express (Sandbox)",
+        carrierName: "RailConnect Express",
         departureTime: "06:40",
-        durationMins: trainMins,
-        pricePerPersonPaise: trainPaise,
-        isSandbox: true,
-      });
-    }
-
-    // 3. Bus route for mainland road corridors <= 700 km
-    if (!isIsland && distanceKm <= 700) {
-      const busMins = Math.max(90, Math.round((distanceKm / 40) * 60 + 30));
-      const busPaise = roundTo50RupeesInPaise(40000 + distanceKm * 185);
-      routes.push({
-        destinationSlug: dest.slug,
-        code: `trn-${dest.slug}-${originSlug}-bus`,
-        originCity,
-        mode: "BUS",
-        carrierName: "DeccanHighway Volvo (Sandbox)",
-        departureTime: "21:30",
-        durationMins: busMins,
-        pricePerPersonPaise: busPaise,
+        durationMins: resolveTrainDurationMins(distanceKm, profile.terrain),
+        pricePerPersonPaise: roundTo50RupeesInPaise(45000 + distanceKm * 125),
         isSandbox: true,
       });
     }
   }
 
-  // Guarantee at least one regional connector route even for major hub cities themselves
-  if (routes.length === 0) {
-    const fallbackOrigin =
-      dest.name === "Delhi" || dest.name === "New Delhi" ? "Jaipur" : "Delhi";
-    const hub = HUB_COORDS[fallbackOrigin]!;
-    const distanceKm = Math.max(180, haversineKm(hub.lat, hub.lng, dest.lat, dest.lng));
-    const originSlug = fallbackOrigin.toLowerCase();
-    routes.push({
-      destinationSlug: dest.slug,
-      code: `trn-${dest.slug}-${originSlug}-train`,
-      originCity: fallbackOrigin,
-      mode: "TRAIN",
-      carrierName: "RailConnect Express (Sandbox)",
-      departureTime: "07:00",
-      durationMins: Math.round((distanceKm / 58) * 60 + 20),
-      pricePerPersonPaise: roundTo50RupeesInPaise(45000 + distanceKm * 125),
-      isSandbox: true,
-    });
+  // 3. Geographically verified BUSES (mainland only, <= 720 km highway/mountain distance)
+  if (!isIsland) {
+    for (const originCity of profile.busOriginCities) {
+      const originHub = ORIGIN_HUB_PROFILES[originCity];
+      if (!originHub) continue;
+      if (originCity.toLowerCase() === dest.name.toLowerCase()) continue;
+
+      const distanceKm = haversineKm(originHub.lat, originHub.lng, dest.lat, dest.lng);
+      if (distanceKm < 30 || distanceKm > 720) continue;
+
+      const originSlug = originCity.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const busMins = resolveBusDurationMins(distanceKm, profile.terrain);
+      const busPaise = roundTo50RupeesInPaise(40000 + distanceKm * 185);
+
+      routes.push({
+        destinationSlug: dest.slug,
+        code: `trn-${dest.slug}-${originSlug}-bus`,
+        originCity,
+        originCode: "BUS",
+        originTerminal: originHub.busStand,
+        arrivalCity: dest.name,
+        arrivalCode: "BUS",
+        arrivalTerminal: profile.arrivalBusTerminal,
+        onwardTransferNote: null,
+        mode: "BUS",
+        carrierName:
+          profile.terrain === "HIMALAYAN"
+            ? "MountainLine Coach"
+            : "DeccanHighway Volvo",
+        departureTime: distanceKm > 280 ? "21:30" : "07:30",
+        durationMins: busMins,
+        pricePerPersonPaise: busPaise,
+        isSandbox: true,
+      });
+    }
   }
 
   return routes;

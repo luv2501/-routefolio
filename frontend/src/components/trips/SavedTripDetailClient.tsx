@@ -18,6 +18,20 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { DestinationPhoto } from "@/components/destinations/DestinationPhoto";
+import { WeatherSummaryCard } from "@/components/destinations/WeatherSummaryCard";
+import {
+  LazyRoutefolioMap,
+  type MapPinItem,
+} from "@/components/maps/LazyRoutefolioMap";
+import {
+  useRoadRouteOverlay,
+  type RoadWaypointInput,
+} from "@/components/maps/useRoadRouteOverlay";
+import {
+  buildGoogleMapsDirectionsUrl,
+  buildGoogleMapsPlaceUrl,
+  isValidIndiaCoord,
+} from "@/lib/maps";
 import { AiStatusBanner } from "@/components/planner/AiStatusBanner";
 import { BudgetBreakdownCard } from "@/components/planner/BudgetBreakdownCard";
 import { type CopilotChatEntry, CopilotPanel } from "@/components/planner/CopilotPanel";
@@ -41,6 +55,7 @@ import {
   Skeleton,
   buttonClasses,
 } from "@/components/ui";
+import { formatDurationCompact } from "@/lib/destinations-api";
 import { formatNaturalDate, formatNaturalDateRange } from "@/lib/planner-dates";
 import {
   type SavedTripDay,
@@ -78,6 +93,7 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
   const [travelersInput, setTravelersInput] = React.useState(2);
   const [days, setDays] = React.useState<SavedTripDay[]>([]);
   const [selectedDayNum, setSelectedDayNum] = React.useState(1);
+  const [selectedStopIndex, setSelectedStopIndex] = React.useState<number | null>(null);
   const [spotToAddSlug, setSpotToAddSlug] = React.useState("");
   const [hasUnsavedEdits, setHasUnsavedEdits] = React.useState(false);
 
@@ -97,6 +113,26 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
   const [copilotError, setCopilotError] = React.useState<string | null>(null);
   const [copilotMessages, setCopilotMessages] = React.useState<CopilotChatEntry[]>([]);
   const [mobileTab, setMobileTab] = React.useState<MobileTab>("plan");
+
+  const activeSavedDay =
+    days.find((d) => d.dayNumber === selectedDayNum) ?? days[0] ?? null;
+
+  const savedDayRoadWaypoints = React.useMemo<RoadWaypointInput[]>(() => {
+    if (!activeSavedDay) return [];
+    return activeSavedDay.stops
+      .filter((stop) => isValidIndiaCoord(stop.lat, stop.lng))
+      .map((stop) => ({
+        lat: stop.lat as number,
+        lng: stop.lng as number,
+        label: stop.title,
+      }));
+  }, [activeSavedDay]);
+
+  const savedDayRoadRoute = useRoadRouteOverlay({
+    destinationSlug: trip?.destination.slug,
+    waypoints: savedDayRoadWaypoints,
+    enabled: Boolean(trip && savedDayRoadWaypoints.length >= 2),
+  });
 
   React.useEffect(() => {
     let active = true;
@@ -150,6 +186,7 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
         };
       })
     );
+    setSelectedStopIndex(null);
     setHasUnsavedEdits(true);
     setSaveFeedback(null);
   }
@@ -164,42 +201,56 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
         return { ...day, stops: nextStops };
       })
     );
+    setSelectedStopIndex(null);
     setHasUnsavedEdits(true);
     setSaveFeedback(null);
   }
 
-  function handleAddSpotToDay(dayNumber: number) {
-    if (!trip) return;
-    const spot = trip.curatedSpots.find((s) => s.slug === spotToAddSlug);
-    if (!spot) return;
-
-    setDays((prev) =>
-      prev.map((day) => {
-        if (day.dayNumber !== dayNumber) return day;
-        const used = new Set(day.stops.map((s) => s.timeSlot));
-        const timeSlot = !used.has("Afternoon")
-          ? "Afternoon"
-          : !used.has("Evening")
-            ? "Evening"
-            : "Morning";
-        return {
-          ...day,
-          stops: [
-            ...day.stops,
-            {
-              id: `local-${Date.now()}`,
-              sortOrder: day.stops.length + 1,
-              timeSlot,
-              title: spot.name,
-              notes: spot.description,
-              lat: spot.lat,
-              lng: spot.lng,
-              isAiGenerated: false,
-            },
-          ],
-        };
-      })
+  function isSavedSpotScheduled(daysList: SavedTripDay[], spotName: string): boolean {
+    const clean = spotName.trim().toLowerCase();
+    return daysList.some((day) =>
+      day.stops.some((stop) => stop.title.trim().toLowerCase() === clean)
     );
+  }
+
+  function handleAddSpotToDay(dayNumber: number, targetSlug?: string) {
+    if (!trip) return;
+    const slugToUse = targetSlug ?? spotToAddSlug;
+    const spot = trip.curatedSpots.find((s) => s.slug === slugToUse);
+    if (!spot) return;
+    if (isSavedSpotScheduled(days, spot.name)) return;
+
+    const updated = days.map((day) => {
+      if (day.dayNumber !== dayNumber) return day;
+      const used = new Set(day.stops.map((s) => s.timeSlot));
+      const timeSlot: "Morning" | "Afternoon" | "Evening" = !used.has("Afternoon")
+        ? "Afternoon"
+        : !used.has("Evening")
+          ? "Evening"
+          : "Morning";
+      return {
+        ...day,
+        stops: [
+          ...day.stops,
+          {
+            id: `local-${Date.now()}`,
+            sortOrder: day.stops.length + 1,
+            timeSlot,
+            title: spot.name,
+            notes: spot.description,
+            lat: spot.lat,
+            lng: spot.lng,
+            isAiGenerated: false,
+          },
+        ],
+      };
+    });
+    setDays(updated);
+    setSelectedStopIndex(null);
+    const nextUnscheduled = trip.curatedSpots.find(
+      (s) => !isSavedSpotScheduled(updated, s.name)
+    );
+    if (nextUnscheduled) setSpotToAddSlug(nextUnscheduled.slug);
     setHasUnsavedEdits(true);
     setSaveFeedback(null);
   }
@@ -251,16 +302,30 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
 
     try {
       const patch = await suggestTripAiPatchBff(trip.id, { instruction });
-      setTrip((prev) => (prev ? { ...prev, pendingAiPatch: patch } : prev));
-      setCopilotMessages((prev) => [
-        ...prev,
-        {
-          id: `a-${Date.now()}`,
-          role: "assistant",
-          text: `${patch.summary} Review the proposed updates below and choose "Apply suggestion" to update your saved plan.`,
-          aiMeta: patch.aiMeta,
-        },
-      ]);
+      if (patch.hasChanges === false) {
+        setTrip((prev) => (prev ? { ...prev, pendingAiPatch: null } : prev));
+        setCopilotMessages((prev) => [
+          ...prev,
+          {
+            id: `a-${Date.now()}`,
+            role: "assistant",
+            text: patch.changeNotes[0]
+              ? `${patch.summary} ${patch.changeNotes[0]}`
+              : patch.summary,
+          },
+        ]);
+      } else {
+        setTrip((prev) => (prev ? { ...prev, pendingAiPatch: patch } : prev));
+        setCopilotMessages((prev) => [
+          ...prev,
+          {
+            id: `a-${Date.now()}`,
+            role: "assistant",
+            text: patch.summary,
+            aiMeta: patch.aiMeta,
+          },
+        ]);
+      }
     } catch (err) {
       setCopilotError(
         err instanceof Error ? err.message : "Could not prepare suggestion."
@@ -278,6 +343,7 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
       const updated = await applyTripAiPatchBff(trip.id, approve);
       setTrip(updated);
       setDays(updated.days);
+      setSelectedStopIndex(null);
       setHasUnsavedEdits(false);
       setSaveFeedback(
         approve
@@ -620,7 +686,10 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
                     type="button"
                     role="tab"
                     aria-selected={currentDay?.dayNumber === day.dayNumber}
-                    onClick={() => setSelectedDayNum(day.dayNumber)}
+                    onClick={() => {
+                      setSelectedDayNum(day.dayNumber);
+                      setSelectedStopIndex(null);
+                    }}
                     className={cn(
                       "rf-focus rounded-md border px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors cursor-pointer",
                       currentDay?.dayNumber === day.dayNumber
@@ -648,41 +717,164 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
                 <DayTimelineList
                   dayNumber={currentDay.dayNumber}
                   stops={currentDay.stops}
+                  selectedStopIndex={selectedStopIndex}
+                  onSelectStop={(idx) => setSelectedStopIndex(idx)}
                   onMoveStop={handleMoveStop}
                   onRemoveStop={handleRemoveStop}
                 />
 
+                {(() => {
+                  const dayPins: MapPinItem[] = [];
+                  currentDay.stops.forEach((stop, idx) => {
+                    const stopLat = stop.lat;
+                    const stopLng = stop.lng;
+                    if (
+                      !isValidIndiaCoord(stopLat, stopLng) ||
+                      typeof stopLng !== "number"
+                    ) {
+                      return;
+                    }
+                    dayPins.push({
+                      id: `saved-day-${currentDay.dayNumber}-stop-${idx}`,
+                      lat: stopLat,
+                      lng: stopLng,
+                      label: stop.title,
+                      sublabel: `${stop.timeSlot} · Stop ${idx + 1}`,
+                      kind: "sequence",
+                      sequenceNumber: idx + 1,
+                      googleMapsUrl: buildGoogleMapsPlaceUrl({
+                        lat: stopLat,
+                        lng: stopLng,
+                        query: stop.title,
+                      }),
+                    });
+                  });
+                  if (dayPins.length === 0) return null;
+                  const directionsUrl = buildGoogleMapsDirectionsUrl(dayPins);
+                  return (
+                    <div className="pt-2">
+                      <LazyRoutefolioMap
+                        title={`Day ${currentDay.dayNumber} in ${trip.destination.name}`}
+                        pins={dayPins}
+                        selectedPinId={
+                          selectedStopIndex !== null
+                            ? `saved-day-${currentDay.dayNumber}-stop-${selectedStopIndex}`
+                            : null
+                        }
+                        onSelectPin={(pinId) => {
+                          const parsed = Number(pinId.split("-stop-")[1]);
+                          if (Number.isInteger(parsed)) {
+                            setSelectedStopIndex(parsed);
+                          }
+                        }}
+                        showSequencePolyline
+                        roadRoute={savedDayRoadRoute}
+                        sequenceDisclaimer="Illustrative visit sequence only — pin order matches Day stops, not actual road routes, distances, or live traffic."
+                        heightClassName="h-64 sm:h-72"
+                        headerAction={
+                          directionsUrl ? (
+                            <a
+                              href={directionsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={buttonClasses({ variant: "outline", size: "sm" })}
+                            >
+                              <span>Directions in Google Maps</span>
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          ) : null
+                        }
+                      />
+                    </div>
+                  );
+                })()}
+
                 {trip.curatedSpots.length > 0 ? (
-                  <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
-                    <select
-                      aria-label="Add highlighted place to current day"
-                      value={spotToAddSlug}
-                      onChange={(e) => setSpotToAddSlug(e.target.value)}
-                      className="h-9 flex-1 min-w-44 rounded-md border border-border-subtle bg-surface px-2.5 text-xs text-ink"
-                    >
-                      {trip.curatedSpots.map((spot) => (
-                        <option key={spot.slug} value={spot.slug}>
-                          {spot.name} ({spot.category} · {spot.defaultDurationMins} mins)
-                        </option>
-                      ))}
-                    </select>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleAddSpotToDay(currentDay.dayNumber)}
-                    >
-                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Add spot to Day {currentDay.dayNumber}</span>
-                    </Button>
-                  </div>
+                  (() => {
+                    const unscheduled = trip.curatedSpots.filter(
+                      (s) => !isSavedSpotScheduled(days, s.name)
+                    );
+                    const effectiveSlug =
+                      unscheduled.some((s) => s.slug === spotToAddSlug)
+                        ? spotToAddSlug
+                        : (unscheduled[0]?.slug ?? spotToAddSlug);
+                    return (
+                      <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
+                        <select
+                          aria-label="Add recommended stop to current day"
+                          value={effectiveSlug}
+                          onChange={(e) => setSpotToAddSlug(e.target.value)}
+                          disabled={unscheduled.length === 0}
+                          className="h-9 flex-1 min-w-44 rounded-md border border-border-subtle bg-surface px-2.5 text-xs text-ink disabled:opacity-60"
+                        >
+                          {trip.curatedSpots.map((spot) => {
+                            const scheduled = isSavedSpotScheduled(days, spot.name);
+                            return (
+                              <option
+                                key={spot.slug}
+                                value={spot.slug}
+                                disabled={scheduled}
+                              >
+                                {spot.name} ({spot.category} ·{" "}
+                                {formatDurationCompact(spot.defaultDurationMins)}
+                                {scheduled ? " · Already in trip" : ""})
+                              </option>
+                            );
+                          })}
+                        </select>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          disabled={unscheduled.length === 0}
+                          onClick={() =>
+                            handleAddSpotToDay(currentDay.dayNumber, effectiveSlug)
+                          }
+                        >
+                          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>
+                            {unscheduled.length === 0
+                              ? "All stops included"
+                              : `Add stop to Day ${currentDay.dayNumber}`}
+                          </span>
+                        </Button>
+                      </div>
+                    );
+                  })()
                 ) : null}
               </CardContent>
             ) : null}
           </Card>
 
           <div className={cn(mobileTab !== "budget" && "hidden lg:block")}>
-            <BudgetBreakdownCard estimate={trip.budgetBreakdown} />
+            <BudgetBreakdownCard
+              estimate={trip.budgetBreakdown}
+              discoverHref={`/discover?destination=${encodeURIComponent(
+                trip.destination.slug
+              )}&origin=${encodeURIComponent(originInput)}&start=${encodeURIComponent(
+                trip.startDate.slice(0, 10)
+              )}&end=${encodeURIComponent(
+                trip.endDate.slice(0, 10)
+              )}&travelers=${travelersInput}&tripId=${encodeURIComponent(trip.id)}${
+                trip.selectedHotelId
+                  ? `&hotelId=${encodeURIComponent(trip.selectedHotelId)}`
+                  : ""
+              }${
+                trip.selectedTransportId
+                  ? `&transportId=${encodeURIComponent(trip.selectedTransportId)}`
+                  : ""
+              }`}
+            />
+          </div>
+
+          <div className={cn(mobileTab !== "budget" && "hidden lg:block")}>
+            <WeatherSummaryCard
+              slug={trip.destination.slug}
+              destinationName={trip.destination.name}
+              startDate={trip.startDate.slice(0, 10)}
+              endDate={trip.endDate.slice(0, 10)}
+              compact
+            />
           </div>
         </div>
 

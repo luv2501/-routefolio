@@ -27,6 +27,11 @@ import {
   TooltipTrigger,
   buttonClasses,
 } from "@/components/ui";
+import {
+  LazyRoutefolioMap,
+  type MapPinItem,
+} from "@/components/maps/LazyRoutefolioMap";
+import { buildGoogleMapsPlaceUrl, isValidIndiaCoord } from "@/lib/maps";
 import { formatInrFromPaise } from "@/lib/auth/types";
 import {
   fetchDestinationBySlug,
@@ -41,6 +46,8 @@ import { usePreviewShortlist } from "@/lib/preview-wishlist";
 import { cn } from "@/lib/utils";
 import { DestinationCard } from "./DestinationCard";
 import { DestinationPhoto } from "./DestinationPhoto";
+import { OsmHotelReferencesList } from "./OsmHotelReferencesList";
+import { WeatherSummaryCard } from "./WeatherSummaryCard";
 
 export interface DestinationDetailClientProps {
   slug: string;
@@ -51,6 +58,7 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [retryNonce, setRetryNonce] = React.useState(0);
+  const [selectedMapPinId, setSelectedMapPinId] = React.useState<string | null>(null);
   const { savedSlugs, isSynced, toggleSaved } = usePreviewShortlist();
 
   React.useEffect(() => {
@@ -300,17 +308,81 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
           <section className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+                Explore {destination.name} on the map
+              </h2>
+            </div>
+
+            {(() => {
+              const pins: MapPinItem[] = [];
+              if (isValidIndiaCoord(destination.lat, destination.lng)) {
+                pins.push({
+                  id: "destination-hub",
+                  lat: destination.lat,
+                  lng: destination.lng,
+                  label: `${destination.name}, ${destination.state}`,
+                  sublabel: `Destination centre · Hub: ${destination.nearestHubCity}`,
+                  badge: "Hub",
+                  kind: "destination",
+                  googleMapsUrl: buildGoogleMapsPlaceUrl({
+                    lat: destination.lat,
+                    lng: destination.lng,
+                    query: `${destination.name}, ${destination.state}`,
+                  }),
+                });
+              }
+              destination.curatedSpots.forEach((spot, idx) => {
+                if (!isValidIndiaCoord(spot.lat, spot.lng)) return;
+                pins.push({
+                  id: spot.id,
+                  lat: spot.lat,
+                  lng: spot.lng,
+                  label: spot.name,
+                  sublabel: `${spot.category} · ~${formatDurationCompact(spot.defaultDurationMins)} visit`,
+                  sequenceNumber: idx + 1,
+                  kind: "attraction",
+                  googleMapsUrl: buildGoogleMapsPlaceUrl({
+                    lat: spot.lat,
+                    lng: spot.lng,
+                    query: spot.name,
+                  }),
+                });
+              });
+              return (
+                <LazyRoutefolioMap
+                  title={`Explore ${destination.name}`}
+                  pins={pins}
+                  selectedPinId={selectedMapPinId}
+                  onSelectPin={setSelectedMapPinId}
+                  sequenceDisclaimer="Pins mark the destination hub and numbered curated attractions."
+                />
+              );
+            })()}
+          </section>
+
+          <section className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-xl font-bold tracking-tight text-ink">
                 Curated Places to Visit ({destination.curatedSpots.length})
               </h2>
             </div>
 
             <div className="space-y-3">
               {destination.curatedSpots.map((spot) => {
-                const spotMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                  `${spot.lat},${spot.lng}`
-                )}`;
+                const spotMapsUrl = buildGoogleMapsPlaceUrl({
+                  lat: spot.lat,
+                  lng: spot.lng,
+                  query: spot.name,
+                });
+                const isFocused = selectedMapPinId === spot.id;
                 return (
-                  <Card key={spot.id} className="p-4 sm:p-5 space-y-2.5">
+                  <Card
+                    key={spot.id}
+                    className={
+                      isFocused
+                        ? "p-4 sm:p-5 space-y-2.5 border-brand ring-1 ring-brand/30"
+                        : "p-4 sm:p-5 space-y-2.5"
+                    }
+                  >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="space-y-1 min-w-0">
                         <h3 className="font-display text-base font-bold tracking-tight text-ink">
@@ -333,15 +405,24 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
                     </p>
 
                     <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
+                      {isValidIndiaCoord(spot.lat, spot.lng) ? (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedMapPinId(spot.id)}
+                          className="rf-focus inline-flex items-center gap-1 rounded font-semibold text-brand hover:underline cursor-pointer"
+                        >
+                          <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          <span>{isFocused ? "Focused on map" : "Focus on map"}</span>
+                        </button>
+                      ) : null}
                       <a
                         href={spotMapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rf-focus inline-flex items-center gap-1 rounded font-semibold text-brand hover:underline"
+                        className="rf-focus inline-flex items-center gap-1 rounded font-medium text-ink-muted hover:text-ink hover:underline"
                       >
-                        <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        <span>Open in Google Maps</span>
                         <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        <span>Open in Google Maps</span>
                       </a>
                       {spot.sourceUrl ? (
                         <a
@@ -360,6 +441,16 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
               })}
             </div>
           </section>
+
+          {destination.realHotelReferences &&
+          destination.realHotelReferences.length > 0 ? (
+            <section className="space-y-3">
+              <OsmHotelReferencesList
+                destinationName={destination.name}
+                references={destination.realHotelReferences}
+              />
+            </section>
+          ) : null}
         </div>
 
         {/* Sidebar: Seasonal Timing & Sample Sandbox Cost Tiers */}
@@ -416,6 +507,11 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
             </CardContent>
           </Card>
 
+          <WeatherSummaryCard
+            slug={destination.slug}
+            destinationName={destination.name}
+          />
+
           <Card>
             <CardHeader className="space-y-2">
               <Badge
@@ -423,7 +519,7 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
                 icon={<Info className="h-3.5 w-3.5" />}
                 className="self-start"
               >
-                Sample Sandbox Estimates · Not Live Pricing
+                Sample Cost Estimates · Not Live Pricing
               </Badge>
               <CardTitle>Estimated Stay &amp; Travel Tiers</CardTitle>
               <p className="text-xs text-ink-muted tabular-nums">
@@ -478,17 +574,17 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
                 <div className="space-y-2 border-t border-border-subtle pt-3">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-ink">
-                      Sandbox stay benchmarks
+                      Sample stay estimates
                     </span>
                     <span className="text-[11px] text-ink-muted">Per night est.</span>
                   </div>
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-2">
                     {destination.sampleStays.map((stay) => (
                       <li
                         key={stay.id}
-                        className="flex items-center justify-between gap-2 text-[11px]"
+                        className="flex items-start justify-between gap-2 text-[11px]"
                       >
-                        <span className="text-ink-muted truncate">{stay.name}</span>
+                        <span className="text-ink-muted leading-snug break-words">{stay.name}</span>
                         <span className="font-semibold text-ink shrink-0 tabular-nums">
                           {formatInrFromPaise(stay.pricePerNightPaise)}/nt
                         </span>
@@ -502,18 +598,21 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
                 <div className="space-y-2 border-t border-border-subtle pt-3">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-ink">
-                      Sandbox transit connections
+                      Sample transit connections
                     </span>
                     <span className="text-[11px] text-ink-muted">Per person est.</span>
                   </div>
-                  <ul className="space-y-1.5">
+                  <ul className="space-y-2">
                     {destination.sampleTransports.slice(0, 3).map((tr) => (
                       <li
                         key={tr.id}
-                        className="flex items-center justify-between gap-2 text-[11px]"
+                        className="flex items-start justify-between gap-2 text-[11px]"
                       >
-                        <span className="text-ink-muted truncate">
-                          From {tr.originCity} · {formatTransportModeLabel(tr.mode)} ·{" "}
+                        <span className="text-ink-muted leading-snug break-words">
+                          {tr.originCode && tr.arrivalCode && tr.mode !== "BUS"
+                            ? `${tr.originCode} → ${tr.arrivalCode} (${tr.arrivalCity ?? tr.originCity})`
+                            : `From ${tr.originCity}`}{" "}
+                          · {formatTransportModeLabel(tr.mode)} ·{" "}
                           {formatDurationCompact(tr.durationMins)}
                         </span>
                         <span className="font-semibold text-ink shrink-0 tabular-nums">
@@ -544,7 +643,7 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
                     className: "w-full",
                   })}
                 >
-                  Browse sandbox stays &amp; transport
+                  Browse stays &amp; transport
                 </Link>
               </div>
             </CardContent>

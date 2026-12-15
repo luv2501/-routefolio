@@ -1,16 +1,27 @@
-import { MilestonePlaceholder } from "@/components/layout/MilestonePlaceholder";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { DiscoverWorkspaceClient } from "@/components/discovery/DiscoverWorkspaceClient";
+import { SiteShell } from "@/components/layout/SiteShell";
+import { LoadingState } from "@/components/ui";
+
+export const metadata: Metadata = {
+  title: "Compare Stays & Intercity Travel — Routefolio.",
+  description:
+    "Explore sample stays, flights, trains, and buses across 100 Indian destinations with honest sandbox INR quotes.",
+};
 
 export default function DiscoverPage() {
   return (
-    <MilestonePlaceholder
-      eyebrow="SANDBOX INVENTORY · STAYS & TRANSPORT"
-      title="Stays & Transport Discovery"
-      description="Compare sample hotels, trains, buses, and domestic flights alongside interactive OpenFreeMap pins. All listings remain clearly labeled as Sandbox Inventory with no live booking charges."
-      badgeText="Sandbox Preview"
-      primaryCtaHref="/plan"
-      primaryCtaLabel="Open Trip Planner"
-      secondaryCtaHref="/legal/terms"
-      secondaryCtaLabel="Read Sandbox Terms"
-    />
+    <SiteShell>
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+            <LoadingState title="Loading sandbox stays and travel routes..." />
+          </div>
+        }
+      >
+        <DiscoverWorkspaceClient />
+      </Suspense>
+    </SiteShell>
   );
 }

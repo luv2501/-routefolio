@@ -19,11 +19,13 @@ Instructions for AI coding assistants working in `d:\Projects\travel_platform`.
 - Only report test passes, builds, or command outputs directly observed after your latest edit.
 - Update progressive docs (`ARCHITECTURE.md`, `DATABASE.md`, `API.md`, `SECURITY.md`, `TESTING.md`, `TASKS.md`, `DECISIONS.md`, `SERVICE_REGISTRY.md`, `THIRD_PARTY_NOTICES.md`, `README.md`) whenever code changes alter contracts, dependencies, or services.
 
-## 4. Execution Efficiency & Credit Optimization
-- Batch related changes before running verification.
-- Run only relevant checks for modified files and affected functionality; do not repeatedly run successful tests unless subsequent changes could affect their results.
-- Avoid full production builds after minor CSS, typography, or copy changes.
-- Do not restart working development servers unnecessarily, and avoid repeated browser audits and screenshots of unchanged pages.
-- Run the complete CI pipeline once at final milestone approval before committing, while preserving comprehensive testing for authentication, security, database, and payment-related changes.
-- Reuse existing components and previously verified implementations.
-- Keep progress updates and completion reports concise, and continue implementing, testing, and debugging independently without delegating routine terminal commands to the developer.
+## 4. Strict Credit-Saving Execution Rules
+- Use the minimum necessary reasoning and tool calls.
+- Focus primarily on code implementation and complex debugging; reuse existing components and previously verified implementations.
+- Do not perform external API research unless explicitly requested.
+- Do not perform browser testing, screenshot capture, or visual audits automatically.
+- Delegate routine terminal commands, server startup, server restarts, and manual UI verification to the developer, providing exact commands and expected results whenever manual execution is required.
+- Do not repeatedly scan unchanged files, and reuse previous successful test results.
+- Batch related code changes before verification, run only essential tests affected by code changes, and do not repeat successful lint, typecheck, or build commands unnecessarily.
+- Delegate full CI verification to GitHub Actions (while never compromising security, data integrity, authentication, database, or payment verification).
+- Avoid lengthy explanations and redundant completion reports; stop when manual input or approval is required.

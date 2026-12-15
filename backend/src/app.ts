@@ -9,6 +9,7 @@ import { adminRouter } from "./modules/admin/admin.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { destinationsRouter } from "./modules/destinations/destinations.routes.js";
 import { savedRouter } from "./modules/destinations/saved.routes.js";
+import { discoveryRouter } from "./modules/discovery/discovery.routes.js";
 import { plannerRouter } from "./modules/planner/planner.routes.js";
 import { preferencesRouter } from "./modules/preferences/preferences.routes.js";
 import { sharedTripsRouter, tripsRouter } from "./modules/trips/trips.routes.js";
@@ -69,6 +70,7 @@ export function createApp(): express.Express {
   app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/destinations", destinationsRouter);
   app.use("/api/v1/saved", savedRouter);
+  app.use("/api/v1/discovery", discoveryRouter);
   app.use("/api/v1/planner", plannerRouter);
   app.use("/api/v1/trips", tripsRouter);
   app.use("/api/v1/shared", sharedTripsRouter);

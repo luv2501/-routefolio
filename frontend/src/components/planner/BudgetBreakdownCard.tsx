@@ -1,8 +1,10 @@
 "use client";
 
-import { Building2, Info, TrainFront } from "lucide-react";
+import Link from "next/link";
+import { Building2, Compass, Info, TrainFront } from "lucide-react";
 import {
   Badge,
+  buttonClasses,
   Card,
   CardContent,
   CardDescription,
@@ -15,6 +17,7 @@ import type { BudgetEstimateBreakdown } from "@/lib/planner-api";
 export interface BudgetBreakdownCardProps {
   estimate: BudgetEstimateBreakdown;
   targetBudgetPaise?: number | null;
+  discoverHref?: string;
 }
 
 function originMatchLabel(originMatch: BudgetEstimateBreakdown["originMatch"]): string {
@@ -36,6 +39,7 @@ function originMatchLabel(originMatch: BudgetEstimateBreakdown["originMatch"]): 
 export function BudgetBreakdownCard({
   estimate,
   targetBudgetPaise,
+  discoverHref,
 }: BudgetBreakdownCardProps) {
   const hasTarget = typeof targetBudgetPaise === "number" && targetBudgetPaise > 0;
   const deltaPaise = hasTarget ? targetBudgetPaise - estimate.estStayTravelPaise : 0;
@@ -46,7 +50,7 @@ export function BudgetBreakdownCard({
       <CardHeader className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge variant="warning" icon={<Info className="h-3.5 w-3.5" />}>
-            Sample Sandbox Estimate · ₹0 Real Charges
+            Sample Cost Estimate · ₹0 Real Charges
           </Badge>
           {hasTarget ? (
             <Badge
@@ -88,17 +92,17 @@ export function BudgetBreakdownCard({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
                 <Building2 className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-                Accommodation ({estimate.stayTier.toLowerCase()})
+                Stay ({estimate.stayTier.toLowerCase()})
               </span>
-              <Badge variant="neutral">Sandbox</Badge>
             </div>
-            <p className="text-xs font-medium text-ink line-clamp-1">
+            <p className="text-xs font-medium text-ink break-words">
               {estimate.sampleHotel.name}
             </p>
             <div className="flex items-center justify-between text-[11px] text-ink-muted tabular-nums">
               <span>
                 {formatInrFromPaise(estimate.sampleHotel.pricePerNightPaise)}/night ×{" "}
-                {estimate.nights}n × {estimate.rooms}r
+                {estimate.nights} night{estimate.nights === 1 ? "" : "s"} ×{" "}
+                {estimate.rooms} room{estimate.rooms === 1 ? "" : "s"}
               </span>
               <span className="font-semibold text-ink">
                 {formatInrFromPaise(estimate.staySubtotalPaise)}
@@ -112,12 +116,22 @@ export function BudgetBreakdownCard({
                 <TrainFront className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                 Intercity {estimate.sampleTransport.mode.toLowerCase()} (round-trip)
               </span>
-              <Badge variant="neutral">Sandbox</Badge>
             </div>
-            <p className="text-xs font-medium text-ink line-clamp-1">
-              {estimate.sampleTransport.carrierName} · from{" "}
-              {estimate.sampleTransport.originCity}
+            <p className="text-xs font-medium text-ink break-words">
+              {estimate.sampleTransport.carrierName} ·{" "}
+              {estimate.sampleTransport.originCode &&
+              estimate.sampleTransport.arrivalCode &&
+              estimate.sampleTransport.mode !== "BUS"
+                ? `${estimate.sampleTransport.originCity} (${estimate.sampleTransport.originCode}) → ${
+                    estimate.sampleTransport.arrivalCity ?? estimate.sampleTransport.originCity
+                  } (${estimate.sampleTransport.arrivalCode})`
+                : `from ${estimate.sampleTransport.originCity}`}
             </p>
+            {estimate.sampleTransport.onwardTransferNote ? (
+              <p className="text-[11px] leading-relaxed text-ink-muted break-words">
+                {estimate.sampleTransport.onwardTransferNote}
+              </p>
+            ) : null}
             <div className="flex items-center justify-between text-[11px] text-ink-muted tabular-nums">
               <span>
                 {originMatchLabel(estimate.originMatch)} × {estimate.travelersCount}
@@ -134,6 +148,21 @@ export function BudgetBreakdownCard({
           stay and intercity travel only. Excludes{" "}
           {estimate.exclusions.map((item) => item.toLowerCase()).join(", ")}.
         </div>
+
+        {discoverHref ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span className="text-[11px] text-ink-muted">
+              Want a different comfort tier or corridor?
+            </span>
+            <Link
+              href={discoverHref}
+              className={buttonClasses({ variant: "outline", size: "sm" })}
+            >
+              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Compare Stays &amp; Transport →</span>
+            </Link>
+          </div>
+        ) : null}
       </CardContent>
     </Card>
   );

@@ -62,6 +62,13 @@ export function CopilotPanel({
   onClearError,
 }: CopilotPanelProps) {
   const [input, setInput] = React.useState("");
+  const scrollFeedRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    const container = scrollFeedRef.current;
+    if (!container) return;
+    container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+  }, [messages.length, pendingProposal, busy]);
 
   async function submitInstruction(text: string) {
     const trimmed = text.trim();
@@ -104,6 +111,7 @@ export function CopilotPanel({
 
         {/* Conversation Feed */}
         <div
+          ref={scrollFeedRef}
           aria-label="Trip refinement messages"
           className="max-h-64 space-y-2.5 overflow-y-auto pr-1"
         >
@@ -127,16 +135,18 @@ export function CopilotPanel({
                 {msg.role === "assistant" && msg.aiMeta ? (
                   <div className="mb-1.5 flex items-center gap-1.5">
                     <Badge
-                      variant={msg.aiMeta.provider === "gemini" ? "success" : "warning"}
+                      variant={
+                        msg.aiMeta.provider !== "deterministic" ? "success" : "warning"
+                      }
                       icon={
-                        msg.aiMeta.provider === "gemini" ? (
+                        msg.aiMeta.provider !== "deterministic" ? (
                           <Sparkles className="h-3 w-3" />
                         ) : (
                           <Cpu className="h-3 w-3" />
                         )
                       }
                     >
-                      {msg.aiMeta.provider === "gemini"
+                      {msg.aiMeta.provider !== "deterministic"
                         ? "Live AI Suggestion"
                         : "Catalog Suggestion"}
                     </Badge>
@@ -166,10 +176,12 @@ export function CopilotPanel({
               </div>
               <Badge
                 variant={
-                  pendingProposal.aiMeta.provider === "gemini" ? "success" : "warning"
+                  pendingProposal.aiMeta.provider !== "deterministic"
+                    ? "success"
+                    : "warning"
                 }
               >
-                {pendingProposal.aiMeta.provider === "gemini"
+                {pendingProposal.aiMeta.provider !== "deterministic"
                   ? "Live AI"
                   : "Built-in Planner"}
               </Badge>

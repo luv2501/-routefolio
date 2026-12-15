@@ -52,6 +52,27 @@ export interface WhitelistedBudgetMatchPromptContext {
   }>;
 }
 
+export interface GroundedInventoryPromptHint {
+  stayName: string;
+  stayTier: StayTierCode;
+  transportMode: PlannerTransportMode;
+  transportCarrier: string;
+  gatewaySummary: string | null;
+  pricingNote: "sandbox_estimates_only";
+}
+
+export interface GroundedWeatherPromptHint {
+  withinForecastWindow: boolean;
+  summary: string | null;
+  tempRangeC: string | null;
+  maxRainChancePct: number | null;
+}
+
+export interface GroundedRoutingPromptHint {
+  isIslandOrFerryConnected: boolean;
+  transferNote: string;
+}
+
 export interface WhitelistedGeneratePlanPromptContext {
   operation: "generate_plan";
   constraints: {
@@ -70,6 +91,9 @@ export interface WhitelistedGeneratePlanPromptContext {
     pace: TripPaceCode;
     interestTags: string[];
   };
+  groundedInventory?: GroundedInventoryPromptHint;
+  weatherContext?: GroundedWeatherPromptHint;
+  routingContext?: GroundedRoutingPromptHint;
   curatedSpots: Array<{
     slug: string;
     name: string;
@@ -88,11 +112,16 @@ export interface WhitelistedCopilotPromptContext {
     nights: number;
     daysCount: number;
     travelersCount: number;
+    budgetRupees: number | null;
     stayTier: StayTierCode;
     transportMode: PlannerTransportMode;
     pace: TripPaceCode;
     interestTags: string[];
   };
+  groundedInventory?: GroundedInventoryPromptHint;
+  weatherContext?: GroundedWeatherPromptHint;
+  routingContext?: GroundedRoutingPromptHint;
+  destinationActivities: string[];
   instruction: string;
   currentDays: Array<{
     dayNumber: number;
@@ -220,6 +249,9 @@ export function buildWhitelistedGeneratePlanContext(params: {
   budgetPaise: number | null;
   estStayTravelPaise: number;
   effectivePrefs: WhitelistedPlannerPreferences;
+  groundedInventory?: GroundedInventoryPromptHint;
+  weatherContext?: GroundedWeatherPromptHint;
+  routingContext?: GroundedRoutingPromptHint;
   curatedSpots: Array<{
     slug: string;
     name: string;
@@ -252,6 +284,9 @@ export function buildWhitelistedGeneratePlanContext(params: {
       pace: params.effectivePrefs.pace,
       interestTags: safeInterests,
     },
+    ...(params.groundedInventory ? { groundedInventory: params.groundedInventory } : {}),
+    ...(params.weatherContext ? { weatherContext: params.weatherContext } : {}),
+    ...(params.routingContext ? { routingContext: params.routingContext } : {}),
     curatedSpots: params.curatedSpots.slice(0, 14).map((spot) => ({
       slug: spot.slug,
       name: spot.name,
@@ -264,7 +299,7 @@ export function buildWhitelistedGeneratePlanContext(params: {
 
 /**
  * Constructs a strictly non-PII prompt context for Copilot itinerary refinement suggestions.
- * Scrubs free-text instructions and stops before allowing external Gemini dispatch.
+ * Scrubs free-text instructions and stops before allowing external AI dispatch.
  */
 export function buildWhitelistedCopilotContext(params: {
   originCity: string;
@@ -272,8 +307,13 @@ export function buildWhitelistedCopilotContext(params: {
   destinationName: string;
   nights: number;
   travelersCount: number;
+  budgetPaise?: number | null;
   instruction: string;
   effectivePrefs: WhitelistedPlannerPreferences;
+  groundedInventory?: GroundedInventoryPromptHint;
+  weatherContext?: GroundedWeatherPromptHint;
+  routingContext?: GroundedRoutingPromptHint;
+  destinationActivities?: string[];
   currentDays: Array<{
     dayNumber: number;
     theme: string;
@@ -306,11 +346,22 @@ export function buildWhitelistedCopilotContext(params: {
       nights: params.nights,
       daysCount: params.nights + 1,
       travelersCount: params.travelersCount,
+      budgetRupees:
+        typeof params.budgetPaise === "number"
+          ? Math.round(params.budgetPaise / 100)
+          : null,
       stayTier: params.effectivePrefs.stayTier,
       transportMode: params.effectivePrefs.transportMode,
       pace: params.effectivePrefs.pace,
       interestTags: safeInterests,
     },
+    ...(params.groundedInventory ? { groundedInventory: params.groundedInventory } : {}),
+    ...(params.weatherContext ? { weatherContext: params.weatherContext } : {}),
+    ...(params.routingContext ? { routingContext: params.routingContext } : {}),
+    destinationActivities: (params.destinationActivities ?? [])
+      .map((a) => scrubPiiText(a).slice(0, 120))
+      .filter(Boolean)
+      .slice(0, 6),
     instruction: scrubPiiText(params.instruction).slice(0, 280),
     currentDays: params.currentDays.map((day) => ({
       dayNumber: day.dayNumber,

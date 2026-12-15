@@ -16,6 +16,12 @@ export interface PlannerTransportCandidate {
   id: string;
   code: string;
   originCity: string;
+  originCode?: string | null;
+  originTerminal?: string | null;
+  arrivalCity?: string | null;
+  arrivalCode?: string | null;
+  arrivalTerminal?: string | null;
+  onwardTransferNote?: string | null;
   mode: "FLIGHT" | "TRAIN" | "BUS";
   carrierName: string;
   departureTime: string;
@@ -49,6 +55,12 @@ export interface BudgetEstimateBreakdown {
     id: string | null;
     code: string | null;
     originCity: string;
+    originCode: string | null;
+    originTerminal: string | null;
+    arrivalCity: string | null;
+    arrivalCode: string | null;
+    arrivalTerminal: string | null;
+    onwardTransferNote: string | null;
     mode: "FLIGHT" | "TRAIN" | "BUS";
     carrierName: string;
     oneWayPerPersonPaise: number;
@@ -170,6 +182,8 @@ export function computeStayAndTravelEstimate(params: {
   travelersCount: number;
   stayTier: StayTierCode;
   transportMode: PlannerTransportMode;
+  selectedHotelId?: string | null;
+  selectedTransportId?: string | null;
 }): BudgetEstimateBreakdown {
   const {
     destination,
@@ -180,18 +194,24 @@ export function computeStayAndTravelEstimate(params: {
     travelersCount,
     stayTier,
     transportMode,
+    selectedHotelId,
+    selectedTransportId,
   } = params;
 
   const rooms = Math.max(1, Math.ceil(travelersCount / 2));
 
-  let selectedHotel: PlannerHotelCandidate | null = null;
-  for (const tierCandidate of selectTierOrder(stayTier)) {
-    const matches = hotels
-      .filter((h) => h.tier === tierCandidate)
-      .sort((a, b) => a.pricePerNightPaise - b.pricePerNightPaise);
-    if (matches[0]) {
-      selectedHotel = matches[0];
-      break;
+  let selectedHotel: PlannerHotelCandidate | null = selectedHotelId
+    ? (hotels.find((h) => h.id === selectedHotelId) ?? null)
+    : null;
+  if (!selectedHotel) {
+    for (const tierCandidate of selectTierOrder(stayTier)) {
+      const matches = hotels
+        .filter((h) => h.tier === tierCandidate)
+        .sort((a, b) => a.pricePerNightPaise - b.pricePerNightPaise);
+      if (matches[0]) {
+        selectedHotel = matches[0];
+        break;
+      }
     }
   }
 
@@ -220,19 +240,26 @@ export function computeStayAndTravelEstimate(params: {
     sampleHotel = {
       id: null,
       code: null,
-      name: `${destination.name} ${stayTier.toLowerCase()} stay benchmark (Sandbox)`,
+      name: `${destination.name} ${stayTier.toLowerCase()} stay benchmark`,
       tier: stayTier,
       pricePerNightPaise: fallbackPerNightPaise,
       isSandbox: true,
     };
   }
 
-  const pickedTransport = pickBestTransport(
-    transports,
-    originCity,
-    transportMode,
-    stayTier
-  );
+  const matchedExplicitTransport = selectedTransportId
+    ? (transports.find((t) => t.id === selectedTransportId) ?? null)
+    : null;
+  const pickedTransport = matchedExplicitTransport
+    ? {
+        candidate: matchedExplicitTransport,
+        originMatch:
+          normalizeCityName(matchedExplicitTransport.originCity) ===
+          normalizeCityName(originCity)
+            ? ("exact_origin" as const)
+            : ("nearest_hub_fallback" as const),
+      }
+    : pickBestTransport(transports, originCity, transportMode, stayTier);
 
   let transportSubtotalPaise: number;
   let sampleTransport: BudgetEstimateBreakdown["sampleTransport"];
@@ -246,6 +273,12 @@ export function computeStayAndTravelEstimate(params: {
       id: pickedTransport.candidate.id,
       code: pickedTransport.candidate.code,
       originCity: pickedTransport.candidate.originCity,
+      originCode: pickedTransport.candidate.originCode ?? null,
+      originTerminal: pickedTransport.candidate.originTerminal ?? null,
+      arrivalCity: pickedTransport.candidate.arrivalCity ?? null,
+      arrivalCode: pickedTransport.candidate.arrivalCode ?? null,
+      arrivalTerminal: pickedTransport.candidate.arrivalTerminal ?? null,
+      onwardTransferNote: pickedTransport.candidate.onwardTransferNote ?? null,
       mode: pickedTransport.candidate.mode,
       carrierName: pickedTransport.candidate.carrierName,
       oneWayPerPersonPaise,
@@ -264,8 +297,14 @@ export function computeStayAndTravelEstimate(params: {
       id: null,
       code: null,
       originCity: destination.nearestHubCity,
+      originCode: null,
+      originTerminal: null,
+      arrivalCity: destination.name,
+      arrivalCode: null,
+      arrivalTerminal: null,
+      onwardTransferNote: null,
       mode: transportMode === "ANY" ? "TRAIN" : transportMode,
-      carrierName: "Intercity Hub Benchmark (Sandbox)",
+      carrierName: "Intercity Hub Benchmark",
       oneWayPerPersonPaise,
       roundTripPerPersonPaise,
       isSandbox: true,

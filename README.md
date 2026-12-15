@@ -2,7 +2,7 @@
 
 An AI-first domestic Indian travel planning and sandbox booking platform built as an interview-ready **Modular Monolith** at a strict **₹0 operational cost**.
 
-> **Status:** Milestones 0–4 (`COMPLETE` — functional implementation verified across `/plan`, `/trips`, `/trips/[tripId]`, `/trips/share/[shareToken]` using Deterministic fallback & mocked Gemini; live Gemini activation pending manual `GEMINI_API_KEY` setup) — next: Milestone 5 (Sandbox Discovery & MapLibre Interactive Maps).
+> **Status:** Milestones 0–4 (`COMPLETE` — functional implementation verified across `/plan`, `/trips`, `/trips/[tripId]`, `/trips/share/[shareToken]` using Deterministic fallback & mocked Gemini; live Gemini activation pending manual `GEMINI_API_KEY` setup) · **Milestone 5 (`COMPLETE` across Batches 1–3)** — `/discover` Sandbox Stays, Flights, Trains & Buses + lazy-loaded `MapLibre GL JS` / `OpenFreeMap liberty & dark` maps + live **Open-Meteo** weather forecasts + cached **OSRM** road route geometry + **OurAirports** (`CC0`) & **OpenStreetMap** (`ODbL`) real property references; next: M6 (Sandbox Booking & Payment Simulator).
 
 ## Key Capabilities (Planned MVP)
 - **Dual-Mode Planning:** Destination-First and Budget-First (Stay + Travel estimates only) grounded across **20 curated Indian destinations** with explicit *"Why recommended"* rationale.
