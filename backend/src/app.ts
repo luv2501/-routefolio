@@ -7,6 +7,7 @@ import { createRateLimitMiddleware } from "./middlewares/rateLimit.js";
 import { requestIdMiddleware } from "./middlewares/requestId.js";
 import { adminRouter } from "./modules/admin/admin.routes.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { bookingsRouter } from "./modules/bookings/bookings.routes.js";
 import { destinationsRouter } from "./modules/destinations/destinations.routes.js";
 import { savedRouter } from "./modules/destinations/saved.routes.js";
 import { discoveryRouter } from "./modules/discovery/discovery.routes.js";
@@ -73,6 +74,7 @@ export function createApp(): express.Express {
   app.use("/api/v1/discovery", discoveryRouter);
   app.use("/api/v1/planner", plannerRouter);
   app.use("/api/v1/trips", tripsRouter);
+  app.use("/api/v1/bookings", bookingsRouter);
   app.use("/api/v1/shared", sharedTripsRouter);
   app.use("/api/v1/preferences", preferencesRouter);
   app.use("/api/v1/admin", adminRouter);
