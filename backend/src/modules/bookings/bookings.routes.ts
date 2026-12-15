@@ -8,6 +8,7 @@ import {
 import { bffIntegrityMiddleware } from "../../middlewares/bffIntegrity.js";
 import { createRateLimitMiddleware } from "../../middlewares/rateLimit.js";
 import {
+  cancelBookingHandler,
   createBookingHandler,
   getBookingHandler,
   listBookingsHandler,
@@ -30,3 +31,4 @@ bookingsRouter.use(bookingsRateLimiter);
 bookingsRouter.post("/", createBookingHandler);
 bookingsRouter.get("/", listBookingsHandler);
 bookingsRouter.get("/:bookingId", getBookingHandler);
+bookingsRouter.post("/:bookingId/cancel", cancelBookingHandler);

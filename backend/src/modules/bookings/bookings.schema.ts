@@ -96,3 +96,18 @@ export const createBookingSchema = z
   });
 
 export type CreateBookingInput = z.infer<typeof createBookingSchema>;
+
+export const cancelBookingSchema = z
+  .object({
+    reason: z
+      .string()
+      .trim()
+      .min(2, "Cancellation reason must be at least 2 characters.")
+      .max(200, "Cancellation reason cannot exceed 200 characters.")
+      .optional(),
+  })
+  .strict()
+  .optional()
+  .default({});
+
+export type CancelBookingInput = z.infer<typeof cancelBookingSchema>;

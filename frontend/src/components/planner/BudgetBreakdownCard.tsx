@@ -18,6 +18,7 @@ export interface BudgetBreakdownCardProps {
   estimate: BudgetEstimateBreakdown;
   targetBudgetPaise?: number | null;
   discoverHref?: string;
+  checkoutHref?: string | null;
 }
 
 function originMatchLabel(originMatch: BudgetEstimateBreakdown["originMatch"]): string {
@@ -40,6 +41,7 @@ export function BudgetBreakdownCard({
   estimate,
   targetBudgetPaise,
   discoverHref,
+  checkoutHref,
 }: BudgetBreakdownCardProps) {
   const hasTarget = typeof targetBudgetPaise === "number" && targetBudgetPaise > 0;
   const deltaPaise = hasTarget ? targetBudgetPaise - estimate.estStayTravelPaise : 0;
@@ -149,18 +151,30 @@ export function BudgetBreakdownCard({
           {estimate.exclusions.map((item) => item.toLowerCase()).join(", ")}.
         </div>
 
-        {discoverHref ? (
+        {discoverHref || checkoutHref ? (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-[11px] text-ink-muted">
               Want a different comfort tier or corridor?
             </span>
-            <Link
-              href={discoverHref}
-              className={buttonClasses({ variant: "outline", size: "sm" })}
-            >
-              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Compare Stays &amp; Transport →</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              {discoverHref ? (
+                <Link
+                  href={discoverHref}
+                  className={buttonClasses({ variant: "outline", size: "sm" })}
+                >
+                  <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Compare Stays &amp; Transport →</span>
+                </Link>
+              ) : null}
+              {checkoutHref ? (
+                <Link
+                  href={checkoutHref}
+                  className={buttonClasses({ variant: "primary", size: "sm" })}
+                >
+                  <span>Book Selected Stay &amp; Transport</span>
+                </Link>
+              ) : null}
+            </div>
           </div>
         ) : null}
       </CardContent>

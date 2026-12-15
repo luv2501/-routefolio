@@ -9,6 +9,7 @@ import {
   Heart,
   LogOut,
   Menu,
+  ReceiptText,
   ShieldCheck,
   SlidersHorizontal,
   User,
@@ -64,7 +65,11 @@ export function SiteNavbar() {
 
   const navItems =
     !isLoading && user
-      ? [...PUBLIC_NAV_ITEMS, { href: "/trips", label: "My Trips" }]
+      ? [
+          ...PUBLIC_NAV_ITEMS,
+          { href: "/trips", label: "My Trips" },
+          { href: "/bookings", label: "My Bookings" },
+        ]
       : PUBLIC_NAV_ITEMS;
 
   return (
@@ -158,6 +163,12 @@ export function SiteNavbar() {
                     <Link href="/trips">
                       <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>My Trips</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/bookings">
+                      <ReceiptText className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>My Bookings</span>
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>

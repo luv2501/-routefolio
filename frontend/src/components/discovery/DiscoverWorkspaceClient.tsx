@@ -824,6 +824,27 @@ export function DiscoverWorkspaceClient() {
     travelers,
   ]);
 
+  const targetBookingHref = React.useMemo(() => {
+    const qs = new URLSearchParams();
+    if (initialTripId) qs.set("tripId", initialTripId);
+    if (selectedHotel) qs.set("hotelId", selectedHotel.id);
+    if (selectedTransport) qs.set("transportId", selectedTransport.id);
+    if (startDate) qs.set("checkIn", startDate);
+    qs.set("nights", String(computedNights));
+    qs.set("travelers", String(travelers));
+    qs.set("rooms", String(Math.max(1, Math.ceil(travelers / 2))));
+    qs.set("roundTrip", roundTrip ? "true" : "false");
+    return `/bookings/checkout?${qs.toString()}`;
+  }, [
+    initialTripId,
+    selectedHotel,
+    selectedTransport,
+    startDate,
+    computedNights,
+    travelers,
+    roundTrip,
+  ]);
+
   const handleApplyToSavedTrip = async () => {
     if (!initialTripId) return;
     setSavingToTripBusy(true);
@@ -1983,6 +2004,15 @@ export function DiscoverWorkspaceClient() {
                     </span>
                   </Link>
                 )}
+                <Link
+                  href={targetBookingHref}
+                  className={buttonClasses({ variant: "outline", size: "sm" })}
+                >
+                  <span className="sm:hidden">Book Hold</span>
+                  <span className="hidden sm:inline">
+                    Proceed to Simulated Booking
+                  </span>
+                </Link>
               </div>
             </div>
           </div>

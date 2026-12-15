@@ -2,10 +2,12 @@ import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../../middlewares/errorHandler.js";
 import {
   bookingIdParamsSchema,
+  cancelBookingSchema,
   createBookingSchema,
   idempotencyKeySchema,
 } from "./bookings.schema.js";
 import {
+  cancelOwnedBooking,
   createHeldBooking,
   getOwnedBookingById,
   listOwnedBookings,
@@ -58,6 +60,23 @@ export async function getBookingHandler(
     const { bookingId } = bookingIdParamsSchema.parse(req.params);
     const booking = await getOwnedBookingById(req.auth!, bookingId);
     res.status(200).json({ booking });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function cancelBookingHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const { bookingId } = bookingIdParamsSchema.parse(req.params);
+    const input = cancelBookingSchema.parse(req.body);
+    const result = await cancelOwnedBooking(req.auth!, bookingId, {
+      reason: input.reason,
+    });
+    res.status(200).json(result);
   } catch (error) {
     next(error);
   }

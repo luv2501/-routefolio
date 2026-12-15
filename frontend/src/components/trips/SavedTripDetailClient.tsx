@@ -864,6 +864,11 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
                   ? `&transportId=${encodeURIComponent(trip.selectedTransportId)}`
                   : ""
               }`}
+              checkoutHref={
+                trip.selectedHotelId || trip.selectedTransportId
+                  ? `/bookings/checkout?tripId=${encodeURIComponent(trip.id)}`
+                  : null
+              }
             />
           </div>
 

@@ -73,6 +73,14 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
+                  href="/bookings"
+                  className="rf-focus inline-block rounded hover:text-ink transition-colors"
+                >
+                  My Bookings
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/saved"
                   className="rf-focus inline-block rounded hover:text-ink transition-colors"
                 >

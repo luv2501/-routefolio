@@ -30,6 +30,16 @@ export interface BookingItemDto {
   lineTotalPaise: number;
 }
 
+export interface BookingPaymentSummaryDto {
+  id: string;
+  orderRef: string;
+  amountPaise: number;
+  status: "INITIATED" | "PENDING" | "SUCCEEDED" | "FAILED" | "CANCELLED";
+  mockMethod: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface BookingDto {
   id: string;
   userId: string;
@@ -47,6 +57,17 @@ export interface BookingDto {
   createdAt: string;
   updatedAt: string;
   items: BookingItemDto[];
+  paymentOrders?: BookingPaymentSummaryDto[];
+}
+
+export interface CancelBookingResult {
+  booking: BookingDto;
+  simulatedRefund: {
+    refunded: boolean;
+    amountPaise: number;
+    orderRef: string | null;
+    note: string;
+  };
 }
 
 export interface CreateBookingResult {
@@ -79,6 +100,15 @@ interface BookingRecordShape {
     quantity: number;
     unitPricePaise: number;
     lineTotalPaise: number;
+  }>;
+  paymentOrders?: Array<{
+    id: string;
+    orderRef: string;
+    amountPaise: number;
+    status: "INITIATED" | "PENDING" | "SUCCEEDED" | "FAILED" | "CANCELLED";
+    mockMethod: string;
+    createdAt: Date;
+    updatedAt: Date;
   }>;
 }
 
@@ -146,6 +176,29 @@ export interface BookingsTxClient {
   auditLog: {
     create: (args: { data: Record<string, unknown> }) => Promise<unknown>;
   };
+  paymentOrder?: {
+    findMany: (args: {
+      where: Record<string, unknown>;
+      orderBy?: Record<string, unknown>[];
+    }) => Promise<
+      Array<{
+        id: string;
+        orderRef: string;
+        amountPaise: number;
+        status: "INITIATED" | "PENDING" | "SUCCEEDED" | "FAILED" | "CANCELLED";
+        mockMethod: string;
+        createdAt: Date;
+        updatedAt: Date;
+      }>
+    >;
+    updateMany: (args: {
+      where: Record<string, unknown>;
+      data: Record<string, unknown>;
+    }) => Promise<{ count: number }>;
+  };
+  paymentEvent?: {
+    create: (args: { data: Record<string, unknown> }) => Promise<unknown>;
+  };
 }
 
 export interface BookingsDataClient extends BookingsTxClient {
@@ -160,6 +213,18 @@ export interface BookingsServiceDeps {
 const BOOKING_INCLUDE = {
   items: {
     orderBy: [{ itemType: "asc" as const }, { titleSnapshot: "asc" as const }],
+  },
+  paymentOrders: {
+    orderBy: [{ createdAt: "desc" as const }],
+    select: {
+      id: true,
+      orderRef: true,
+      amountPaise: true,
+      status: true,
+      mockMethod: true,
+      createdAt: true,
+      updatedAt: true,
+    },
   },
 };
 
@@ -210,6 +275,19 @@ function toBookingDto(record: BookingRecordShape): BookingDto {
       unitPricePaise: item.unitPricePaise,
       lineTotalPaise: item.lineTotalPaise,
     })),
+    ...(record.paymentOrders
+      ? {
+          paymentOrders: record.paymentOrders.map((po) => ({
+            id: po.id,
+            orderRef: po.orderRef,
+            amountPaise: po.amountPaise,
+            status: po.status,
+            mockMethod: po.mockMethod,
+            createdAt: po.createdAt.toISOString(),
+            updatedAt: po.updatedAt.toISOString(),
+          })),
+        }
+      : {}),
   };
 }
 
@@ -579,4 +657,196 @@ export async function getOwnedBookingById(
 
   const [freshRecord] = await expireStaleHeldBookings(client, safeUserId, [record], now);
   return toBookingDto(freshRecord!);
+}
+
+/**
+ * Cancels an owned HELD or CONFIRMED booking inside an atomic transaction.
+ * Rejects CANCELLED/EXPIRED bookings and records simulated refund + audit entries
+ * when a SUCCEEDED payment order exists.
+ */
+export async function cancelOwnedBooking(
+  auth: AuthContext,
+  bookingId: string,
+  opts?: { reason?: string },
+  deps?: BookingsServiceDeps
+): Promise<CancelBookingResult> {
+  const safeUserId = assertNonShowcaseActorId(auth.userId);
+  const client = getDataClient(deps);
+  const now = getNow(deps);
+
+  const record = await client.booking.findFirst({
+    where: {
+      id: bookingId,
+      ...scopeOwnedBookingWhere(safeUserId),
+    },
+    include: BOOKING_INCLUDE,
+  });
+
+  if (!record) {
+    throw new AppError(
+      404,
+      "BOOKING_NOT_FOUND",
+      "Booking could not be found or you do not have access to it."
+    );
+  }
+
+  const [freshRecord] = await expireStaleHeldBookings(client, safeUserId, [record], now);
+  const current = freshRecord!;
+
+  if (current.status === "EXPIRED") {
+    throw new AppError(
+      409,
+      "BOOKING_EXPIRED",
+      "This booking hold has already expired and cannot be cancelled."
+    );
+  }
+  if (current.status === "CANCELLED") {
+    throw new AppError(
+      409,
+      "BOOKING_ALREADY_CANCELLED",
+      "This booking has already been cancelled."
+    );
+  }
+  if (current.status !== "HELD" && current.status !== "CONFIRMED") {
+    throw new AppError(
+      409,
+      "BOOKING_NOT_CANCELLABLE",
+      `Booking in status '${current.status}' cannot be cancelled.`
+    );
+  }
+
+  const reason = opts?.reason?.trim() || "Cancelled by traveler inside sandbox";
+
+  return client.$transaction(async (tx) => {
+    const updated = await tx.booking.updateMany({
+      where: {
+        id: current.id,
+        userId: safeUserId,
+        status: { in: ["HELD", "CONFIRMED"] },
+      },
+      data: {
+        status: "CANCELLED",
+        updatedAt: now,
+      },
+    });
+
+    if (updated.count === 0) {
+      throw new AppError(
+        409,
+        "BOOKING_STATE_CONFLICT",
+        "Booking state changed concurrently; please refresh and retry."
+      );
+    }
+
+    const orders = tx.paymentOrder
+      ? await tx.paymentOrder.findMany({
+          where: { bookingId: current.id },
+          orderBy: [{ createdAt: "desc" }],
+        })
+      : (current.paymentOrders ?? []);
+
+    const succeededOrder = orders.find((o) => o.status === "SUCCEEDED") ?? null;
+    const openOrderIds = orders
+      .filter((o) => o.status === "INITIATED" || o.status === "PENDING")
+      .map((o) => o.id);
+
+    if (openOrderIds.length > 0 && tx.paymentOrder) {
+      await tx.paymentOrder.updateMany({
+        where: {
+          id: { in: openOrderIds },
+          bookingId: current.id,
+          status: { in: ["INITIATED", "PENDING"] },
+        },
+        data: {
+          status: "CANCELLED",
+          updatedAt: now,
+        },
+      });
+    }
+
+    let simulatedRefund: CancelBookingResult["simulatedRefund"] = {
+      refunded: false,
+      amountPaise: 0,
+      orderRef: null,
+      note: "No completed simulated payment required a refund.",
+    };
+
+    if (succeededOrder) {
+      if (tx.paymentEvent) {
+        await tx.paymentEvent.create({
+          data: {
+            paymentOrderId: succeededOrder.id,
+            eventId: `evt_refund_${crypto.randomUUID()}`,
+            eventType: "PAYMENT_REFUND_SIMULATED",
+            payload: {
+              bookingId: current.id,
+              bookingRef: current.bookingRef,
+              orderRef: succeededOrder.orderRef,
+              refundAmountPaise: succeededOrder.amountPaise,
+              reason,
+              simulated: true,
+            },
+          },
+        });
+      }
+
+      await tx.auditLog.create({
+        data: {
+          actorUserId: safeUserId,
+          actorIsDemo: auth.isDemo,
+          action: "PAYMENT_REFUNDED",
+          resourceType: "PAYMENT_ORDER",
+          resourceId: succeededOrder.id,
+          metadata: {
+            bookingId: current.id,
+            bookingRef: current.bookingRef,
+            orderRef: succeededOrder.orderRef,
+            refundAmountPaise: succeededOrder.amountPaise,
+            reason,
+            simulated: true,
+          },
+        },
+      });
+
+      simulatedRefund = {
+        refunded: true,
+        amountPaise: succeededOrder.amountPaise,
+        orderRef: succeededOrder.orderRef,
+        note: "Simulated refund recorded for your cancelled sandbox confirmation.",
+      };
+    }
+
+    await tx.auditLog.create({
+      data: {
+        actorUserId: safeUserId,
+        actorIsDemo: auth.isDemo,
+        action: "BOOKING_CANCELLED",
+        resourceType: "BOOKING",
+        resourceId: current.id,
+        metadata: {
+          bookingRef: current.bookingRef,
+          previousStatus: current.status,
+          refunded: Boolean(succeededOrder),
+          refundAmountPaise: succeededOrder?.amountPaise ?? 0,
+          reason,
+        },
+      },
+    });
+
+    const refreshedRecord: BookingRecordShape = {
+      ...current,
+      status: "CANCELLED",
+      updatedAt: now,
+      paymentOrders: orders.map((po) =>
+        openOrderIds.includes(po.id)
+          ? { ...po, status: "CANCELLED", updatedAt: now }
+          : po
+      ),
+    };
+
+    return {
+      booking: toBookingDto(refreshedRecord),
+      simulatedRefund,
+    };
+  });
 }
