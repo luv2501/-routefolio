@@ -3,13 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Activity,
-  Boxes,
-  LayoutDashboard,
-  ReceiptText,
-  ShieldCheck,
-} from "lucide-react";
+import { Activity, Boxes, LayoutDashboard, ReceiptText, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui";
 import { cn } from "@/lib/utils";
 

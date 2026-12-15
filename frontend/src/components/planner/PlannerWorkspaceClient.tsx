@@ -20,10 +20,7 @@ import {
 import { useAuth } from "@/components/auth/AuthProvider";
 import { DestinationPhoto } from "@/components/destinations/DestinationPhoto";
 import { WeatherSummaryCard } from "@/components/destinations/WeatherSummaryCard";
-import {
-  LazyRoutefolioMap,
-  type MapPinItem,
-} from "@/components/maps/LazyRoutefolioMap";
+import { LazyRoutefolioMap, type MapPinItem } from "@/components/maps/LazyRoutefolioMap";
 import {
   useRoadRouteOverlay,
   type RoadWaypointInput,
@@ -223,8 +220,7 @@ export function PlannerWorkspaceClient() {
       ? initialTransportRaw
       : "";
   const initialSelectedHotelName = searchParams.get("hotelName")?.trim() || "";
-  const initialSelectedTransportName =
-    searchParams.get("transportName")?.trim() || "";
+  const initialSelectedTransportName = searchParams.get("transportName")?.trim() || "";
 
   const [stayTierOverride, setStayTierOverride] = React.useState<"" | StayTierCode>(
     initialStayTier
@@ -1746,74 +1742,84 @@ export function PlannerWorkspaceClient() {
                         );
                       })()}
 
-                      {curatedSpots.length > 0 ? (
-                        (() => {
-                          const unscheduledSpots = curatedSpots.filter(
-                            (s) => !isSpotScheduledAnywhere(activeDays, s)
-                          );
-                          const effectiveSelection =
-                            unscheduledSpots.some((s) => s.slug === spotToAddSlug)
+                      {curatedSpots.length > 0
+                        ? (() => {
+                            const unscheduledSpots = curatedSpots.filter(
+                              (s) => !isSpotScheduledAnywhere(activeDays, s)
+                            );
+                            const effectiveSelection = unscheduledSpots.some(
+                              (s) => s.slug === spotToAddSlug
+                            )
                               ? spotToAddSlug
                               : (unscheduledSpots[0]?.slug ?? spotToAddSlug);
-                          return (
-                            <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
-                              <select
-                                aria-label="Add recommended stop to current day"
-                                value={effectiveSelection}
-                                onChange={(e) => setSpotToAddSlug(e.target.value)}
-                                disabled={unscheduledSpots.length === 0}
-                                className="h-9 flex-1 min-w-44 rounded-md border border-border-subtle bg-surface px-2.5 text-xs text-ink disabled:opacity-60"
-                              >
-                                {curatedSpots.map((spot) => {
-                                  const scheduled = isSpotScheduledAnywhere(activeDays, spot);
-                                  return (
-                                    <option
-                                      key={spot.slug}
-                                      value={spot.slug}
-                                      disabled={scheduled}
-                                    >
-                                      {spot.name} ({spot.category} ·{" "}
-                                      {formatDurationCompact(spot.defaultDurationMins)}
-                                      {scheduled ? " · Already in trip" : ""})
-                                    </option>
-                                  );
-                                })}
-                              </select>
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="sm"
-                                disabled={unscheduledSpots.length === 0}
-                                onClick={() =>
-                                  handleAddCuratedSpot(
-                                    currentDay.dayNumber,
-                                    effectiveSelection
-                                  )
-                                }
-                              >
-                                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>
-                                  {unscheduledSpots.length === 0
-                                    ? "All stops included"
-                                    : `Add stop to Day ${currentDay.dayNumber}`}
-                                </span>
-                              </Button>
-                            </div>
-                          );
-                        })()
-                      ) : null}
+                            return (
+                              <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
+                                <select
+                                  aria-label="Add recommended stop to current day"
+                                  value={effectiveSelection}
+                                  onChange={(e) => setSpotToAddSlug(e.target.value)}
+                                  disabled={unscheduledSpots.length === 0}
+                                  className="h-9 flex-1 min-w-44 rounded-md border border-border-subtle bg-surface px-2.5 text-xs text-ink disabled:opacity-60"
+                                >
+                                  {curatedSpots.map((spot) => {
+                                    const scheduled = isSpotScheduledAnywhere(
+                                      activeDays,
+                                      spot
+                                    );
+                                    return (
+                                      <option
+                                        key={spot.slug}
+                                        value={spot.slug}
+                                        disabled={scheduled}
+                                      >
+                                        {spot.name} ({spot.category} ·{" "}
+                                        {formatDurationCompact(spot.defaultDurationMins)}
+                                        {scheduled ? " · Already in trip" : ""})
+                                      </option>
+                                    );
+                                  })}
+                                </select>
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="sm"
+                                  disabled={unscheduledSpots.length === 0}
+                                  onClick={() =>
+                                    handleAddCuratedSpot(
+                                      currentDay.dayNumber,
+                                      effectiveSelection
+                                    )
+                                  }
+                                >
+                                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <span>
+                                    {unscheduledSpots.length === 0
+                                      ? "All stops included"
+                                      : `Add stop to Day ${currentDay.dayNumber}`}
+                                  </span>
+                                </Button>
+                              </div>
+                            );
+                          })()
+                        : null}
                     </CardContent>
                   ) : null}
                 </Card>
 
-                <div className={cn(mobileTab !== "budget" && "hidden lg:block", "space-y-3")}>
-                  {selectedHotelId || selectedTransportId || initialSelectedHotelName || initialSelectedTransportName ? (
+                <div
+                  className={cn(mobileTab !== "budget" && "hidden lg:block", "space-y-3")}
+                >
+                  {selectedHotelId ||
+                  selectedTransportId ||
+                  initialSelectedHotelName ||
+                  initialSelectedTransportName ? (
                     <div className="rounded-lg border border-brand/25 bg-surface px-4 py-2.5 text-xs text-ink">
                       <span className="font-semibold text-brand">
                         Matched from Discovery:
                       </span>{" "}
                       {[
-                        generatedPlan.budgetBreakdown.sampleHotel.name || initialSelectedHotelName,
+                        generatedPlan.budgetBreakdown.sampleHotel.name ||
+                          initialSelectedHotelName,
                         generatedPlan.budgetBreakdown.sampleTransport.carrierName ||
                           initialSelectedTransportName,
                       ]

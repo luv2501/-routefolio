@@ -46,10 +46,14 @@ function formatProviderDisplayName(provider: PlannerAiMeta["provider"]): string 
  */
 export function AiStatusBanner({ aiMeta, status }: AiStatusBannerProps) {
   const isLiveAi =
-    aiMeta !== null ? aiMeta.provider !== "deterministic" : Boolean(status?.liveAiAvailable ?? status?.geminiConfigured);
+    aiMeta !== null
+      ? aiMeta.provider !== "deterministic"
+      : Boolean(status?.liveAiAvailable ?? status?.geminiConfigured);
   const isBuiltInFallback =
     aiMeta?.provider === "deterministic" ||
-    (aiMeta === null && status !== null && !(status.liveAiAvailable ?? status.geminiConfigured));
+    (aiMeta === null &&
+      status !== null &&
+      !(status.liveAiAvailable ?? status.geminiConfigured));
 
   return (
     <div
@@ -60,7 +64,9 @@ export function AiStatusBanner({ aiMeta, status }: AiStatusBannerProps) {
       <div className="flex flex-wrap items-center gap-2 min-w-0">
         {isLiveAi ? (
           <Badge variant="success" icon={<Sparkles className="h-3.5 w-3.5" />}>
-            {aiMeta ? `${formatProviderDisplayName(aiMeta.provider)} Active` : "Live AI Active"}
+            {aiMeta
+              ? `${formatProviderDisplayName(aiMeta.provider)} Active`
+              : "Live AI Active"}
           </Badge>
         ) : isBuiltInFallback ? (
           <Badge variant="warning" icon={<Cpu className="h-3.5 w-3.5" />}>

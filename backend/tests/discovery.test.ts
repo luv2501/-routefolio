@@ -149,12 +149,7 @@ function matchesTransportWhere(
       const q = String(cond.contains).toLowerCase();
       if (!row.originCity.toLowerCase().includes(q)) return false;
     }
-    if (
-      key === "carrierName" &&
-      cond &&
-      typeof cond === "object" &&
-      "contains" in cond
-    ) {
+    if (key === "carrierName" && cond && typeof cond === "object" && "contains" in cond) {
       const q = String(cond.contains).toLowerCase();
       if (!row.carrierName.toLowerCase().includes(q)) return false;
     }
@@ -364,7 +359,11 @@ test("discovery Zod schemas enforce valid date spans, modes, and quote payloads"
 
   assert.throws(() => discoveryQuoteRequestSchema.parse({ nights: 3, travelers: 2 }));
   assert.doesNotThrow(() =>
-    discoveryDetailContextQuerySchema.parse({ nights: "4", travelers: "2", roundTrip: "1" })
+    discoveryDetailContextQuerySchema.parse({
+      nights: "4",
+      travelers: "2",
+      roundTrip: "1",
+    })
   );
 });
 
@@ -373,9 +372,8 @@ test("SandboxDiscoveryProviderAdapter searches 300 hotels & 641 transports and c
   assert.equal(hotels.length, 300);
   assert.ok(transports.length >= 600);
 
-  const { SandboxDiscoveryProviderAdapter } = await import(
-    "../src/modules/discovery/discovery.adapter.js"
-  );
+  const { SandboxDiscoveryProviderAdapter } =
+    await import("../src/modules/discovery/discovery.adapter.js");
   const adapter = new SandboxDiscoveryProviderAdapter(dataClient);
 
   const allHotels = await adapter.searchHotels(
@@ -527,9 +525,7 @@ test("100-destination transport catalog removes impossible rail/air links and se
   assert.equal(munnarFlight.arrivalCity, "Kochi");
   assert.ok((munnarFlight.onwardTransferNote ?? "").includes("Munnar"));
 
-  const nubraFlight = (bySlug.get("nubra-valley") ?? []).find(
-    (r) => r.mode === "FLIGHT"
-  );
+  const nubraFlight = (bySlug.get("nubra-valley") ?? []).find((r) => r.mode === "FLIGHT");
   assert.ok(nubraFlight);
   assert.equal(nubraFlight.arrivalCode, "IXL");
   assert.equal(nubraFlight.arrivalCity, "Leh");
@@ -549,9 +545,8 @@ test("100-destination transport catalog removes impossible rail/air links and se
 });
 
 test("computeStayAndTravelEstimate preserves exact selected hotelId & transportId from inventory", async () => {
-  const { computeStayAndTravelEstimate } = await import(
-    "../src/modules/planner/planner.estimator.js"
-  );
+  const { computeStayAndTravelEstimate } =
+    await import("../src/modules/planner/planner.estimator.js");
   const { hotels, transports } = createSeededDiscoveryClient();
   const dest = loadCuratedDestinations().find((d) => d.slug === "munnar")!;
   const munnarHotels = hotels.filter((h) => h.destination.slug === "munnar");
@@ -627,7 +622,8 @@ test("HTTP /api/v1/discovery/* enforces BFF signature and validates query/quote 
       };
     };
 
-    const badHotelsPath = "/api/v1/discovery/hotels?checkIn=2027-02-10&checkOut=2027-02-05";
+    const badHotelsPath =
+      "/api/v1/discovery/hotels?checkIn=2027-02-10&checkOut=2027-02-05";
     const badHotelsRes = await fetch(`${baseUrl}${badHotelsPath}`, {
       headers: signHeaders("GET", badHotelsPath),
     });
@@ -645,9 +641,12 @@ test("HTTP /api/v1/discovery/* enforces BFF signature and validates query/quote 
     const badQuoteJson = (await badQuoteRes.json()) as { error: { code: string } };
     assert.equal(badQuoteJson.error.code, "VALIDATION_ERROR");
 
-    const badWeatherRes = await fetch(`${baseUrl}/api/v1/discovery/weather?slug=INVALID_SLUG`, {
-      headers: signHeaders("GET", "/api/v1/discovery/weather?slug=INVALID_SLUG"),
-    });
+    const badWeatherRes = await fetch(
+      `${baseUrl}/api/v1/discovery/weather?slug=INVALID_SLUG`,
+      {
+        headers: signHeaders("GET", "/api/v1/discovery/weather?slug=INVALID_SLUG"),
+      }
+    );
     assert.equal(badWeatherRes.status, 400);
 
     const islandRouteBody = JSON.stringify({
@@ -682,8 +681,10 @@ test("HTTP /api/v1/discovery/* enforces BFF signature and validates query/quote 
 });
 
 test("Open-Meteo weather validates forecast window, caches responses, and handles failures", async () => {
-  const { getDestinationWeather } = await import("../src/modules/discovery/weather.service.js");
-  const { createDefaultPlannerCacheStore } = await import("../src/modules/planner/aiQuotaAndCache.js");
+  const { getDestinationWeather } =
+    await import("../src/modules/discovery/weather.service.js");
+  const { createDefaultPlannerCacheStore } =
+    await import("../src/modules/planner/aiQuotaAndCache.js");
   const cacheStore = createDefaultPlannerCacheStore();
 
   let fetchCalls = 0;
@@ -749,7 +750,8 @@ test("Open-Meteo weather validates forecast window, caches responses, and handle
     name: "Munnar",
     lat: 10.1,
     lng: 77.1,
-    fetchFn: (async () => new Response("error", { status: 503 })) as unknown as typeof fetch,
+    fetchFn: (async () =>
+      new Response("error", { status: 503 })) as unknown as typeof fetch,
     cacheStore,
   });
   assert.equal(failed.status, "unavailable");
@@ -757,11 +759,12 @@ test("Open-Meteo weather validates forecast window, caches responses, and handle
 });
 
 test("OSRM road routing returns GeoJSON geometry, respects island/failure fallbacks, and checks references", async () => {
-  const { getRoadRouteGeometry } = await import("../src/modules/discovery/routing.service.js");
-  const { createDefaultPlannerCacheStore } = await import("../src/modules/planner/aiQuotaAndCache.js");
-  const { getOsmHotelReferencesForSlug, resolveAirportByIata } = await import(
-    "../src/shared/referenceData.js"
-  );
+  const { getRoadRouteGeometry } =
+    await import("../src/modules/discovery/routing.service.js");
+  const { createDefaultPlannerCacheStore } =
+    await import("../src/modules/planner/aiQuotaAndCache.js");
+  const { getOsmHotelReferencesForSlug, resolveAirportByIata } =
+    await import("../src/shared/referenceData.js");
   const cacheStore = createDefaultPlannerCacheStore();
 
   let osrmCalls = 0;

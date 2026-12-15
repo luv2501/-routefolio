@@ -137,9 +137,7 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
         }
       } catch (err) {
         if (!active || controller.signal.aborted) return;
-        setError(
-          err instanceof Error ? err.message : "Could not load booking details."
-        );
+        setError(err instanceof Error ? err.message : "Could not load booking details.");
       } finally {
         if (active) setLoading(false);
       }
@@ -191,10 +189,7 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
     setCancelBusy(true);
     setCancelError(null);
     try {
-      const result = await cancelBookingBff(
-        booking.id,
-        cancelReason.trim() || undefined
-      );
+      const result = await cancelBookingBff(booking.id, cancelReason.trim() || undefined);
       setBooking(result.booking);
       setRefundBanner(result.simulatedRefund);
       setCancelDialogOpen(false);
@@ -286,14 +281,14 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
 
   const succeededOrder = booking.paymentOrders?.find((o) => o.status === "SUCCEEDED");
   const isRefunded =
-    effectiveStatus === "CANCELLED" && (Boolean(refundBanner?.refunded) || Boolean(succeededOrder));
+    effectiveStatus === "CANCELLED" &&
+    (Boolean(refundBanner?.refunded) || Boolean(succeededOrder));
   const refundAmount =
     refundBanner?.amountPaise ?? succeededOrder?.amountPaise ?? booking.totalPaise;
   const refundOrderRef = refundBanner?.orderRef ?? succeededOrder?.orderRef ?? null;
 
   const canPay =
-    effectiveStatus === "HELD" &&
-    (remainingSeconds === null || remainingSeconds > 0);
+    effectiveStatus === "HELD" && (remainingSeconds === null || remainingSeconds > 0);
   const canCancel = effectiveStatus === "HELD" || effectiveStatus === "CONFIRMED";
 
   return (
@@ -316,8 +311,8 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
             Reservation Receipt &amp; Summary — No Real Charges
           </p>
           <p className="text-xs text-ink-muted">
-            This preview receipt records your reservation details and calculated INR totals.
-            No real tickets, hotel confirmations, or bank charges exist.
+            This preview receipt records your reservation details and calculated INR
+            totals. No real tickets, hotel confirmations, or bank charges exist.
           </p>
         </div>
       </div>
@@ -329,9 +324,7 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
             <span className="rounded border border-border-subtle bg-muted-surface px-2.5 py-1 font-mono text-sm font-bold text-ink">
               {booking.bookingRef}
             </span>
-            <Badge variant={statusBadgeVariant(effectiveStatus)}>
-              {effectiveStatus}
-            </Badge>
+            <Badge variant={statusBadgeVariant(effectiveStatus)}>{effectiveStatus}</Badge>
             {isRefunded ? (
               <Badge variant="neutral" icon={<RotateCcw className="h-3 w-3" />}>
                 Simulated Refund Issued
@@ -402,7 +395,10 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
       {isRefunded ? (
         <Card className="border-border-strong bg-muted-surface">
           <CardContent className="flex items-start gap-3 p-4">
-            <CheckCircle2 className="h-5 w-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+            <CheckCircle2
+              className="h-5 w-5 text-brand shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
             <div className="space-y-1">
               <p className="text-sm font-bold text-ink">
                 Simulated Refund Recorded · {formatInrFromPaise(refundAmount)}
@@ -424,7 +420,10 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
             <Card>
               <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-2.5">
-                  <Compass className="h-4 w-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                  <Compass
+                    className="h-4 w-4 text-brand shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
                   <div className="space-y-0.5">
                     <div className="text-xs font-semibold text-ink">
                       {linkedTrip ? linkedTrip.title : "Linked Saved Trip"}
@@ -465,7 +464,10 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
                     className="flex items-start justify-between gap-3 rounded-lg border border-border-subtle bg-muted-surface p-3.5"
                   >
                     <div className="flex min-w-0 items-start gap-2.5">
-                      <Icon className="h-4 w-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                      <Icon
+                        className="h-4 w-4 text-brand shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
                       <div className="min-w-0 space-y-0.5">
                         <p className="text-xs font-semibold text-ink break-words">
                           {formatBookingItemTitle(item.titleSnapshot)}
@@ -516,7 +518,8 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
                             variant={
                               order.status === "SUCCEEDED"
                                 ? "success"
-                                : order.status === "FAILED" || order.status === "CANCELLED"
+                                : order.status === "FAILED" ||
+                                    order.status === "CANCELLED"
                                   ? "warning"
                                   : "sage"
                             }
@@ -577,7 +580,10 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
                 <span>{formatInrFromPaise(booking.totalPaise)}</span>
               </div>
               <div className="rounded-md border border-border-subtle bg-surface p-3 text-[11px] text-ink-muted flex items-start gap-2">
-                <ShieldCheck className="h-4 w-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                <ShieldCheck
+                  className="h-4 w-4 text-brand shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
                 <span>
                   Preview reservation record ({booking.bookingRef}) · No real charges.
                 </span>

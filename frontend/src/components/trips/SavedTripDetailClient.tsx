@@ -19,10 +19,7 @@ import {
 import { useAuth } from "@/components/auth/AuthProvider";
 import { DestinationPhoto } from "@/components/destinations/DestinationPhoto";
 import { WeatherSummaryCard } from "@/components/destinations/WeatherSummaryCard";
-import {
-  LazyRoutefolioMap,
-  type MapPinItem,
-} from "@/components/maps/LazyRoutefolioMap";
+import { LazyRoutefolioMap, type MapPinItem } from "@/components/maps/LazyRoutefolioMap";
 import {
   useRoadRouteOverlay,
   type RoadWaypointInput,
@@ -777,7 +774,10 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
                               href={directionsUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className={buttonClasses({ variant: "outline", size: "sm" })}
+                              className={buttonClasses({
+                                variant: "outline",
+                                size: "sm",
+                              })}
                             >
                               <span>Directions in Google Maps</span>
                               <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -789,59 +789,60 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
                   );
                 })()}
 
-                {trip.curatedSpots.length > 0 ? (
-                  (() => {
-                    const unscheduled = trip.curatedSpots.filter(
-                      (s) => !isSavedSpotScheduled(days, s.name)
-                    );
-                    const effectiveSlug =
-                      unscheduled.some((s) => s.slug === spotToAddSlug)
+                {trip.curatedSpots.length > 0
+                  ? (() => {
+                      const unscheduled = trip.curatedSpots.filter(
+                        (s) => !isSavedSpotScheduled(days, s.name)
+                      );
+                      const effectiveSlug = unscheduled.some(
+                        (s) => s.slug === spotToAddSlug
+                      )
                         ? spotToAddSlug
                         : (unscheduled[0]?.slug ?? spotToAddSlug);
-                    return (
-                      <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
-                        <select
-                          aria-label="Add recommended stop to current day"
-                          value={effectiveSlug}
-                          onChange={(e) => setSpotToAddSlug(e.target.value)}
-                          disabled={unscheduled.length === 0}
-                          className="h-9 flex-1 min-w-44 rounded-md border border-border-subtle bg-surface px-2.5 text-xs text-ink disabled:opacity-60"
-                        >
-                          {trip.curatedSpots.map((spot) => {
-                            const scheduled = isSavedSpotScheduled(days, spot.name);
-                            return (
-                              <option
-                                key={spot.slug}
-                                value={spot.slug}
-                                disabled={scheduled}
-                              >
-                                {spot.name} ({spot.category} ·{" "}
-                                {formatDurationCompact(spot.defaultDurationMins)}
-                                {scheduled ? " · Already in trip" : ""})
-                              </option>
-                            );
-                          })}
-                        </select>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          disabled={unscheduled.length === 0}
-                          onClick={() =>
-                            handleAddSpotToDay(currentDay.dayNumber, effectiveSlug)
-                          }
-                        >
-                          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>
-                            {unscheduled.length === 0
-                              ? "All stops included"
-                              : `Add stop to Day ${currentDay.dayNumber}`}
-                          </span>
-                        </Button>
-                      </div>
-                    );
-                  })()
-                ) : null}
+                      return (
+                        <div className="flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
+                          <select
+                            aria-label="Add recommended stop to current day"
+                            value={effectiveSlug}
+                            onChange={(e) => setSpotToAddSlug(e.target.value)}
+                            disabled={unscheduled.length === 0}
+                            className="h-9 flex-1 min-w-44 rounded-md border border-border-subtle bg-surface px-2.5 text-xs text-ink disabled:opacity-60"
+                          >
+                            {trip.curatedSpots.map((spot) => {
+                              const scheduled = isSavedSpotScheduled(days, spot.name);
+                              return (
+                                <option
+                                  key={spot.slug}
+                                  value={spot.slug}
+                                  disabled={scheduled}
+                                >
+                                  {spot.name} ({spot.category} ·{" "}
+                                  {formatDurationCompact(spot.defaultDurationMins)}
+                                  {scheduled ? " · Already in trip" : ""})
+                                </option>
+                              );
+                            })}
+                          </select>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            disabled={unscheduled.length === 0}
+                            onClick={() =>
+                              handleAddSpotToDay(currentDay.dayNumber, effectiveSlug)
+                            }
+                          >
+                            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>
+                              {unscheduled.length === 0
+                                ? "All stops included"
+                                : `Add stop to Day ${currentDay.dayNumber}`}
+                            </span>
+                          </Button>
+                        </div>
+                      );
+                    })()
+                  : null}
               </CardContent>
             ) : null}
           </Card>

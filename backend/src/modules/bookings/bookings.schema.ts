@@ -58,7 +58,8 @@ export const createBookingSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["hotelId"],
-        message: "Select at least a sandbox stay or a sandbox transport option to create a booking.",
+        message:
+          "Select at least a sandbox stay or a sandbox transport option to create a booking.",
       });
     }
 

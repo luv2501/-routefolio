@@ -1,10 +1,7 @@
 "use client";
 
 import React from "react";
-import {
-  fetchRoadRouteGeometryBff,
-  type RoadRouteGeometry,
-} from "@/lib/discovery-api";
+import { fetchRoadRouteGeometryBff, type RoadRouteGeometry } from "@/lib/discovery-api";
 
 export interface RoadWaypointInput {
   lat: number;

@@ -250,8 +250,8 @@ export function BookingsDashboardClient() {
             My Bookings
           </h1>
           <p className="max-w-2xl text-sm text-ink-muted">
-            Track 15-minute holds, complete simulated payments, download reference receipts,
-            or cancel test reservations.
+            Track 15-minute holds, complete simulated payments, download reference
+            receipts, or cancel test reservations.
           </p>
         </div>
 
@@ -297,7 +297,9 @@ export function BookingsDashboardClient() {
               <span
                 className={cn(
                   "rounded-full px-1.5 py-0.5 text-[10px] tabular-nums",
-                  active ? "bg-surface/20 text-brand-fg" : "bg-muted-surface text-ink-muted"
+                  active
+                    ? "bg-surface/20 text-brand-fg"
+                    : "bg-muted-surface text-ink-muted"
                 )}
               >
                 {tab.count}
@@ -360,9 +362,7 @@ export function BookingsDashboardClient() {
               effStatus === "HELD" && booking.holdExpiresAt
                 ? Math.max(
                     0,
-                    Math.floor(
-                      (new Date(booking.holdExpiresAt).getTime() - nowMs) / 1000
-                    )
+                    Math.floor((new Date(booking.holdExpiresAt).getTime() - nowMs) / 1000)
                   )
                 : null;
             const latestOrder = booking.paymentOrders?.[0] ?? null;
@@ -379,9 +379,7 @@ export function BookingsDashboardClient() {
                         <span className="rounded border border-border-subtle bg-muted-surface px-2 py-0.5 font-mono text-xs font-bold text-ink">
                           {booking.bookingRef}
                         </span>
-                        <Badge variant={statusBadgeVariant(effStatus)}>
-                          {effStatus}
-                        </Badge>
+                        <Badge variant={statusBadgeVariant(effStatus)}>{effStatus}</Badge>
                         {hasPaidRefund ? (
                           <Badge variant="neutral">Simulated Refund Recorded</Badge>
                         ) : null}

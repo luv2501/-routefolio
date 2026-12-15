@@ -235,19 +235,9 @@ function resolveBusDurationMins(
   terrain: DestinationTransportProfile["terrain"]
 ): number {
   // Real Indian road winding factor vs straight-line distance
-  const windingFactor =
-    terrain === "HIMALAYAN"
-      ? 2.1
-      : terrain === "GHATS"
-        ? 1.55
-        : 1.22;
+  const windingFactor = terrain === "HIMALAYAN" ? 2.1 : terrain === "GHATS" ? 1.55 : 1.22;
   const roadKm = straightKm * windingFactor;
-  const speedKmH =
-    terrain === "HIMALAYAN"
-      ? 31
-      : terrain === "GHATS"
-        ? 38
-        : 50;
+  const speedKmH = terrain === "HIMALAYAN" ? 31 : terrain === "GHATS" ? 38 : 50;
   return Math.max(95, Math.round((roadKm / speedKmH) * 60 + 20));
 }
 
@@ -256,12 +246,7 @@ function resolveTrainDurationMins(
   terrain: DestinationTransportProfile["terrain"]
 ): number {
   const trackKm = straightKm * 1.18;
-  const speedKmH =
-    terrain === "HIMALAYAN"
-      ? 52
-      : terrain === "GHATS"
-        ? 56
-        : 64;
+  const speedKmH = terrain === "HIMALAYAN" ? 52 : terrain === "GHATS" ? 56 : 64;
   return Math.max(105, Math.round((trackKm / speedKmH) * 60 + 15));
 }
 
@@ -420,9 +405,7 @@ export function buildSandboxTransportsForDestination(
         onwardTransferNote: null,
         mode: "BUS",
         carrierName:
-          profile.terrain === "HIMALAYAN"
-            ? "MountainLine Coach"
-            : "DeccanHighway Volvo",
+          profile.terrain === "HIMALAYAN" ? "MountainLine Coach" : "DeccanHighway Volvo",
         departureTime: distanceKm > 280 ? "21:30" : "07:30",
         durationMins: busMins,
         pricePerPersonPaise: busPaise,

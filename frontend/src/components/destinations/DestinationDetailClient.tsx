@@ -27,10 +27,7 @@ import {
   TooltipTrigger,
   buttonClasses,
 } from "@/components/ui";
-import {
-  LazyRoutefolioMap,
-  type MapPinItem,
-} from "@/components/maps/LazyRoutefolioMap";
+import { LazyRoutefolioMap, type MapPinItem } from "@/components/maps/LazyRoutefolioMap";
 import { buildGoogleMapsPlaceUrl, isValidIndiaCoord } from "@/lib/maps";
 import { formatInrFromPaise } from "@/lib/auth/types";
 import {
@@ -573,9 +570,7 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
               {destination.sampleStays.length > 0 ? (
                 <div className="space-y-2 border-t border-border-subtle pt-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-ink">
-                      Sample stay estimates
-                    </span>
+                    <span className="font-semibold text-ink">Sample stay estimates</span>
                     <span className="text-[11px] text-ink-muted">Per night est.</span>
                   </div>
                   <ul className="space-y-2">
@@ -584,7 +579,9 @@ export function DestinationDetailClient({ slug }: DestinationDetailClientProps) 
                         key={stay.id}
                         className="flex items-start justify-between gap-2 text-[11px]"
                       >
-                        <span className="text-ink-muted leading-snug break-words">{stay.name}</span>
+                        <span className="text-ink-muted leading-snug break-words">
+                          {stay.name}
+                        </span>
                         <span className="font-semibold text-ink shrink-0 tabular-nums">
                           {formatInrFromPaise(stay.pricePerNightPaise)}/nt
                         </span>

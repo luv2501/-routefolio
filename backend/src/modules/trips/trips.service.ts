@@ -720,7 +720,9 @@ export async function updateOwnedTrip(
     input.transportMode ?? (prefs.optInConsent ? prefs.transportMode : "ANY");
 
   const nextSelectedHotelId =
-    input.selectedHotelId !== undefined ? input.selectedHotelId : existing.selectedHotelId;
+    input.selectedHotelId !== undefined
+      ? input.selectedHotelId
+      : existing.selectedHotelId;
   const nextSelectedTransportId =
     input.selectedTransportId !== undefined
       ? input.selectedTransportId

@@ -137,8 +137,8 @@ export default function PhotoCreditsPage() {
             </li>
             <li>
               <strong className="text-ink">Road Route Geometry:</strong> Driving routes
-              and distances computed with OSRM (BSD-2-Clause) over OpenStreetMap ODbL
-              road networks (excludes live traffic).
+              and distances computed with OSRM (BSD-2-Clause) over OpenStreetMap ODbL road
+              networks (excludes live traffic).
             </li>
             <li>
               <strong className="text-ink">Airports &amp; Property References:</strong>{" "}

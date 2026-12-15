@@ -44,11 +44,13 @@ export const discoveryHotelsQuerySchema = z
   .object({
     q: optionalTrimmedString(80),
     destination: z.preprocess(
-      (v) => (typeof v === "string" && v.trim() !== "" ? v.trim().toLowerCase() : undefined),
+      (v) =>
+        typeof v === "string" && v.trim() !== "" ? v.trim().toLowerCase() : undefined,
       z.string().regex(SLUG_RE).optional()
     ),
     tier: z.preprocess(
-      (v) => (typeof v === "string" && v.trim() !== "" ? v.trim().toUpperCase() : undefined),
+      (v) =>
+        typeof v === "string" && v.trim() !== "" ? v.trim().toUpperCase() : undefined,
       z.enum(STAY_TIERS).optional()
     ),
     checkIn: z.preprocess(
@@ -94,12 +96,14 @@ export type DiscoveryHotelsQuery = z.infer<typeof discoveryHotelsQuerySchema>;
 export const discoveryTransportsQuerySchema = z.object({
   q: optionalTrimmedString(80),
   destination: z.preprocess(
-    (v) => (typeof v === "string" && v.trim() !== "" ? v.trim().toLowerCase() : undefined),
+    (v) =>
+      typeof v === "string" && v.trim() !== "" ? v.trim().toLowerCase() : undefined,
     z.string().regex(SLUG_RE).optional()
   ),
   origin: optionalTrimmedString(64),
   mode: z.preprocess(
-    (v) => (typeof v === "string" && v.trim() !== "" ? v.trim().toUpperCase() : undefined),
+    (v) =>
+      typeof v === "string" && v.trim() !== "" ? v.trim().toUpperCase() : undefined,
     z.enum(TRANSPORT_MODES).optional()
   ),
   departDate: z.preprocess(
@@ -159,7 +163,8 @@ export const discoveryQuoteRequestSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["hotelId"],
-        message: "Select at least one sandbox stay or transport route to calculate a quote.",
+        message:
+          "Select at least one sandbox stay or transport route to calculate a quote.",
       });
     }
   });

@@ -15,14 +15,7 @@ const WEATHER_GLOBAL_DAILY_LIMIT = 8000;
 const inFlightWeatherRequests = new Map<string, Promise<DestinationWeatherDto>>();
 
 export type WeatherConditionCategory =
-  | "clear"
-  | "partly_cloudy"
-  | "cloudy"
-  | "fog"
-  | "drizzle"
-  | "rain"
-  | "storm"
-  | "snow";
+  "clear" | "partly_cloudy" | "cloudy" | "fog" | "drizzle" | "rain" | "storm" | "snow";
 
 export interface WeatherDailyForecastDto {
   date: string;
@@ -91,7 +84,8 @@ export function describeWmoWeatherCode(code: number): {
   category: WeatherConditionCategory;
 } {
   if (code === 0) return { label: "Clear sky", category: "clear" };
-  if (code === 1 || code === 2) return { label: "Partly cloudy", category: "partly_cloudy" };
+  if (code === 1 || code === 2)
+    return { label: "Partly cloudy", category: "partly_cloudy" };
   if (code === 3) return { label: "Overcast", category: "cloudy" };
   if (code === 45 || code === 48) return { label: "Fog or mist", category: "fog" };
   if (code >= 51 && code <= 57) return { label: "Light drizzle", category: "drizzle" };
@@ -177,7 +171,8 @@ function buildUnavailableWeather(params: {
     destinationSlug: params.slug,
     destinationName: params.name,
     provider: "Open-Meteo",
-    attribution: "Weather data by Open-Meteo.com (CC BY 4.0) using national weather models",
+    attribution:
+      "Weather data by Open-Meteo.com (CC BY 4.0) using national weather models",
     attributionUrl: "https://open-meteo.com/",
     forecastWindowDays: 16,
     current: null,
@@ -242,7 +237,11 @@ export async function getDestinationWeather(params: {
     const shared = await existingInFlight;
     return {
       ...shared,
-      requestedRange: buildRangeAssessment(shared.daily, params.startDate, params.endDate),
+      requestedRange: buildRangeAssessment(
+        shared.daily,
+        params.startDate,
+        params.endDate
+      ),
     };
   }
 
@@ -252,7 +251,10 @@ export async function getDestinationWeather(params: {
         incrementRateLimitCounter("openmeteo:global:rpm", 60),
         incrementRateLimitCounter("openmeteo:global:day", 86400),
       ]);
-      if (rpmRl.count > WEATHER_GLOBAL_RPM_LIMIT || dayRl.count > WEATHER_GLOBAL_DAILY_LIMIT) {
+      if (
+        rpmRl.count > WEATHER_GLOBAL_RPM_LIMIT ||
+        dayRl.count > WEATHER_GLOBAL_DAILY_LIMIT
+      ) {
         return buildUnavailableWeather(params);
       }
 
@@ -297,7 +299,13 @@ export async function getDestinationWeather(params: {
           const code = data.daily.weather_code[i] ?? 0;
           const rainProb = data.daily.precipitation_probability_max?.[i] ?? null;
 
-          if (!date || minT === null || minT === undefined || maxT === null || maxT === undefined) {
+          if (
+            !date ||
+            minT === null ||
+            minT === undefined ||
+            maxT === null ||
+            maxT === undefined
+          ) {
             continue;
           }
           const desc = describeWmoWeatherCode(code);
@@ -305,7 +313,8 @@ export async function getDestinationWeather(params: {
             date,
             minTempC: Math.round(minT),
             maxTempC: Math.round(maxT),
-            rainProbPct: rainProb !== null && rainProb !== undefined ? Math.round(rainProb) : null,
+            rainProbPct:
+              rainProb !== null && rainProb !== undefined ? Math.round(rainProb) : null,
             weatherCode: code,
             conditionLabel: desc.label,
             category: desc.category,
@@ -338,7 +347,8 @@ export async function getDestinationWeather(params: {
         destinationSlug: params.slug,
         destinationName: params.name,
         provider: "Open-Meteo",
-        attribution: "Weather data by Open-Meteo.com (CC BY 4.0) using national weather models",
+        attribution:
+          "Weather data by Open-Meteo.com (CC BY 4.0) using national weather models",
         attributionUrl: "https://open-meteo.com/",
         forecastWindowDays: 16,
         current,

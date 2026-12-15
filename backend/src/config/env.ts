@@ -96,19 +96,11 @@ const envSchema = z.object({
   GEMINI_TIMEOUT_MS: z.coerce.number().int().min(1000).max(30000).default(9000),
   GROQ_API_KEY: z.string().optional(),
   GROQ_MODEL: z.string().trim().min(1).default("openai/gpt-oss-20b"),
-  GROQ_API_BASE_URL: z
-    .string()
-    .optional()
-    .default("https://api.groq.com/openai/v1"),
+  GROQ_API_BASE_URL: z.string().optional().default("https://api.groq.com/openai/v1"),
   OPENROUTER_API_KEY: z.string().optional(),
   OPENROUTER_MODEL: z.string().trim().min(1).default("openrouter/free"),
-  OPENROUTER_API_BASE_URL: z
-    .string()
-    .optional()
-    .default("https://openrouter.ai/api/v1"),
-  AI_PRIMARY_PROVIDER: z
-    .enum(["auto", "gemini", "groq", "openrouter"])
-    .default("auto"),
+  OPENROUTER_API_BASE_URL: z.string().optional().default("https://openrouter.ai/api/v1"),
+  AI_PRIMARY_PROVIDER: z.enum(["auto", "gemini", "groq", "openrouter"]).default("auto"),
   AI_GLOBAL_DAILY_QUOTA: z.coerce.number().int().min(1).max(10000).default(400),
   AI_GLOBAL_RPM_QUOTA: z.coerce.number().int().min(1).max(500).default(10),
   AI_ACTOR_DAILY_QUOTA: z.coerce.number().int().min(1).max(500).default(25),

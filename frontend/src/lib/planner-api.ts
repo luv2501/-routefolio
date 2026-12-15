@@ -13,11 +13,7 @@ export type PlannerTransportMode = "ANY" | "FLIGHT" | "TRAIN" | "BUS";
 export type TripPaceCode = "RELAXED" | "BALANCED" | "FAST";
 export type StopTimeSlot = "Morning" | "Afternoon" | "Evening";
 
-export type PlannerAiProviderName =
-  | "gemini"
-  | "groq"
-  | "openrouter"
-  | "deterministic";
+export type PlannerAiProviderName = "gemini" | "groq" | "openrouter" | "deterministic";
 
 export interface PlannerAiMeta {
   provider: PlannerAiProviderName;

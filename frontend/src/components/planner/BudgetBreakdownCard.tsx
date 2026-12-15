@@ -125,7 +125,8 @@ export function BudgetBreakdownCard({
               estimate.sampleTransport.arrivalCode &&
               estimate.sampleTransport.mode !== "BUS"
                 ? `${estimate.sampleTransport.originCity} (${estimate.sampleTransport.originCode}) → ${
-                    estimate.sampleTransport.arrivalCity ?? estimate.sampleTransport.originCity
+                    estimate.sampleTransport.arrivalCity ??
+                    estimate.sampleTransport.originCity
                   } (${estimate.sampleTransport.arrivalCode})`
                 : `from ${estimate.sampleTransport.originCity}`}
             </p>

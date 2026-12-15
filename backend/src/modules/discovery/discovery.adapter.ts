@@ -427,9 +427,7 @@ export class SandboxDiscoveryProviderAdapter implements DiscoveryProviderAdapter
     const byId = UUID_RE.test(idOrCode);
 
     const row = (await prisma.sandboxHotel.findFirst({
-      where: byId
-        ? { id: idOrCode, isActive: true }
-        : { code: idOrCode, isActive: true },
+      where: byId ? { id: idOrCode, isActive: true } : { code: idOrCode, isActive: true },
       select: HOTEL_SELECT,
     })) as DiscoveryHotelRow | null;
 
@@ -484,7 +482,9 @@ export class SandboxDiscoveryProviderAdapter implements DiscoveryProviderAdapter
     }
 
     if (query.origin) {
-      baseConditions.push({ originCity: { contains: query.origin, mode: "insensitive" } });
+      baseConditions.push({
+        originCity: { contains: query.origin, mode: "insensitive" },
+      });
     }
 
     if (query.maxPricePaise !== undefined) {
@@ -573,9 +573,7 @@ export class SandboxDiscoveryProviderAdapter implements DiscoveryProviderAdapter
     const byId = UUID_RE.test(idOrCode);
 
     const row = (await prisma.sandboxTransport.findFirst({
-      where: byId
-        ? { id: idOrCode, isActive: true }
-        : { code: idOrCode, isActive: true },
+      where: byId ? { id: idOrCode, isActive: true } : { code: idOrCode, isActive: true },
       select: TRANSPORT_SELECT,
     })) as DiscoveryTransportRow | null;
 

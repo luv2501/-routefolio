@@ -147,13 +147,10 @@ export async function updateAdminBookingStatusBff(
   bookingId: string,
   payload: { status: "CANCELLED" | "CONFIRMED" | "EXPIRED"; reason?: string }
 ): Promise<AdminBookingItemSummaryDto> {
-  const res = await bffFetch(
-    `/admin/bookings/${encodeURIComponent(bookingId)}/status`,
-    {
-      method: "POST",
-      body: JSON.stringify(payload),
-    }
-  );
+  const res = await bffFetch(`/admin/bookings/${encodeURIComponent(bookingId)}/status`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
   if (!res.ok) {
     const err = await readApiError(res, "Could not update booking status.");
     throw new Error(err.message);

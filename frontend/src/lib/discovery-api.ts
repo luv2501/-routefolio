@@ -6,10 +6,7 @@ export type StayTierCode = "BUDGET" | "BALANCED" | "COMFORT";
 
 export type HotelSortOption = "price_asc" | "price_desc" | "tier" | "name_asc";
 export type TransportSortOption =
-  | "price_asc"
-  | "price_desc"
-  | "duration_asc"
-  | "departure_asc";
+  "price_asc" | "price_desc" | "duration_asc" | "departure_asc";
 
 export interface DiscoveryDestinationSummary {
   id: string;
@@ -61,14 +58,7 @@ export interface OsmHotelReference {
 }
 
 export type WeatherConditionCategory =
-  | "clear"
-  | "partly_cloudy"
-  | "cloudy"
-  | "fog"
-  | "drizzle"
-  | "rain"
-  | "storm"
-  | "snow";
+  "clear" | "partly_cloudy" | "cloudy" | "fog" | "drizzle" | "rain" | "storm" | "snow";
 
 export interface WeatherDailyForecast {
   date: string;

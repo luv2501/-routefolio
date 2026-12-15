@@ -3,13 +3,19 @@ import crypto from "node:crypto";
 import type { AddressInfo } from "node:net";
 import test from "node:test";
 import type { AuthContext } from "../src/middlewares/auth.js";
-import type { BookingsDataClient, BookingsTxClient } from "../src/modules/bookings/bookings.service.js";
+import type {
+  BookingsDataClient,
+  BookingsTxClient,
+} from "../src/modules/bookings/bookings.service.js";
 import {
   createPaymentOrderSchema,
   paymentOrderIdParamsSchema,
   simulatePaymentSchema,
 } from "../src/modules/payments/payments.schema.js";
-import type { PaymentsDataClient, PaymentsTxClient } from "../src/modules/payments/payments.service.js";
+import type {
+  PaymentsDataClient,
+  PaymentsTxClient,
+} from "../src/modules/payments/payments.service.js";
 import { computeBffSignature, sha256Hex } from "../src/shared/hmac.js";
 
 const TEST_BFF_SECRET = "test-payments-bff-secret-min-32-chars-01";
@@ -139,7 +145,8 @@ function createSharedSandboxDb(clock: { current: Date }) {
         const match = bookings.find((b) => {
           if (where.id && b.id !== where.id) return false;
           if (where.userId && b.userId !== where.userId) return false;
-          if (where.idempotencyKey && b.idempotencyKey !== where.idempotencyKey) return false;
+          if (where.idempotencyKey && b.idempotencyKey !== where.idempotencyKey)
+            return false;
           if (where.bookingRef && b.bookingRef !== where.bookingRef) return false;
           return true;
         });
@@ -165,7 +172,8 @@ function createSharedSandboxDb(clock: { current: Date }) {
       async create({ data }) {
         const bookingId = crypto.randomUUID();
         const nestedItems =
-          (data.items as { create?: Array<Record<string, unknown>> } | undefined)?.create ?? [];
+          (data.items as { create?: Array<Record<string, unknown>> } | undefined)
+            ?.create ?? [];
         const rec = {
           id: bookingId,
           userId: String(data.userId),
@@ -210,7 +218,8 @@ function createSharedSandboxDb(clock: { current: Date }) {
           if (singleId && b.id !== singleId) continue;
           if (where.userId && b.userId !== where.userId) continue;
           if (statuses && !statuses.includes(b.status)) continue;
-          if (lte && (!b.holdExpiresAt || b.holdExpiresAt.getTime() > lte.getTime())) continue;
+          if (lte && (!b.holdExpiresAt || b.holdExpiresAt.getTime() > lte.getTime()))
+            continue;
           if (
             Array.isArray(where.OR) &&
             b.holdExpiresAt !== null &&
@@ -275,7 +284,8 @@ function createSharedSandboxDb(clock: { current: Date }) {
         };
         paymentOrders.push(rec);
         const nestedEvents =
-          (data.events as { create?: Array<Record<string, unknown>> } | undefined)?.create ?? [];
+          (data.events as { create?: Array<Record<string, unknown>> } | undefined)
+            ?.create ?? [];
         for (const ev of nestedEvents) {
           paymentEvents.push({
             id: crypto.randomUUID(),
@@ -326,9 +336,7 @@ function createSharedSandboxDb(clock: { current: Date }) {
     },
     auditLog: {
       async create({ data }) {
-        auditLogs.push(
-          structuredClone(data) as (typeof auditLogs)[number]
-        );
+        auditLogs.push(structuredClone(data) as (typeof auditLogs)[number]);
         return data;
       },
     },
@@ -400,7 +408,10 @@ test("Payment Zod schemas enforce mock methods and reject real card/UPI identifi
     true
   );
 
-  assert.equal(paymentOrderIdParamsSchema.safeParse({ orderId: "invalid" }).success, false);
+  assert.equal(
+    paymentOrderIdParamsSchema.safeParse({ orderId: "invalid" }).success,
+    false
+  );
 });
 
 test("HTTP /api/v1/payments and cancel routes enforce BFF integrity and auth boundaries", async () => {
@@ -483,21 +494,14 @@ test("HTTP /api/v1/payments and cancel routes enforce BFF integrity and auth bou
 });
 
 test("Payment simulator handles order creation, FAILED -> SUCCEEDED retry, expiry rejection, cancellation refund, and ownership isolation", async () => {
-  const { cancelOwnedBooking, createHeldBooking, getOwnedBookingById } = await import(
-    "../src/modules/bookings/bookings.service.js"
-  );
-  const { createPaymentOrder, simulatePaymentOutcome } = await import(
-    "../src/modules/payments/payments.service.js"
-  );
+  const { cancelOwnedBooking, createHeldBooking, getOwnedBookingById } =
+    await import("../src/modules/bookings/bookings.service.js");
+  const { createPaymentOrder, simulatePaymentOutcome } =
+    await import("../src/modules/payments/payments.service.js");
 
   const clock = { current: new Date("2027-02-10T10:00:00.000Z") };
-  const {
-    bookingsPrisma,
-    paymentsPrisma,
-    paymentOrders,
-    paymentEvents,
-    auditLogs,
-  } = createSharedSandboxDb(clock);
+  const { bookingsPrisma, paymentsPrisma, paymentOrders, paymentEvents, auditLogs } =
+    createSharedSandboxDb(clock);
   const authA = makeAuth(USER_A_ID);
   const authB = makeAuth(USER_B_ID);
 
@@ -521,7 +525,11 @@ test("Payment simulator handles order creation, FAILED -> SUCCEEDED retry, expir
       createPaymentOrder(
         authB,
         { bookingId: hold.booking.id, mockMethod: "SIM_UPI" },
-        { prisma: paymentsPrisma, now: () => clock.current, signingSecret: TEST_BFF_SECRET }
+        {
+          prisma: paymentsPrisma,
+          now: () => clock.current,
+          signingSecret: TEST_BFF_SECRET,
+        }
       ),
     (err: unknown) => (err as { code?: string }).code === "BOOKING_NOT_FOUND"
   );
@@ -553,7 +561,11 @@ test("Payment simulator handles order creation, FAILED -> SUCCEEDED retry, expir
         authB,
         order1.paymentOrder.id,
         { outcome: "SUCCEEDED" },
-        { prisma: paymentsPrisma, now: () => clock.current, signingSecret: TEST_BFF_SECRET }
+        {
+          prisma: paymentsPrisma,
+          now: () => clock.current,
+          signingSecret: TEST_BFF_SECRET,
+        }
       ),
     (err: unknown) => (err as { code?: string }).code === "PAYMENT_ORDER_NOT_FOUND"
   );
@@ -597,8 +609,16 @@ test("Payment simulator handles order creation, FAILED -> SUCCEEDED retry, expir
   assert.equal(confirmedAttempt.paymentOrder.status, "SUCCEEDED");
   assert.equal(confirmedAttempt.bookingStatus, "CONFIRMED");
   assert.equal(confirmedAttempt.retryable, false);
-  assert.ok(auditLogs.some((a) => a.action === "BOOKING_CONFIRMED" && a.resourceId === hold.booking.id));
-  assert.ok(auditLogs.some((a) => a.action === "PAYMENT_SUCCEEDED" && a.resourceId === order2.paymentOrder.id));
+  assert.ok(
+    auditLogs.some(
+      (a) => a.action === "BOOKING_CONFIRMED" && a.resourceId === hold.booking.id
+    )
+  );
+  assert.ok(
+    auditLogs.some(
+      (a) => a.action === "PAYMENT_SUCCEEDED" && a.resourceId === order2.paymentOrder.id
+    )
+  );
 
   // Reject duplicate confirmation on already SUCCEEDED order / CONFIRMED booking
   await assert.rejects(
@@ -607,7 +627,11 @@ test("Payment simulator handles order creation, FAILED -> SUCCEEDED retry, expir
         authA,
         order2.paymentOrder.id,
         { outcome: "SUCCEEDED" },
-        { prisma: paymentsPrisma, now: () => clock.current, signingSecret: TEST_BFF_SECRET }
+        {
+          prisma: paymentsPrisma,
+          now: () => clock.current,
+          signingSecret: TEST_BFF_SECRET,
+        }
       ),
     (err: unknown) => (err as { code?: string }).code === "PAYMENT_ALREADY_SUCCEEDED"
   );
@@ -625,11 +649,21 @@ test("Payment simulator handles order creation, FAILED -> SUCCEEDED retry, expir
   assert.equal(cancelledConfirmed.simulatedRefund.orderRef, order2.paymentOrder.orderRef);
   assert.ok(
     paymentEvents.some(
-      (e) => e.paymentOrderId === order2.paymentOrder.id && e.eventType === "PAYMENT_REFUND_SIMULATED"
+      (e) =>
+        e.paymentOrderId === order2.paymentOrder.id &&
+        e.eventType === "PAYMENT_REFUND_SIMULATED"
     )
   );
-  assert.ok(auditLogs.some((a) => a.action === "PAYMENT_REFUNDED" && a.resourceId === order2.paymentOrder.id));
-  assert.ok(auditLogs.some((a) => a.action === "BOOKING_CANCELLED" && a.resourceId === hold.booking.id));
+  assert.ok(
+    auditLogs.some(
+      (a) => a.action === "PAYMENT_REFUNDED" && a.resourceId === order2.paymentOrder.id
+    )
+  );
+  assert.ok(
+    auditLogs.some(
+      (a) => a.action === "BOOKING_CANCELLED" && a.resourceId === hold.booking.id
+    )
+  );
 
   // Reject re-cancelling already CANCELLED booking
   await assert.rejects(
@@ -673,7 +707,11 @@ test("Payment simulator handles order creation, FAILED -> SUCCEEDED retry, expir
         authA,
         pendingOrder.paymentOrder.id,
         { outcome: "SUCCEEDED" },
-        { prisma: paymentsPrisma, now: () => clock.current, signingSecret: TEST_BFF_SECRET }
+        {
+          prisma: paymentsPrisma,
+          now: () => clock.current,
+          signingSecret: TEST_BFF_SECRET,
+        }
       ),
     (err: unknown) => (err as { code?: string }).code === "BOOKING_EXPIRED"
   );
@@ -694,7 +732,11 @@ test("Payment simulator handles order creation, FAILED -> SUCCEEDED retry, expir
       createPaymentOrder(
         authA,
         { bookingId: expiringHold.booking.id, mockMethod: "SIM_UPI" },
-        { prisma: paymentsPrisma, now: () => clock.current, signingSecret: TEST_BFF_SECRET }
+        {
+          prisma: paymentsPrisma,
+          now: () => clock.current,
+          signingSecret: TEST_BFF_SECRET,
+        }
       ),
     (err: unknown) => (err as { code?: string }).code === "BOOKING_EXPIRED"
   );

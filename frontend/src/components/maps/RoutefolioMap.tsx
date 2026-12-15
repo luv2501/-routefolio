@@ -13,12 +13,7 @@ import {
 } from "@/lib/maps";
 import { cn } from "@/lib/utils";
 
-export type MapPinKind =
-  | "destination"
-  | "attraction"
-  | "gateway"
-  | "origin"
-  | "sequence";
+export type MapPinKind = "destination" | "attraction" | "gateway" | "origin" | "sequence";
 
 export interface MapPinItem {
   id: string;
@@ -53,8 +48,8 @@ function canCreateWebGLContext(): boolean {
     const canvas = document.createElement("canvas");
     return Boolean(
       canvas.getContext("webgl2") ||
-        canvas.getContext("webgl") ||
-        canvas.getContext("experimental-webgl")
+      canvas.getContext("webgl") ||
+      canvas.getContext("experimental-webgl")
     );
   } catch {
     return false;
@@ -225,10 +220,8 @@ export default function RoutefolioMap({
     validPins[0]?.id ?? null
   );
 
-  const activePinId =
-    selectedPinId !== undefined ? selectedPinId : internalSelectedId;
-  const activePin =
-    validPins.find((p) => p.id === activePinId) ?? validPins[0] ?? null;
+  const activePinId = selectedPinId !== undefined ? selectedPinId : internalSelectedId;
+  const activePin = validPins.find((p) => p.id === activePinId) ?? validPins[0] ?? null;
 
   const handleSelect = React.useCallback(
     (pinId: string) => {
@@ -297,10 +290,7 @@ export default function RoutefolioMap({
       return;
     }
 
-    map.addControl(
-      new maplibregl.NavigationControl({ showCompass: false }),
-      "top-right"
-    );
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
     map.on("error", () => {
       // Only fall back if initial map failed cleanly without throwing uncaught rejections
@@ -376,7 +366,14 @@ export default function RoutefolioMap({
     if (map.isStyleLoaded()) {
       applySequenceOverlay(map, validPins, showSequencePolyline, darkTheme, roadRoute);
     }
-  }, [validPins, activePin?.id, handleSelect, showSequencePolyline, darkTheme, roadRoute]);
+  }, [
+    validPins,
+    activePin?.id,
+    handleSelect,
+    showSequencePolyline,
+    darkTheme,
+    roadRoute,
+  ]);
 
   // Smooth pan when parent highlights a pin from stop cards
   React.useEffect(() => {

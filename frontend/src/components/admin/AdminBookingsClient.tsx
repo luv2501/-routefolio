@@ -89,13 +89,9 @@ export function AdminBookingsClient() {
         reason: "Cancelled by administrator via Admin Portal",
       });
       setBookings((prev) => prev.map((b) => (b.id === booking.id ? updated : b)));
-      setActionMsg(
-        `Updated ${booking.bookingRef} to CANCELLED (audit log recorded).`
-      );
+      setActionMsg(`Updated ${booking.bookingRef} to CANCELLED (audit log recorded).`);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Could not cancel selected booking."
-      );
+      setError(err instanceof Error ? err.message : "Could not cancel selected booking.");
     } finally {
       setBusyId(null);
     }
@@ -198,7 +194,8 @@ export function AdminBookingsClient() {
                     </div>
                     <CardTitle className="text-sm pt-1">
                       Lead: {booking.leadTravelerName} · Account:{" "}
-                      {booking.user.email || booking.user.displayName} ({booking.user.role})
+                      {booking.user.email || booking.user.displayName} (
+                      {booking.user.role})
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex flex-col gap-2 pt-0 sm:flex-row sm:items-center sm:justify-between">

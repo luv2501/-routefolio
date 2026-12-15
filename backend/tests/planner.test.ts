@@ -858,10 +858,10 @@ test("OpenAI-compatible providers (Groq/OpenRouter) chain cleanly, preserve grou
     createOpenRouterPlannerProvider,
     GeminiPlannerProvider,
   } = await import("../src/modules/planner/aiProvider.js");
-  const { resetTestPlannerCache } = await import("../src/modules/planner/aiQuotaAndCache.js");
-  const { generateTripPlan, getPlannerStatus, suggestCopilotPatch } = await import(
-    "../src/modules/planner/planner.service.js"
-  );
+  const { resetTestPlannerCache } =
+    await import("../src/modules/planner/aiQuotaAndCache.js");
+  const { generateTripPlan, getPlannerStatus, suggestCopilotPatch } =
+    await import("../src/modules/planner/planner.service.js");
   resetTestPlannerCache();
 
   const { rows, dataClient } = createSeededCatalogPlannerClient();
@@ -1066,11 +1066,12 @@ test("OpenAI-compatible providers (Groq/OpenRouter) chain cleanly, preserve grou
 });
 
 test("Deterministic planner/Copilot prevent duplicate attractions, fix Gangtok/hotel names, and handle exhausted spots honestly", async () => {
-  const { DeterministicPlannerProvider } = await import("../src/modules/planner/aiProvider.js");
-  const { resetTestPlannerCache } = await import("../src/modules/planner/aiQuotaAndCache.js");
-  const { generateTripPlan, suggestCopilotPatch } = await import(
-    "../src/modules/planner/planner.service.js"
-  );
+  const { DeterministicPlannerProvider } =
+    await import("../src/modules/planner/aiProvider.js");
+  const { resetTestPlannerCache } =
+    await import("../src/modules/planner/aiQuotaAndCache.js");
+  const { generateTripPlan, suggestCopilotPatch } =
+    await import("../src/modules/planner/planner.service.js");
   resetTestPlannerCache();
 
   const { rows, dataClient } = createSeededCatalogPlannerClient();
@@ -1133,7 +1134,10 @@ test("Deterministic planner/Copilot prevent duplicate attractions, fix Gangtok/h
   const addedUnverified = recActivityPatch.proposedDays[1]!.stops.find(
     (s) => s.isUnverified === true
   );
-  assert.ok(addedUnverified, "Should add unverified destination activity without fabricated coords");
+  assert.ok(
+    addedUnverified,
+    "Should add unverified destination activity without fabricated coords"
+  );
   assert.equal(addedUnverified.lat, null);
   assert.equal(addedUnverified.lng, null);
 
@@ -1242,7 +1246,9 @@ test("Deterministic planner/Copilot prevent duplicate attractions, fix Gangtok/h
   assert.equal(removePatch.hasChanges, true);
   assert.ok(removePatch.summary.includes("removed"));
   assert.equal(
-    removePatch.proposedDays.flatMap((d) => d.stops).some((s) => s.title === targetStopTitle),
+    removePatch.proposedDays
+      .flatMap((d) => d.stops)
+      .some((s) => s.title === targetStopTitle),
     false
   );
 
@@ -1287,11 +1293,12 @@ test("Deterministic planner/Copilot prevent duplicate attractions, fix Gangtok/h
 });
 
 test("Copilot attraction matching avoids generic-noun cross-matches and clarifies ambiguities across destinations", async () => {
-  const { DeterministicPlannerProvider } = await import("../src/modules/planner/aiProvider.js");
-  const { resetTestPlannerCache } = await import("../src/modules/planner/aiQuotaAndCache.js");
-  const { generateTripPlan, suggestCopilotPatch } = await import(
-    "../src/modules/planner/planner.service.js"
-  );
+  const { DeterministicPlannerProvider } =
+    await import("../src/modules/planner/aiProvider.js");
+  const { resetTestPlannerCache } =
+    await import("../src/modules/planner/aiQuotaAndCache.js");
+  const { generateTripPlan, suggestCopilotPatch } =
+    await import("../src/modules/planner/planner.service.js");
   resetTestPlannerCache();
 
   const { dataClient } = createSeededCatalogPlannerClient();
@@ -1378,15 +1385,21 @@ test("Copilot attraction matching avoids generic-noun cross-matches and clarifie
   );
   assert.equal(exactRemove.hasChanges, true);
   assert.equal(
-    exactRemove.proposedDays.some((d) => d.stops.some((s) => s.title === "Rumtek Monastery")),
+    exactRemove.proposedDays.some((d) =>
+      d.stops.some((s) => s.title === "Rumtek Monastery")
+    ),
     false
   );
   assert.equal(
-    exactRemove.proposedDays.find((d) => d.dayNumber === 2)?.stops.some((s) => s.title === "Enchey Monastery"),
+    exactRemove.proposedDays
+      .find((d) => d.dayNumber === 2)
+      ?.stops.some((s) => s.title === "Enchey Monastery"),
     true
   );
   assert.equal(
-    exactRemove.proposedDays.find((d) => d.dayNumber === 1)?.stops.some((s) => s.title === "MG Marg"),
+    exactRemove.proposedDays
+      .find((d) => d.dayNumber === 1)
+      ?.stops.some((s) => s.title === "MG Marg"),
     true
   );
 
@@ -1485,15 +1498,21 @@ test("Copilot attraction matching avoids generic-noun cross-matches and clarifie
     2
   );
   assert.equal(
-    replaceFatehSagar.proposedDays.find((d) => d.dayNumber === 1)?.stops.some((s) => s.title === "Lake Pichola"),
+    replaceFatehSagar.proposedDays
+      .find((d) => d.dayNumber === 1)
+      ?.stops.some((s) => s.title === "Lake Pichola"),
     true
   );
   assert.equal(
-    replaceFatehSagar.proposedDays.find((d) => d.dayNumber === 2)?.stops.some((s) => s.title === "Fateh Sagar Lake"),
+    replaceFatehSagar.proposedDays
+      .find((d) => d.dayNumber === 2)
+      ?.stops.some((s) => s.title === "Fateh Sagar Lake"),
     false
   );
   assert.equal(
-    replaceFatehSagar.proposedDays.find((d) => d.dayNumber === 2)?.stops.some((s) => s.title === "Jagdish Temple"),
+    replaceFatehSagar.proposedDays
+      .find((d) => d.dayNumber === 2)
+      ?.stops.some((s) => s.title === "Jagdish Temple"),
     true
   );
 
@@ -1533,11 +1552,15 @@ test("Copilot attraction matching avoids generic-noun cross-matches and clarifie
   );
   assert.equal(moveTempleToDay3.hasChanges, true);
   assert.equal(
-    moveTempleToDay3.proposedDays.find((d) => d.dayNumber === 2)?.stops.some((s) => s.title === "Jagdish Temple"),
+    moveTempleToDay3.proposedDays
+      .find((d) => d.dayNumber === 2)
+      ?.stops.some((s) => s.title === "Jagdish Temple"),
     false
   );
   assert.equal(
-    moveTempleToDay3.proposedDays.find((d) => d.dayNumber === 3)?.stops.some((s) => s.title === "Jagdish Temple"),
+    moveTempleToDay3.proposedDays
+      .find((d) => d.dayNumber === 3)
+      ?.stops.some((s) => s.title === "Jagdish Temple"),
     true
   );
   assert.deepEqual(
@@ -1564,11 +1587,17 @@ test("Copilot attraction matching avoids generic-noun cross-matches and clarifie
   );
   assert.equal(rearrangeDay1.hasChanges, true);
   assert.deepEqual(
-    rearrangeDay1.proposedDays[1]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title })),
+    rearrangeDay1.proposedDays[1]?.stops.map((s) => ({
+      timeSlot: s.timeSlot,
+      title: s.title,
+    })),
     udaipurSimilarDays[1]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title }))
   );
   assert.deepEqual(
-    rearrangeDay1.proposedDays[2]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title })),
+    rearrangeDay1.proposedDays[2]?.stops.map((s) => ({
+      timeSlot: s.timeSlot,
+      title: s.title,
+    })),
     udaipurSimilarDays[2]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title }))
   );
 
@@ -1617,11 +1646,18 @@ test("Copilot attraction matching avoids generic-noun cross-matches and clarifie
         currentDays: udaipurSimilarDays,
       },
     },
-    { dataClient, primaryProvider: scopedGuardProvider, cacheStore: createMemoryCacheStore().store }
+    {
+      dataClient,
+      primaryProvider: scopedGuardProvider,
+      cacheStore: createMemoryCacheStore().store,
+    }
   );
   assert.equal(guardedLivePatch.hasChanges, true);
   assert.deepEqual(
-    guardedLivePatch.proposedDays[0]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title })),
+    guardedLivePatch.proposedDays[0]?.stops.map((s) => ({
+      timeSlot: s.timeSlot,
+      title: s.title,
+    })),
     udaipurSimilarDays[0]?.stops.map((s) => ({ timeSlot: s.timeSlot, title: s.title }))
   );
   assert.equal(
@@ -1646,7 +1682,11 @@ test("Copilot attraction matching avoids generic-noun cross-matches and clarifie
         currentDays: udaipurSimilarDays,
       },
     },
-    { dataClient, primaryProvider: scopedGuardProvider, cacheStore: createMemoryCacheStore().store }
+    {
+      dataClient,
+      primaryProvider: scopedGuardProvider,
+      cacheStore: createMemoryCacheStore().store,
+    }
   );
   assert.equal(ambiguousLiveGuardPatch.hasChanges, false);
   assert.match(ambiguousLiveGuardPatch.summary, /Jagdish Temple/i);

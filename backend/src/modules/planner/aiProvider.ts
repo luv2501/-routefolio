@@ -23,11 +23,7 @@ import {
   type AiDestinationPlanOutput,
 } from "./planner.schema.js";
 
-export type PlannerAiProviderName =
-  | "gemini"
-  | "groq"
-  | "openrouter"
-  | "deterministic";
+export type PlannerAiProviderName = "gemini" | "groq" | "openrouter" | "deterministic";
 
 export type AiFailureCode =
   | "PROVIDER_UNAVAILABLE"
@@ -408,7 +404,10 @@ export class GeminiPlannerProvider implements PlannerAiProvider {
     responseSchema: Record<string, unknown>;
   }): Promise<unknown> {
     if (!this.apiKey) {
-      throw new AiProviderError("PROVIDER_UNAVAILABLE", "GEMINI_API_KEY is not configured.");
+      throw new AiProviderError(
+        "PROVIDER_UNAVAILABLE",
+        "GEMINI_API_KEY is not configured."
+      );
     }
     if (containsPiiSignals(params.promptJson)) {
       throw new AiProviderError(
@@ -466,7 +465,10 @@ export class GeminiPlannerProvider implements PlannerAiProvider {
       try {
         return JSON.parse(rawText);
       } catch {
-        throw new AiProviderError("INVALID_OUTPUT", "Gemini returned malformed JSON text.");
+        throw new AiProviderError(
+          "INVALID_OUTPUT",
+          "Gemini returned malformed JSON text."
+        );
       }
     } catch (error) {
       if (error instanceof AiProviderError) throw error;
@@ -726,9 +728,7 @@ export class ChainedAiPlannerProvider implements PlannerAiProvider {
 
   get model(): string {
     return (
-      this.configuredProviders[0]?.model ??
-      this.providers[0]?.model ??
-      env.geminiModel
+      this.configuredProviders[0]?.model ?? this.providers[0]?.model ?? env.geminiModel
     );
   }
 
@@ -776,7 +776,10 @@ export class ChainedAiPlannerProvider implements PlannerAiProvider {
       }
     }
 
-    throw lastError ?? new AiProviderError("PROVIDER_UNAVAILABLE", "All live providers failed.");
+    throw (
+      lastError ??
+      new AiProviderError("PROVIDER_UNAVAILABLE", "All live providers failed.")
+    );
   }
 
   recommendBudgetDestinations(
@@ -927,7 +930,10 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
         const highlights =
           candidate.activities.length > 0
             ? candidate.activities.slice(0, 3)
-            : [`${candidate.category.toLowerCase()} sights`, `${candidate.state} culture`];
+            : [
+                `${candidate.category.toLowerCase()} sights`,
+                `${candidate.state} culture`,
+              ];
 
         return {
           slug: candidate.slug,
@@ -1010,7 +1016,8 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
           timeSlot: "Afternoon",
           curatedSpotSlug: null,
           title: `Check out & begin return transit to ${constraints.originCity}`,
-          notes: "Allow comfortable buffer time before intercity station, ferry, or airport departure.",
+          notes:
+            "Allow comfortable buffer time before intercity station, ferry, or airport departure.",
         });
       } else {
         const slots: Array<"Morning" | "Afternoon" | "Evening"> =
@@ -1084,7 +1091,8 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
         theme: d.theme,
         stops: d.stops.map((s) => {
           const spot = s.curatedSpotSlug ? spotBySlug.get(s.curatedSpotSlug) : undefined;
-          const isUnverified = !spot && !/^(?:arrive|check\s*out)\b/i.test(s.title.trim());
+          const isUnverified =
+            !spot && !/^(?:arrive|check\s*out)\b/i.test(s.title.trim());
           return {
             timeSlot: s.timeSlot,
             curatedSpotSlug: s.curatedSpotSlug ?? null,
@@ -1119,9 +1127,7 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
     }
 
     const targetDayIndices = new Set<number>(
-      requestedDay !== null
-        ? [requestedDay]
-        : daysWorking.map((d) => d.dayNumber)
+      requestedDay !== null ? [requestedDay] : daysWorking.map((d) => d.dayNumber)
     );
 
     interface ScheduledRef {
@@ -1142,7 +1148,10 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
       for (const day of daysWorking) {
         if (!daySet.has(day.dayNumber)) continue;
         day.stops.forEach((stop, stopIndex) => {
-          const isBuffer = isTransitOrBufferStop(stop.title, stop.curatedSpotSlug ?? null);
+          const isBuffer = isTransitOrBufferStop(
+            stop.title,
+            stop.curatedSpotSlug ?? null
+          );
           if (!includeBuffers && isBuffer) return;
           list.push({
             id: `${day.dayNumber}:${stopIndex}`,
@@ -1156,10 +1165,17 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
       return list;
     };
 
-    const isRemoveIntent = /\b(remove|delete|drop|skip|omit|take\s+out|clear)\b/.test(lower);
-    const isReplaceIntent = /\b(replace|swap|switch|substitute|instead\s+of|change)\b/.test(lower);
-    const isRearrangeIntent = /\b(move|reorder|rearrange|reschedule|shift|reverse|earlier|later)\b/.test(lower);
-    const isRecommendNew = /\b(recommend|discover|local|hidden|beyond|new|other|food|cafe|sunset|nature|culture)\b/.test(lower);
+    const isRemoveIntent = /\b(remove|delete|drop|skip|omit|take\s+out|clear)\b/.test(
+      lower
+    );
+    const isReplaceIntent =
+      /\b(replace|swap|switch|substitute|instead\s+of|change)\b/.test(lower);
+    const isRearrangeIntent =
+      /\b(move|reorder|rearrange|reschedule|shift|reverse|earlier|later)\b/.test(lower);
+    const isRecommendNew =
+      /\b(recommend|discover|local|hidden|beyond|new|other|food|cafe|sunset|nature|culture)\b/.test(
+        lower
+      );
 
     const changeNotes: string[] = [];
 
@@ -1176,7 +1192,9 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
         };
       }
 
-      const slotFilter: "Morning" | "Afternoon" | "Evening" | null = /\bmorning\b/.test(lower)
+      const slotFilter: "Morning" | "Afternoon" | "Evening" | null = /\bmorning\b/.test(
+        lower
+      )
         ? "Morning"
         : /\bafternoon\b/.test(lower)
           ? "Afternoon"
@@ -1187,9 +1205,13 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
       const hasNamedQuery = qDist.length > 0 || qGen.length > 0;
 
       if (outcome.status === "unique") {
-        const targetDay = daysWorking.find((d) => d.dayNumber === outcome.match.meta.dayNumber)!;
+        const targetDay = daysWorking.find(
+          (d) => d.dayNumber === outcome.match.meta.dayNumber
+        )!;
         const removedStop = targetDay.stops[outcome.match.meta.stopIndex]!;
-        targetDay.stops = targetDay.stops.filter((_, i) => i !== outcome.match.meta.stopIndex);
+        targetDay.stops = targetDay.stops.filter(
+          (_, i) => i !== outcome.match.meta.stopIndex
+        );
         if (targetDay.stops.length === 0) {
           targetDay.stops = [
             {
@@ -1289,14 +1311,21 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
     const pickBestUnused = (
       clause: string,
       allowCurated = true
-    ): { status: "unique"; item: UnusedRef } | { status: "ambiguous"; reason: string } | { status: "none" } => {
+    ):
+      | { status: "unique"; item: UnusedRef }
+      | { status: "ambiguous"; reason: string }
+      | { status: "none" } => {
       const pool = buildUnusedCandidates().filter(
         (c) => allowCurated || c.meta.kind === "activity"
       );
       if (pool.length === 0) return { status: "none" };
 
       const { distinctive: cDist, generic: cGen } = splitQueryTokens(clause);
-      if (cDist.length > 0 || (cGen.length > 0 && !/\banother\b|\bother\b|\bdifferent\b|\bany\b/.test(clause.toLowerCase()))) {
+      if (
+        cDist.length > 0 ||
+        (cGen.length > 0 &&
+          !/\banother\b|\bother\b|\bdifferent\b|\bany\b/.test(clause.toLowerCase()))
+      ) {
         const matched = matchAttractionFromInstruction(clause, pool);
         if (matched.status === "ambiguous") {
           return { status: "ambiguous", reason: matched.reason };
@@ -1329,7 +1358,9 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
 
     // 2. REARRANGE INTENT (move stop to slot or day, never alters unrelated stops)
     if (isRearrangeIntent) {
-      const targetSlot: "Morning" | "Afternoon" | "Evening" | null = /\bmorning\b/.test(lower)
+      const targetSlot: "Morning" | "Afternoon" | "Evening" | null = /\bmorning\b/.test(
+        lower
+      )
         ? "Morning"
         : /\bafternoon\b/.test(lower)
           ? "Afternoon"
@@ -1345,14 +1376,18 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
       ) {
         return {
           summary: `Day ${moveTargetDayNum} is outside this ${daysWorking.length}-day trip, so your schedule was unchanged.`,
-          changeNotes: [`Choose a valid destination day between Day 1 and Day ${daysWorking.length}.`],
+          changeNotes: [
+            `Choose a valid destination day between Day 1 and Day ${daysWorking.length}.`,
+          ],
           days: cloneCurrentDays(),
         };
       }
 
       const fromDayMatch = lower.match(/\bfrom\s+day\s*(\d{1,2})\b/);
       const sourceDayIndices = fromDayMatch
-        ? new Set([Number(fromDayMatch[1]) - 1].filter((i) => i >= 0 && i < daysWorking.length))
+        ? new Set(
+            [Number(fromDayMatch[1]) - 1].filter((i) => i >= 0 && i < daysWorking.length)
+          )
         : moveTargetDayNum !== null
           ? new Set(daysWorking.map((_, idx) => idx))
           : targetDayIndices;
@@ -1367,7 +1402,9 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
       }
 
       if (outcome.status === "unique") {
-        const srcDay = daysWorking.find((d) => d.dayNumber === outcome.match.meta.dayNumber)!;
+        const srcDay = daysWorking.find(
+          (d) => d.dayNumber === outcome.match.meta.dayNumber
+        )!;
         const targetStop = srcDay.stops[outcome.match.meta.stopIndex]!;
 
         if (moveTargetDayNum !== null && moveTargetDayNum !== srcDay.dayNumber) {
@@ -1390,7 +1427,10 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
             `Moved "${targetStop.title}" from Day ${srcDay.dayNumber} to Day ${moveTargetDayNum}.`
           );
         } else if (targetSlot && targetStop.timeSlot !== targetSlot) {
-          srcDay.stops[outcome.match.meta.stopIndex] = { ...targetStop, timeSlot: targetSlot };
+          srcDay.stops[outcome.match.meta.stopIndex] = {
+            ...targetStop,
+            timeSlot: targetSlot,
+          };
           const slotRank = { Morning: 0, Afternoon: 1, Evening: 2 };
           srcDay.stops.sort((a, b) => slotRank[a.timeSlot] - slotRank[b.timeSlot]);
           changeNotes.push(
@@ -1448,7 +1488,9 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
       let targetStopIdx = -1;
 
       if (oldOutcome.status === "unique") {
-        targetDay = daysWorking.find((d) => d.dayNumber === oldOutcome.match.meta.dayNumber);
+        targetDay = daysWorking.find(
+          (d) => d.dayNumber === oldOutcome.match.meta.dayNumber
+        );
         targetStopIdx = oldOutcome.match.meta.stopIndex;
       } else if (requestedDay !== null) {
         const { distinctive: oDist, generic: oGen } = splitQueryTokens(oldClause);
@@ -1527,7 +1569,9 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
     const stopCountMatch = lower.match(/\b([1-4])\s*stops?\b/);
     const requestedStopCount = stopCountMatch ? Number(stopCountMatch[1]) : null;
     const wantsRelaxed =
-      /\b(relax|slow|light|easy|calm|less|trim|reduce|unhurried|decrease|fewer)\b/.test(lower);
+      /\b(relax|slow|light|easy|calm|less|trim|reduce|unhurried|decrease|fewer)\b/.test(
+        lower
+      );
     const wantsMoreOrAdd =
       /\b(more|add|pack|busy|active|full|extra|another|include|increase)\b/.test(lower) ||
       isRecommendNew ||
@@ -1558,7 +1602,9 @@ export class DeterministicPlannerProvider implements PlannerAiProvider {
         (requestedStopCount !== null && day.stops.length > requestedStopCount)
       ) {
         const targetLen =
-          requestedStopCount !== null ? requestedStopCount : Math.max(1, day.stops.length - 1);
+          requestedStopCount !== null
+            ? requestedStopCount
+            : Math.max(1, day.stops.length - 1);
         const trimmed = day.stops.slice(0, targetLen);
         const removedNames = day.stops
           .slice(targetLen)

@@ -56,7 +56,11 @@ function buildDynamicQuickPrompts(
   const orderedStops = days.flatMap((d) =>
     d.stops
       .filter((s) => !SKIP_STOP_RE.test(s.title.trim()))
-      .map((s) => ({ dayNumber: d.dayNumber, title: s.title, hasSlug: Boolean(s.curatedSpotSlug) }))
+      .map((s) => ({
+        dayNumber: d.dayNumber,
+        title: s.title,
+        hasSlug: Boolean(s.curatedSpotSlug),
+      }))
   );
 
   const day2Stop =
@@ -65,7 +69,9 @@ function buildDynamicQuickPrompts(
     orderedStops[0];
 
   const day1Stop =
-    orderedStops.find((s) => s.dayNumber === 1 && s.hasSlug && s.title !== day2Stop?.title) ??
+    orderedStops.find(
+      (s) => s.dayNumber === 1 && s.hasSlug && s.title !== day2Stop?.title
+    ) ??
     orderedStops.find((s) => s.title !== day2Stop?.title) ??
     day2Stop;
 
@@ -75,7 +81,9 @@ function buildDynamicQuickPrompts(
   const pool: string[] = [];
 
   if (day2Stop) {
-    pool.push(`Swap ${day2Stop.title} on Day ${day2Stop.dayNumber} with another local spot`);
+    pool.push(
+      `Swap ${day2Stop.title} on Day ${day2Stop.dayNumber} with another local spot`
+    );
   } else {
     pool.push(`Swap a sightseeing stop on Day ${relaxDay}`);
   }

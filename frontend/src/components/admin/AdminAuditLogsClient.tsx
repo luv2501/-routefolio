@@ -48,9 +48,7 @@ export function AdminAuditLogsClient() {
         setTotalPages(res.totalPages);
       } catch (err) {
         if (!active || controller.signal.aborted) return;
-        setError(
-          err instanceof Error ? err.message : "Could not load audit trail."
-        );
+        setError(err instanceof Error ? err.message : "Could not load audit trail.");
       } finally {
         if (active) setLoading(false);
       }
@@ -132,7 +130,10 @@ export function AdminAuditLogsClient() {
                   <div className="text-xs text-ink-muted">
                     Actor:{" "}
                     <span className="font-medium text-ink">
-                      {log.actorEmail || log.actorDisplayName || log.actorUserId || "System"}
+                      {log.actorEmail ||
+                        log.actorDisplayName ||
+                        log.actorUserId ||
+                        "System"}
                     </span>{" "}
                     {log.actorRole ? `(${log.actorRole})` : ""}{" "}
                     {log.actorIsDemo ? "· Demo" : ""}

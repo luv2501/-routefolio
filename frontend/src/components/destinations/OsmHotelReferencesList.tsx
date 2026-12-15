@@ -1,7 +1,14 @@
 "use client";
 
 import { Building2, ExternalLink, MapPin } from "lucide-react";
-import { Badge, Card, CardContent, CardHeader, CardTitle, buttonClasses } from "@/components/ui";
+import {
+  Badge,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  buttonClasses,
+} from "@/components/ui";
 import type { OsmHotelReference } from "@/lib/discovery-api";
 import { buildGoogleMapsPlaceUrl } from "@/lib/maps";
 
@@ -11,9 +18,7 @@ export interface OsmHotelReferencesListProps {
 }
 
 function formatOsmCategory(cat: string): string {
-  return cat
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (m) => m.toUpperCase());
+  return cat.replace(/_/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
 }
 
 /**
@@ -38,7 +43,8 @@ export function OsmHotelReferencesList({
         </div>
         <p className="text-xs text-ink-muted">
           Verified local property names and map pins for location planning only. Live room
-          rates and availability are not shown; check Sample Cost Estimates for stay budgets.
+          rates and availability are not shown; check Sample Cost Estimates for stay
+          budgets.
         </p>
       </CardHeader>
 

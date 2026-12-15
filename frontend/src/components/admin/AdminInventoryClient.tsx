@@ -97,9 +97,7 @@ export function AdminInventoryClient() {
       });
       if (updated.type === "hotel") {
         setHotels((prev) =>
-          prev.map((h) =>
-            h.id === id ? (updated.item as AdminHotelInventoryDto) : h
-          )
+          prev.map((h) => (h.id === id ? (updated.item as AdminHotelInventoryDto) : h))
         );
       } else {
         setTransports((prev) =>
@@ -126,8 +124,14 @@ export function AdminInventoryClient() {
   ) => {
     const draftStr = rateDrafts[id] ?? String(currentPaise);
     const parsedPaise = Number(draftStr);
-    if (!Number.isInteger(parsedPaise) || parsedPaise < 10_000 || parsedPaise > 50_000_000) {
-      setError("Rate must be a whole integer in paise between 10,000 (₹100) and 50,000,000 (₹5,00,000).");
+    if (
+      !Number.isInteger(parsedPaise) ||
+      parsedPaise < 10_000 ||
+      parsedPaise > 50_000_000
+    ) {
+      setError(
+        "Rate must be a whole integer in paise between 10,000 (₹100) and 50,000,000 (₹5,00,000)."
+      );
       return;
     }
 
@@ -144,9 +148,7 @@ export function AdminInventoryClient() {
       );
       if (updated.type === "hotel") {
         setHotels((prev) =>
-          prev.map((h) =>
-            h.id === id ? (updated.item as AdminHotelInventoryDto) : h
-          )
+          prev.map((h) => (h.id === id ? (updated.item as AdminHotelInventoryDto) : h))
         );
       } else {
         setTransports((prev) =>
@@ -214,9 +216,7 @@ export function AdminInventoryClient() {
           </div>
         ) : null}
 
-        {error ? (
-          <ErrorState title="Inventory operation issue" message={error} />
-        ) : null}
+        {error ? <ErrorState title="Inventory operation issue" message={error} /> : null}
 
         {loading ? (
           <LoadingState title="Loading sandbox inventory..." />
@@ -245,7 +245,8 @@ export function AdminInventoryClient() {
                             {h.name} · {h.destination.name} ({h.locality})
                           </div>
                           <div className="text-xs text-ink-muted tabular-nums">
-                            Current nightly rate: {formatInrFromPaise(h.pricePerNightPaise)} (
+                            Current nightly rate:{" "}
+                            {formatInrFromPaise(h.pricePerNightPaise)} (
                             {h.pricePerNightPaise} paise)
                           </div>
                         </div>
@@ -285,12 +286,7 @@ export function AdminInventoryClient() {
                             size="sm"
                             isLoading={busyKey === `hotel:${h.id}:toggle`}
                             onClick={() =>
-                              void handleToggleActive(
-                                "hotel",
-                                h.id,
-                                !h.isActive,
-                                h.name
-                              )
+                              void handleToggleActive("hotel", h.id, !h.isActive, h.name)
                             }
                           >
                             {h.isActive ? "Deactivate" : "Activate"}

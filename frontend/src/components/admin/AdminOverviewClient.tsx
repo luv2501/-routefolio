@@ -2,7 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Boxes, Compass, IndianRupee, ReceiptText, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Boxes,
+  Compass,
+  IndianRupee,
+  ReceiptText,
+  Users,
+} from "lucide-react";
 import { AdminPortalShell } from "@/components/admin/AdminPortalShell";
 import {
   Badge,
@@ -37,9 +44,7 @@ export function AdminOverviewClient() {
         setData(res);
       } catch (err) {
         if (!active || controller.signal.aborted) return;
-        setError(
-          err instanceof Error ? err.message : "Could not load admin overview."
-        );
+        setError(err instanceof Error ? err.message : "Could not load admin overview.");
       } finally {
         if (active) setLoading(false);
       }
@@ -200,7 +205,11 @@ export function AdminOverviewClient() {
                         </span>
                       </div>
                       <p className="text-[11px] text-ink-muted">
-                        Actor: {log.actorEmail || log.actorDisplayName || log.actorUserId || "System"}{" "}
+                        Actor:{" "}
+                        {log.actorEmail ||
+                          log.actorDisplayName ||
+                          log.actorUserId ||
+                          "System"}{" "}
                         {log.actorRole ? `(${log.actorRole})` : ""}
                       </p>
                     </div>

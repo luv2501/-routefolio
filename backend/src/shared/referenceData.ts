@@ -43,7 +43,12 @@ interface OsmHotelDataset {
   verifiedDate?: string;
   destinationsCovered?: number;
   totalReferences?: number;
-  hotelsBySlug?: Record<string, Array<Omit<OsmHotelReference, "isSimulatedBooking" | "source" | "license" | "licenseUrl">>>;
+  hotelsBySlug?: Record<
+    string,
+    Array<
+      Omit<OsmHotelReference, "isSimulatedBooking" | "source" | "license" | "licenseUrl">
+    >
+  >;
 }
 
 let cachedAirports: OurAirportsDataset | null = null;

@@ -93,7 +93,9 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
 
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [busyOutcome, setBusyOutcome] = useState<PaymentSimulationOutcome | "RETRY" | null>(null);
+  const [busyOutcome, setBusyOutcome] = useState<
+    PaymentSimulationOutcome | "RETRY" | null
+  >(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [statusFeedback, setStatusFeedback] = useState<{
     tone: "success" | "danger" | "warning";
@@ -364,9 +366,7 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
 
   const isExpired =
     booking.status === "EXPIRED" ||
-    (booking.status === "HELD" &&
-      remainingSeconds !== null &&
-      remainingSeconds <= 0);
+    (booking.status === "HELD" && remainingSeconds !== null && remainingSeconds <= 0);
   const isConfirmed = booking.status === "CONFIRMED";
   const isCancelled = booking.status === "CANCELLED";
   const canSimulateNow =
@@ -407,11 +407,7 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
             </span>
             <Badge
               variant={
-                isConfirmed
-                  ? "success"
-                  : isExpired || isCancelled
-                    ? "warning"
-                    : "sage"
+                isConfirmed ? "success" : isExpired || isCancelled ? "warning" : "sage"
               }
             >
               {isExpired ? "EXPIRED" : booking.status}
@@ -426,7 +422,8 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
             Complete Simulated Checkout
           </h1>
           <p className="text-xs text-ink-muted">
-            Lead traveler: <span className="font-medium text-ink">{booking.leadTravelerName}</span>
+            Lead traveler:{" "}
+            <span className="font-medium text-ink">{booking.leadTravelerName}</span>
           </p>
         </div>
 
@@ -457,11 +454,20 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
           <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               {statusFeedback.tone === "success" ? (
-                <CheckCircle2 className="h-5 w-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                <CheckCircle2
+                  className="h-5 w-5 text-brand shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
               ) : statusFeedback.tone === "danger" ? (
-                <XCircle className="h-5 w-5 text-danger shrink-0 mt-0.5" aria-hidden="true" />
+                <XCircle
+                  className="h-5 w-5 text-danger shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
               ) : (
-                <AlertTriangle className="h-5 w-5 text-warning shrink-0 mt-0.5" aria-hidden="true" />
+                <AlertTriangle
+                  className="h-5 w-5 text-warning shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
               )}
               <div>
                 <p className="text-sm font-bold text-ink">{statusFeedback.title}</p>
@@ -537,7 +543,9 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
                   <button
                     key={method.id}
                     type="button"
-                    disabled={isExpired || isConfirmed || isCancelled || busyOutcome !== null}
+                    disabled={
+                      isExpired || isConfirmed || isCancelled || busyOutcome !== null
+                    }
                     onClick={() => setSelectedMethod(method.id)}
                     className={cn(
                       "rf-focus flex items-start gap-3 rounded-lg border p-3.5 text-left transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60",
@@ -554,9 +562,7 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
                       aria-hidden="true"
                     />
                     <div className="space-y-0.5">
-                      <div className="text-xs font-semibold text-ink">
-                        {method.label}
-                      </div>
+                      <div className="text-xs font-semibold text-ink">{method.label}</div>
                       <div className="text-[11px] leading-snug text-ink-muted">
                         {method.caption}
                       </div>
@@ -690,7 +696,10 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
                     className="flex items-start justify-between gap-2 text-xs"
                   >
                     <span className="flex min-w-0 items-start gap-1.5 text-ink-muted">
-                      <Building2 className="h-3.5 w-3.5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                      <Building2
+                        className="h-3.5 w-3.5 text-brand shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
                       <span className="break-words">
                         {formatBookingItemTitle(item.titleSnapshot)}
                       </span>
@@ -729,10 +738,13 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
               </div>
 
               <div className="rounded-md border border-border-subtle bg-surface p-3 text-[11px] text-ink-muted flex items-start gap-2">
-                <ShieldCheck className="h-4 w-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                <ShieldCheck
+                  className="h-4 w-4 text-brand shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
                 <span>
-                  Decoupled payment state machine: failed attempts leave your 15-minute hold
-                  intact for retry until expiry.
+                  Decoupled payment state machine: failed attempts leave your 15-minute
+                  hold intact for retry until expiry.
                 </span>
               </div>
             </CardContent>

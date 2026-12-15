@@ -386,7 +386,8 @@ async function resolveOptionalWeatherHint(params: {
     if (matchingDays.length === 0) {
       return {
         withinForecastWindow: false,
-        summary: "Trip dates sit beyond Open-Meteo 16-day horizon; rely on seasonal norms.",
+        summary:
+          "Trip dates sit beyond Open-Meteo 16-day horizon; rely on seasonal norms.",
         tempRangeC: null,
         maxRainChancePct: null,
       };
@@ -1236,7 +1237,9 @@ export async function suggestCopilotPatch(
           tripDate: addUtcDaysIso(baseDate, idx),
           theme: inputDay.theme,
           stops: inputDay.stops.map((s, sIdx) => {
-            const spot = s.curatedSpotSlug ? spotBySlug.get(s.curatedSpotSlug) : undefined;
+            const spot = s.curatedSpotSlug
+              ? spotBySlug.get(s.curatedSpotSlug)
+              : undefined;
             const isUnverified = !spot && Boolean(s.isUnverified);
             if (spot) seenSlugsPost.add(spot.slug);
             seenTitlesPost.add(normalizeAttractionText(spot ? spot.name : s.title));
@@ -1266,8 +1269,7 @@ export async function suggestCopilotPatch(
               : undefined;
           const cleanTitle = spot ? spot.name : stop.title;
           const titleKey = normalizeAttractionText(cleanTitle);
-          const dedupedSpot =
-            spot && !seenTitlesPost.has(titleKey) ? spot : undefined;
+          const dedupedSpot = spot && !seenTitlesPost.has(titleKey) ? spot : undefined;
           if (dedupedSpot) seenSlugsPost.add(dedupedSpot.slug);
           seenTitlesPost.add(titleKey);
           const isUnverified = !dedupedSpot && Boolean(stop.isUnverified);

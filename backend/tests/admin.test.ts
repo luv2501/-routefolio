@@ -10,7 +10,10 @@ import {
   adminInventoryPatchParamsSchema,
   adminUpdateInventorySchema,
 } from "../src/modules/admin/admin.schema.js";
-import type { AdminDataClient, AdminTxClient } from "../src/modules/admin/admin.service.js";
+import type {
+  AdminDataClient,
+  AdminTxClient,
+} from "../src/modules/admin/admin.service.js";
 import { computeBffSignature, sha256Hex } from "../src/shared/hmac.js";
 
 const TEST_BFF_SECRET = "test-admin-bff-secret-min-32-chars-01";
@@ -23,9 +26,30 @@ const BOOKING_ID = "66666666-6666-4666-8666-666666666666";
 
 function createInMemoryAdminDb() {
   const users = [
-    { id: ADMIN_ID, email: "admin@routefolio.in", displayName: "Platform Admin", role: "ADMIN", isDemo: false, isActive: true },
-    { id: USER_ID, email: "traveler@example.com", displayName: "Regular User", role: "USER", isDemo: false, isActive: true },
-    { id: DEMO_ID, email: null, displayName: "Demo Visitor", role: "DEMO_USER", isDemo: true, isActive: true },
+    {
+      id: ADMIN_ID,
+      email: "admin@routefolio.in",
+      displayName: "Platform Admin",
+      role: "ADMIN",
+      isDemo: false,
+      isActive: true,
+    },
+    {
+      id: USER_ID,
+      email: "traveler@example.com",
+      displayName: "Regular User",
+      role: "USER",
+      isDemo: false,
+      isActive: true,
+    },
+    {
+      id: DEMO_ID,
+      email: null,
+      displayName: "Demo Visitor",
+      role: "DEMO_USER",
+      isDemo: true,
+      isActive: true,
+    },
   ];
 
   const hotels = [
@@ -107,8 +131,10 @@ function createInMemoryAdminDb() {
       async count(args) {
         if (!args?.where) return users.length;
         return users.filter((u) => {
-          if (args.where?.isActive !== undefined && u.isActive !== args.where.isActive) return false;
-          if (args.where?.isDemo !== undefined && u.isDemo !== args.where.isDemo) return false;
+          if (args.where?.isActive !== undefined && u.isActive !== args.where.isActive)
+            return false;
+          if (args.where?.isDemo !== undefined && u.isDemo !== args.where.isDemo)
+            return false;
           return true;
         }).length;
       },
@@ -277,7 +303,8 @@ test("Admin Zod schemas normalize inventory types and enforce integer paise", ()
     { type: "hotel", id: HOTEL_ID }
   );
   assert.equal(
-    adminUpdateInventorySchema.safeParse({ isActive: false, pricePerNightPaise: 450_000 }).success,
+    adminUpdateInventorySchema.safeParse({ isActive: false, pricePerNightPaise: 450_000 })
+      .success,
     true
   );
   assert.equal(adminUpdateInventorySchema.safeParse({}).success, false);
@@ -407,7 +434,10 @@ test("HTTP /api/v1/admin/* enforces 403 for USER/DEMO_USER, grants 200 to ADMIN,
 
     // 4. ADMIN updates hotel active toggle & integer-paise rate -> persists audit log
     const patchHotelPath = `/api/v1/admin/inventory/hotel/${HOTEL_ID}`;
-    const patchHotelBody = JSON.stringify({ isActive: false, pricePerNightPaise: 485_000 });
+    const patchHotelBody = JSON.stringify({
+      isActive: false,
+      pricePerNightPaise: 485_000,
+    });
     const patchHotelRes = await fetch(`${baseUrl}${patchHotelPath}`, {
       method: "PATCH",
       headers: sign("PATCH", patchHotelPath, patchHotelBody),
@@ -430,7 +460,10 @@ test("HTTP /api/v1/admin/* enforces 403 for USER/DEMO_USER, grants 200 to ADMIN,
 
     // 6. ADMIN cancels confirmed booking -> updates status, logs simulated refund & audit entry
     const cancelPath = `/api/v1/admin/bookings/${BOOKING_ID}/status`;
-    const cancelBody = JSON.stringify({ status: "CANCELLED", reason: "Sandbox inventory test" });
+    const cancelBody = JSON.stringify({
+      status: "CANCELLED",
+      reason: "Sandbox inventory test",
+    });
     const cancelRes = await fetch(`${baseUrl}${cancelPath}`, {
       method: "POST",
       headers: sign("POST", cancelPath, cancelBody),

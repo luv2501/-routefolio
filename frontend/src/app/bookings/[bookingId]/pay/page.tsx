@@ -10,11 +10,7 @@ export const metadata: Metadata = {
     "Test deterministic payment outcomes inside Routefolio's ₹0 internal sandbox simulator with zero real charges.",
 };
 
-async function PaymentPageLoader({
-  params,
-}: {
-  params: Promise<{ bookingId: string }>;
-}) {
+async function PaymentPageLoader({ params }: { params: Promise<{ bookingId: string }> }) {
   const { bookingId } = await params;
   return <SimulatedPaymentClient bookingId={bookingId} />;
 }

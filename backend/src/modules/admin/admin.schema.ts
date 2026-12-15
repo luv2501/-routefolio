@@ -83,8 +83,7 @@ export const adminUpdateInventorySchema = z
       ctx.addIssue({
         code: "custom",
         path: ["isActive"],
-        message:
-          "Provide isActive or an integer-paise rate field to update inventory.",
+        message: "Provide isActive or an integer-paise rate field to update inventory.",
       });
     }
   });

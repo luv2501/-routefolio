@@ -9,11 +9,7 @@ export const MOCK_PAYMENT_METHODS = [
 
 export type MockPaymentMethod = (typeof MOCK_PAYMENT_METHODS)[number];
 
-export const PAYMENT_SIMULATION_OUTCOMES = [
-  "SUCCEEDED",
-  "FAILED",
-  "CANCELLED",
-] as const;
+export const PAYMENT_SIMULATION_OUTCOMES = ["SUCCEEDED", "FAILED", "CANCELLED"] as const;
 
 export type PaymentSimulationOutcome = (typeof PAYMENT_SIMULATION_OUTCOMES)[number];
 

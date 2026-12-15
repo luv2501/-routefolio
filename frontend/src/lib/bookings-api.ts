@@ -1,25 +1,12 @@
 import { bffFetch } from "@/lib/api-client";
 import { readApiError } from "@/lib/auth/types";
 
-export type BookingStatus =
-  | "DRAFT"
-  | "HELD"
-  | "CONFIRMED"
-  | "CANCELLED"
-  | "EXPIRED";
+export type BookingStatus = "DRAFT" | "HELD" | "CONFIRMED" | "CANCELLED" | "EXPIRED";
 
 export type PaymentOrderStatus =
-  | "INITIATED"
-  | "PENDING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "CANCELLED";
+  "INITIATED" | "PENDING" | "SUCCEEDED" | "FAILED" | "CANCELLED";
 
-export type MockPaymentMethod =
-  | "SIM_UPI"
-  | "SIM_CARD"
-  | "SIM_NETBANKING"
-  | "SIM_WALLET";
+export type MockPaymentMethod = "SIM_UPI" | "SIM_CARD" | "SIM_NETBANKING" | "SIM_WALLET";
 
 export type PaymentSimulationOutcome = "SUCCEEDED" | "FAILED" | "CANCELLED";
 
@@ -156,9 +143,7 @@ export function estimateSimulatedTaxPaise(
   staySubtotalPaise: number,
   transportSubtotalPaise: number
 ): number {
-  return (
-    Math.round(staySubtotalPaise * 0.12) + Math.round(transportSubtotalPaise * 0.05)
-  );
+  return Math.round(staySubtotalPaise * 0.12) + Math.round(transportSubtotalPaise * 0.05);
 }
 
 export async function createHeldBookingBff(
@@ -181,9 +166,7 @@ export async function createHeldBookingBff(
   return (await res.json()) as CreateBookingResult;
 }
 
-export async function listBookingsBff(
-  signal?: AbortSignal
-): Promise<BookingDto[]> {
+export async function listBookingsBff(signal?: AbortSignal): Promise<BookingDto[]> {
   const res = await bffFetch("/bookings", {
     method: "GET",
     signal,
@@ -241,16 +224,16 @@ export async function simulatePaymentBff(
     reason?: string;
   }
 ): Promise<SimulatePaymentResult> {
-  const res = await bffFetch(
-    `/payments/orders/${encodeURIComponent(orderId)}/simulate`,
-    {
-      method: "POST",
-      body: JSON.stringify(payload),
-    }
-  );
+  const res = await bffFetch(`/payments/orders/${encodeURIComponent(orderId)}/simulate`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 
   if (!res.ok) {
-    const err = await readApiError(res, "Simulated payment action could not be completed.");
+    const err = await readApiError(
+      res,
+      "Simulated payment action could not be completed."
+    );
     throw new Error(err.message);
   }
 

@@ -28,10 +28,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import React from "react";
 import { OsmHotelReferencesList } from "@/components/destinations/OsmHotelReferencesList";
 import { DestinationPhoto } from "@/components/destinations/DestinationPhoto";
-import {
-  LazyRoutefolioMap,
-  type MapPinItem,
-} from "@/components/maps/LazyRoutefolioMap";
+import { LazyRoutefolioMap, type MapPinItem } from "@/components/maps/LazyRoutefolioMap";
 import {
   useRoadRouteOverlay,
   type RoadWaypointInput,
@@ -78,11 +75,7 @@ import {
   type TransportSortOption,
 } from "@/lib/discovery-api";
 import { ORIGIN_HUB_CITIES } from "@/lib/featured-destinations";
-import {
-  addDaysIso,
-  ISO_DATE_RE,
-  useTodayIso,
-} from "@/lib/planner-dates";
+import { addDaysIso, ISO_DATE_RE, useTodayIso } from "@/lib/planner-dates";
 import { updateOwnedTripBff } from "@/lib/trips-api";
 import { cn } from "@/lib/utils";
 
@@ -301,8 +294,7 @@ export function DiscoverWorkspaceClient() {
   const initialOrigin = (searchParams.get("origin") ?? "").trim();
   const initialTripId = (searchParams.get("tripId") ?? "").trim() || null;
   const initialHotelIdParam = (searchParams.get("hotelId") ?? "").trim() || null;
-  const initialTransportIdParam =
-    (searchParams.get("transportId") ?? "").trim() || null;
+  const initialTransportIdParam = (searchParams.get("transportId") ?? "").trim() || null;
   const parsedTravelers = Number(searchParams.get("travelers"));
   const initialTravelers =
     Number.isInteger(parsedTravelers) && parsedTravelers >= 1 && parsedTravelers <= 8
@@ -791,8 +783,7 @@ export function DiscoverWorkspaceClient() {
       selectedTransport?.destination.slug ||
       destinationSlug ||
       "munnar";
-    const chosenOrigin =
-      selectedTransport?.originCity || originCity || "Bengaluru";
+    const chosenOrigin = selectedTransport?.originCity || originCity || "Bengaluru";
 
     const qs = new URLSearchParams();
     qs.set("mode", "destination");
@@ -869,8 +860,7 @@ export function DiscoverWorkspaceClient() {
     }
   };
 
-  const currentCompareList =
-    activeTab === "STAYS" ? compareHotels : compareTransports;
+  const currentCompareList = activeTab === "STAYS" ? compareHotels : compareTransports;
 
   const activeGatewayMapTarget =
     activeTab !== "STAYS" && showGatewayMap && transportItems.length > 0
@@ -881,7 +871,9 @@ export function DiscoverWorkspaceClient() {
 
   const gatewayTransferWaypoints = React.useMemo<RoadWaypointInput[]>(() => {
     if (!activeGatewayMapTarget) return [];
-    if (/ferry|boat|seaplane|ship/i.test(activeGatewayMapTarget.onwardTransferNote ?? "")) {
+    if (
+      /ferry|boat|seaplane|ship/i.test(activeGatewayMapTarget.onwardTransferNote ?? "")
+    ) {
       return [];
     }
     const arrival = activeGatewayMapTarget.arrivalCoords;
@@ -894,8 +886,7 @@ export function DiscoverWorkspaceClient() {
       return [];
     }
     const differs =
-      Math.abs(arrival.lat - dest.lat) > 0.05 ||
-      Math.abs(arrival.lng - dest.lng) > 0.05;
+      Math.abs(arrival.lat - dest.lat) > 0.05 || Math.abs(arrival.lng - dest.lng) > 0.05;
     if (!differs) return [];
     return [
       {
@@ -1001,7 +992,11 @@ export function DiscoverWorkspaceClient() {
         <Card className="p-4 sm:p-5">
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-12">
             {/* Destination Dropdown */}
-            <Field label="Destination" htmlFor="discover-destination" className="lg:col-span-3">
+            <Field
+              label="Destination"
+              htmlFor="discover-destination"
+              className="lg:col-span-3"
+            >
               <div className="relative">
                 <MapPin
                   className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
@@ -1049,7 +1044,11 @@ export function DiscoverWorkspaceClient() {
                 </div>
               </Field>
             ) : (
-              <Field label="Departure hub" htmlFor="discover-origin" className="lg:col-span-3">
+              <Field
+                label="Departure hub"
+                htmlFor="discover-origin"
+                className="lg:col-span-3"
+              >
                 <div className="relative">
                   <Compass
                     className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
@@ -1109,7 +1108,11 @@ export function DiscoverWorkspaceClient() {
             ) : null}
 
             {/* Travelers */}
-            <Field label="Travelers" htmlFor="discover-travelers" className="lg:col-span-2">
+            <Field
+              label="Travelers"
+              htmlFor="discover-travelers"
+              className="lg:col-span-2"
+            >
               <div className="relative">
                 <Users
                   className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
@@ -1458,23 +1461,23 @@ export function DiscoverWorkspaceClient() {
           !error &&
           activeTab !== "STAYS" &&
           showGatewayMap &&
-          transportItems.length > 0 ? (
-            (() => {
-              const mapTarget = selectedTransport ?? transportItems[0]!;
-              const pins = buildTransportGatewayPins(mapTarget);
-              if (pins.length === 0) return null;
-              return (
-                <LazyRoutefolioMap
-                  title={`Explore ${mapTarget.destination.name} arrival gateways`}
-                  pins={pins}
-                  showSequencePolyline
-                  roadRoute={gatewayRoadRoute}
-                  sequenceDisclaimer="Arrival gateway hubs are mapped separately from the destination center. Onward road routes apply only to mainland road transfers."
-                  heightClassName="h-64 sm:h-72"
-                />
-              );
-            })()
-          ) : null}
+          transportItems.length > 0
+            ? (() => {
+                const mapTarget = selectedTransport ?? transportItems[0]!;
+                const pins = buildTransportGatewayPins(mapTarget);
+                if (pins.length === 0) return null;
+                return (
+                  <LazyRoutefolioMap
+                    title={`Explore ${mapTarget.destination.name} arrival gateways`}
+                    pins={pins}
+                    showSequencePolyline
+                    roadRoute={gatewayRoadRoute}
+                    sequenceDisclaimer="Arrival gateway hubs are mapped separately from the destination center. Onward road routes apply only to mainland road transfers."
+                    heightClassName="h-64 sm:h-72"
+                  />
+                );
+              })()
+            : null}
 
           {/* Results Area */}
           {error ? (
@@ -1503,146 +1506,152 @@ export function DiscoverWorkspaceClient() {
               />
             ) : (
               <>
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                {hotelItems.map((hotel) => {
-                  const isSelected = selectedHotel?.id === hotel.id;
-                  const isCompared = compareHotels.some((h) => h.id === hotel.id);
-                  return (
-                    <Card
-                      key={hotel.id}
-                      className={cn(
-                        "flex flex-col overflow-hidden transition-colors",
-                        isSelected && "ring-2 ring-brand border-brand"
-                      )}
-                    >
-                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted-surface">
-                        <DestinationPhoto
-                          src={hotel.destination.imageUrl}
-                          alt={`${hotel.name} in ${hotel.destination.name}`}
-                          name={hotel.destination.name}
-                          state={hotel.destination.state}
-                          sizes="(max-width: 768px) 100vw, 420px"
-                          className="h-full w-full object-cover"
-                        />
-                        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                          <Badge variant="sage" className="bg-surface/90 backdrop-blur-xs">
-                            {formatStayTierLabel(hotel.tier)}
-                          </Badge>
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                  {hotelItems.map((hotel) => {
+                    const isSelected = selectedHotel?.id === hotel.id;
+                    const isCompared = compareHotels.some((h) => h.id === hotel.id);
+                    return (
+                      <Card
+                        key={hotel.id}
+                        className={cn(
+                          "flex flex-col overflow-hidden transition-colors",
+                          isSelected && "ring-2 ring-brand border-brand"
+                        )}
+                      >
+                        <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted-surface">
+                          <DestinationPhoto
+                            src={hotel.destination.imageUrl}
+                            alt={`${hotel.name} in ${hotel.destination.name}`}
+                            name={hotel.destination.name}
+                            state={hotel.destination.state}
+                            sizes="(max-width: 768px) 100vw, 420px"
+                            className="h-full w-full object-cover"
+                          />
+                          <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                            <Badge
+                              variant="sage"
+                              className="bg-surface/90 backdrop-blur-xs"
+                            >
+                              {formatStayTierLabel(hotel.tier)}
+                            </Badge>
+                          </div>
+                          <span className="absolute bottom-2.5 right-2.5 rounded-md bg-ink/75 px-2 py-0.5 text-[10px] font-medium text-surface backdrop-blur-xs">
+                            Destination view
+                          </span>
                         </div>
-                        <span className="absolute bottom-2.5 right-2.5 rounded-md bg-ink/75 px-2 py-0.5 text-[10px] font-medium text-surface backdrop-blur-xs">
-                          Destination view
-                        </span>
-                      </div>
 
-                      <CardContent className="flex flex-1 flex-col justify-between gap-4 pt-4">
-                        <div className="space-y-2">
-                          <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <h2 className="font-display text-lg font-bold text-ink leading-snug">
-                                {hotel.name}
-                              </h2>
-                              <p className="text-xs text-ink-muted">
-                                {hotel.locality} ·{" "}
-                                <Link
-                                  href={`/destinations/${hotel.destination.slug}`}
-                                  className="font-medium text-brand hover:underline"
+                        <CardContent className="flex flex-1 flex-col justify-between gap-4 pt-4">
+                          <div className="space-y-2">
+                            <div className="flex items-start justify-between gap-2">
+                              <div>
+                                <h2 className="font-display text-lg font-bold text-ink leading-snug">
+                                  {hotel.name}
+                                </h2>
+                                <p className="text-xs text-ink-muted">
+                                  {hotel.locality} ·{" "}
+                                  <Link
+                                    href={`/destinations/${hotel.destination.slug}`}
+                                    className="font-medium text-brand hover:underline"
+                                  >
+                                    {hotel.destination.name}, {hotel.destination.state}
+                                  </Link>
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="flex flex-wrap gap-1.5 pt-0.5">
+                              {hotel.amenities.slice(0, 4).map((amenity) => (
+                                <span
+                                  key={amenity}
+                                  className="rounded-md border border-border-subtle bg-muted-surface px-2 py-0.5 text-[11px] text-ink-muted"
                                 >
-                                  {hotel.destination.name}, {hotel.destination.state}
-                                </Link>
-                              </p>
+                                  {amenity}
+                                </span>
+                              ))}
                             </div>
                           </div>
 
-                          <div className="flex flex-wrap gap-1.5 pt-0.5">
-                            {hotel.amenities.slice(0, 4).map((amenity) => (
-                              <span
-                                key={amenity}
-                                className="rounded-md border border-border-subtle bg-muted-surface px-2 py-0.5 text-[11px] text-ink-muted"
+                          <div className="space-y-3 border-t border-border-subtle pt-3">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <div>
+                                <span className="font-display text-lg font-bold text-ink tabular-nums">
+                                  {formatInrFromPaise(hotel.pricePerNightPaise)}
+                                </span>
+                                <span className="text-xs text-ink-muted"> / night</span>
+                              </div>
+                              <span className="text-xs font-medium text-ink-muted tabular-nums">
+                                Est. {formatInrFromPaise(hotel.quote.staySubtotalPaise)} (
+                                {hotel.quote.nights}{" "}
+                                {hotel.quote.nights === 1 ? "night" : "nights"} ·{" "}
+                                {hotel.quote.rooms}{" "}
+                                {hotel.quote.rooms === 1 ? "room" : "rooms"})
+                              </span>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Button
+                                type="button"
+                                variant={isSelected ? "secondary" : "primary"}
+                                size="sm"
+                                className="flex-1"
+                                onClick={() =>
+                                  setSelectedHotel((prev) =>
+                                    prev?.id === hotel.id ? null : hotel
+                                  )
+                                }
                               >
-                                {amenity}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
+                                {isSelected ? (
+                                  <>
+                                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                    <span>Selected Stay</span>
+                                  </>
+                                ) : (
+                                  <span>Select for Trip</span>
+                                )}
+                              </Button>
 
-                        <div className="space-y-3 border-t border-border-subtle pt-3">
-                          <div className="flex items-baseline justify-between gap-2">
-                            <div>
-                              <span className="font-display text-lg font-bold text-ink tabular-nums">
-                                {formatInrFromPaise(hotel.pricePerNightPaise)}
-                              </span>
-                              <span className="text-xs text-ink-muted"> / night</span>
+                              <Button
+                                type="button"
+                                variant={isCompared ? "secondary" : "outline"}
+                                size="sm"
+                                onClick={() => toggleCompareHotel(hotel)}
+                                aria-pressed={isCompared}
+                              >
+                                {isCompared ? "Comparing" : "Compare"}
+                              </Button>
+
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                onClick={() =>
+                                  setDetailTarget({ kind: "HOTEL", id: hotel.id })
+                                }
+                              >
+                                Details
+                              </Button>
                             </div>
-                            <span className="text-xs font-medium text-ink-muted tabular-nums">
-                              Est. {formatInrFromPaise(hotel.quote.staySubtotalPaise)} ({hotel.quote.nights}{" "}
-                              {hotel.quote.nights === 1 ? "night" : "nights"} · {hotel.quote.rooms}{" "}
-                              {hotel.quote.rooms === 1 ? "room" : "rooms"})
-                            </span>
                           </div>
-
-                          <div className="flex flex-wrap items-center gap-2">
-                            <Button
-                              type="button"
-                              variant={isSelected ? "secondary" : "primary"}
-                              size="sm"
-                              className="flex-1"
-                              onClick={() =>
-                                setSelectedHotel((prev) =>
-                                  prev?.id === hotel.id ? null : hotel
-                                )
-                              }
-                            >
-                              {isSelected ? (
-                                <>
-                                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                                  <span>Selected Stay</span>
-                                </>
-                              ) : (
-                                <span>Select for Trip</span>
-                              )}
-                            </Button>
-
-                            <Button
-                              type="button"
-                              variant={isCompared ? "secondary" : "outline"}
-                              size="sm"
-                              onClick={() => toggleCompareHotel(hotel)}
-                              aria-pressed={isCompared}
-                            >
-                              {isCompared ? "Comparing" : "Compare"}
-                            </Button>
-
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="sm"
-                              onClick={() =>
-                                setDetailTarget({ kind: "HOTEL", id: hotel.id })
-                              }
-                            >
-                              Details
-                            </Button>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-              </div>
-
-              {realHotelReferences.length > 0 ? (
-                <div className="pt-2">
-                  <OsmHotelReferencesList
-                    destinationName={
-                      hotelItems[0]?.destination.name ??
-                      destinationOptions.find((d) => d.slug === destinationSlug)?.name ??
-                      "Selected Destination"
-                    }
-                    references={realHotelReferences}
-                  />
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
                 </div>
-              ) : null}
-            </>
+
+                {realHotelReferences.length > 0 ? (
+                  <div className="pt-2">
+                    <OsmHotelReferencesList
+                      destinationName={
+                        hotelItems[0]?.destination.name ??
+                        destinationOptions.find((d) => d.slug === destinationSlug)
+                          ?.name ??
+                        "Selected Destination"
+                      }
+                      references={realHotelReferences}
+                    />
+                  </div>
+                ) : null}
+              </>
             )
           ) : transportItems.length === 0 ? (
             <EmptyState
@@ -1673,10 +1682,7 @@ export function DiscoverWorkspaceClient() {
                         <div className="flex items-start justify-between gap-2">
                           <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <Badge
-                                variant="sage"
-                                icon={modeIcon(tr.mode, "h-3 w-3")}
-                              >
+                              <Badge variant="sage" icon={modeIcon(tr.mode, "h-3 w-3")}>
                                 {formatTransportModeLabel(tr.mode)}
                               </Badge>
                             </div>
@@ -1774,8 +1780,10 @@ export function DiscoverWorkspaceClient() {
                       <div className="space-y-3 border-t border-border-subtle pt-3">
                         <div className="flex items-center justify-between text-xs text-ink-muted tabular-nums">
                           <span>
-                            {tr.quote.roundTrip ? "Round-trip estimate" : "One-way estimate"} ·{" "}
-                            {tr.quote.travelers} traveler
+                            {tr.quote.roundTrip
+                              ? "Round-trip estimate"
+                              : "One-way estimate"}{" "}
+                            · {tr.quote.travelers} traveler
                             {tr.quote.travelers === 1 ? "" : "s"}
                           </span>
                           <span className="font-semibold text-ink">
@@ -1903,15 +1911,18 @@ export function DiscoverWorkspaceClient() {
                   Selected for your Trip Plan
                 </Badge>
                 <span className="text-xs text-ink-muted tabular-nums">
-                  {computedNights} {computedNights === 1 ? "night" : "nights"} · {travelers}{" "}
-                  traveler{travelers === 1 ? "" : "s"}
+                  {computedNights} {computedNights === 1 ? "night" : "nights"} ·{" "}
+                  {travelers} traveler{travelers === 1 ? "" : "s"}
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink">
                 {selectedHotel ? (
                   <span className="inline-flex flex-wrap items-center gap-1.5">
-                    <Building2 className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
+                    <Building2
+                      className="h-3.5 w-3.5 shrink-0 text-brand"
+                      aria-hidden="true"
+                    />
                     <strong className="break-words">{selectedHotel.name}</strong>
                     <span className="text-ink-muted">
                       ({formatStayTierLabel(selectedHotel.tier)})
@@ -1930,7 +1941,9 @@ export function DiscoverWorkspaceClient() {
                 {selectedTransport ? (
                   <span className="inline-flex flex-wrap items-center gap-1.5">
                     {modeIcon(selectedTransport.mode, "h-3.5 w-3.5 shrink-0 text-brand")}
-                    <strong className="break-words">{selectedTransport.carrierName}</strong>
+                    <strong className="break-words">
+                      {selectedTransport.carrierName}
+                    </strong>
                     <span className="text-ink-muted">
                       from {selectedTransport.originCity}
                     </span>
@@ -1946,9 +1959,7 @@ export function DiscoverWorkspaceClient() {
                 ) : null}
               </div>
 
-              {quoteError ? (
-                <p className="text-xs text-danger">{quoteError}</p>
-              ) : null}
+              {quoteError ? <p className="text-xs text-danger">{quoteError}</p> : null}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2.5 md:justify-end">
@@ -2009,9 +2020,7 @@ export function DiscoverWorkspaceClient() {
                   className={buttonClasses({ variant: "outline", size: "sm" })}
                 >
                   <span className="sm:hidden">Book Hold</span>
-                  <span className="hidden sm:inline">
-                    Proceed to Simulated Booking
-                  </span>
+                  <span className="hidden sm:inline">Proceed to Simulated Booking</span>
                 </Link>
               </div>
             </div>
@@ -2141,10 +2150,7 @@ export function DiscoverWorkspaceClient() {
               <DialogHeader>
                 <div className="flex flex-wrap items-center gap-1.5 pb-1">
                   <Badge variant="neutral">Preview Corridor</Badge>
-                  <Badge
-                    variant="sage"
-                    icon={modeIcon(transportDetail.mode, "h-3 w-3")}
-                  >
+                  <Badge variant="sage" icon={modeIcon(transportDetail.mode, "h-3 w-3")}>
                     {formatTransportModeLabel(transportDetail.mode)}
                   </Badge>
                 </div>
@@ -2159,7 +2165,8 @@ export function DiscoverWorkspaceClient() {
                     : `${transportDetail.originCity} → ${
                         transportDetail.arrivalCity ?? transportDetail.destination.name
                       }`}{" "}
-                  · For {transportDetail.destination.name}, {transportDetail.destination.state}
+                  · For {transportDetail.destination.name},{" "}
+                  {transportDetail.destination.state}
                 </DialogDescription>
               </DialogHeader>
 
@@ -2291,8 +2298,8 @@ export function DiscoverWorkspaceClient() {
                 : `Routes (${compareTransports.length})`}
             </DialogTitle>
             <DialogDescription>
-              Side-by-side comparison using sample estimates for {computedNights}{" "}
-              nights and {travelers} traveler{travelers === 1 ? "" : "s"}.
+              Side-by-side comparison using sample estimates for {computedNights} nights
+              and {travelers} traveler{travelers === 1 ? "" : "s"}.
             </DialogDescription>
           </DialogHeader>
 
@@ -2311,7 +2318,9 @@ export function DiscoverWorkspaceClient() {
                 </thead>
                 <tbody className="divide-y divide-border-subtle">
                   <tr>
-                    <td className="py-2.5 pr-4 font-medium text-ink-muted">Destination</td>
+                    <td className="py-2.5 pr-4 font-medium text-ink-muted">
+                      Destination
+                    </td>
                     {compareHotels.map((h) => (
                       <td key={h.id} className="py-2.5 px-3 text-ink">
                         {h.destination.name}, {h.destination.state}
@@ -2319,7 +2328,9 @@ export function DiscoverWorkspaceClient() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-4 font-medium text-ink-muted">Comfort tier</td>
+                    <td className="py-2.5 pr-4 font-medium text-ink-muted">
+                      Comfort tier
+                    </td>
                     {compareHotels.map((h) => (
                       <td key={h.id} className="py-2.5 px-3">
                         <Badge variant="sage">{formatStayTierLabel(h.tier)}</Badge>
@@ -2327,9 +2338,14 @@ export function DiscoverWorkspaceClient() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-4 font-medium text-ink-muted">Nightly rate</td>
+                    <td className="py-2.5 pr-4 font-medium text-ink-muted">
+                      Nightly rate
+                    </td>
                     {compareHotels.map((h) => (
-                      <td key={h.id} className="py-2.5 px-3 font-semibold text-ink tabular-nums">
+                      <td
+                        key={h.id}
+                        className="py-2.5 px-3 font-semibold text-ink tabular-nums"
+                      >
                         {formatInrFromPaise(h.pricePerNightPaise)}
                       </td>
                     ))}
@@ -2339,7 +2355,10 @@ export function DiscoverWorkspaceClient() {
                       Est. group stay total
                     </td>
                     {compareHotels.map((h) => (
-                      <td key={h.id} className="py-2.5 px-3 font-bold text-ink tabular-nums">
+                      <td
+                        key={h.id}
+                        className="py-2.5 px-3 font-bold text-ink tabular-nums"
+                      >
                         {formatInrFromPaise(h.quote.staySubtotalPaise)} ({h.quote.rooms}{" "}
                         {h.quote.rooms === 1 ? "room" : "rooms"})
                       </td>
@@ -2430,7 +2449,10 @@ export function DiscoverWorkspaceClient() {
                       Est. total ({roundTrip ? "Round-trip" : "One-way"})
                     </td>
                     {compareTransports.map((t) => (
-                      <td key={t.id} className="py-2.5 px-3 font-bold text-ink tabular-nums">
+                      <td
+                        key={t.id}
+                        className="py-2.5 px-3 font-bold text-ink tabular-nums"
+                      >
                         {formatInrFromPaise(t.quote.transportSubtotalPaise)}
                       </td>
                     ))}

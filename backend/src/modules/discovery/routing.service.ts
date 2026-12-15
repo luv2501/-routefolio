@@ -119,14 +119,19 @@ function haversineKm(aLat: number, aLng: number, bLat: number, bLng: number): nu
   const sinDLat = Math.sin(dLat / 2);
   const sinDLng = Math.sin(dLng / 2);
   const q =
-    sinDLat * sinDLat +
-    Math.cos(toRad(aLat)) * Math.cos(toRad(bLat)) * sinDLng * sinDLng;
+    sinDLat * sinDLat + Math.cos(toRad(aLat)) * Math.cos(toRad(bLat)) * sinDLng * sinDLng;
   return 2 * r * Math.atan2(Math.sqrt(q), Math.sqrt(1 - q));
 }
 
 function buildRouteCacheKey(waypoints: RouteGeometryRequest["waypoints"]): string {
-  const normalized = waypoints.map((wp) => `${wp.lng.toFixed(4)},${wp.lat.toFixed(4)}`).join(";");
-  const digest = crypto.createHash("sha256").update(normalized).digest("hex").slice(0, 24);
+  const normalized = waypoints
+    .map((wp) => `${wp.lng.toFixed(4)},${wp.lat.toFixed(4)}`)
+    .join(";");
+  const digest = crypto
+    .createHash("sha256")
+    .update(normalized)
+    .digest("hex")
+    .slice(0, 24);
   return `osrm:v1:driving:${digest}`;
 }
 
@@ -228,7 +233,8 @@ export async function getRoadRouteGeometry(
         method: "GET",
         headers: {
           Accept: "application/json",
-          "User-Agent": "RoutefolioTravelPlanner/1.0 (non-commercial educational reference)",
+          "User-Agent":
+            "RoutefolioTravelPlanner/1.0 (non-commercial educational reference)",
         },
         signal: AbortSignal.timeout(OSRM_TIMEOUT_MS),
       });

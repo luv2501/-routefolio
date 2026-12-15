@@ -133,13 +133,17 @@ export interface AdminTxClient {
   sandboxHotel: {
     count: (args?: { where?: Record<string, unknown> }) => Promise<number>;
     findMany: (args: Record<string, unknown>) => Promise<Array<Record<string, unknown>>>;
-    findUnique: (args: Record<string, unknown>) => Promise<Record<string, unknown> | null>;
+    findUnique: (
+      args: Record<string, unknown>
+    ) => Promise<Record<string, unknown> | null>;
     update: (args: Record<string, unknown>) => Promise<Record<string, unknown>>;
   };
   sandboxTransport: {
     count: (args?: { where?: Record<string, unknown> }) => Promise<number>;
     findMany: (args: Record<string, unknown>) => Promise<Array<Record<string, unknown>>>;
-    findUnique: (args: Record<string, unknown>) => Promise<Record<string, unknown> | null>;
+    findUnique: (
+      args: Record<string, unknown>
+    ) => Promise<Record<string, unknown> | null>;
     update: (args: Record<string, unknown>) => Promise<Record<string, unknown>>;
   };
   auditLog: {
@@ -168,9 +172,7 @@ function getNow(deps?: AdminServiceDeps): Date {
 
 function formatAuditLogRow(row: Record<string, unknown>): AdminAuditLogDto {
   const actorUser = row.actorUser as
-    | { role?: string; displayName?: string; email?: string | null }
-    | null
-    | undefined;
+    { role?: string; displayName?: string; email?: string | null } | null | undefined;
   return {
     id: String(row.id),
     actorUserId: (row.actorUserId as string | null) ?? null,
@@ -186,9 +188,7 @@ function formatAuditLogRow(row: Record<string, unknown>): AdminAuditLogDto {
         ? (row.metadata as Record<string, unknown>)
         : null,
     createdAt:
-      row.createdAt instanceof Date
-        ? row.createdAt.toISOString()
-        : String(row.createdAt),
+      row.createdAt instanceof Date ? row.createdAt.toISOString() : String(row.createdAt),
   };
 }
 
@@ -209,9 +209,7 @@ function formatHotelRow(row: Record<string, unknown>): AdminHotelInventoryDto {
       state: String(dest.state ?? ""),
     },
     updatedAt:
-      row.updatedAt instanceof Date
-        ? row.updatedAt.toISOString()
-        : String(row.updatedAt),
+      row.updatedAt instanceof Date ? row.updatedAt.toISOString() : String(row.updatedAt),
   };
 }
 
@@ -235,9 +233,7 @@ function formatTransportRow(row: Record<string, unknown>): AdminTransportInvento
       state: String(dest.state ?? ""),
     },
     updatedAt:
-      row.updatedAt instanceof Date
-        ? row.updatedAt.toISOString()
-        : String(row.updatedAt),
+      row.updatedAt instanceof Date ? row.updatedAt.toISOString() : String(row.updatedAt),
   };
 }
 
@@ -391,7 +387,7 @@ export async function listAdminBookings(
       holdExpiresAt:
         row.holdExpiresAt instanceof Date
           ? row.holdExpiresAt.toISOString()
-          : (row.holdExpiresAt as string | null) ?? null,
+          : ((row.holdExpiresAt as string | null) ?? null),
       createdAt:
         row.createdAt instanceof Date
           ? row.createdAt.toISOString()
@@ -582,7 +578,7 @@ export async function updateAdminBookingStatus(
         holdExpiresAt:
           updated.holdExpiresAt instanceof Date
             ? updated.holdExpiresAt.toISOString()
-            : (updated.holdExpiresAt as string | null) ?? null,
+            : ((updated.holdExpiresAt as string | null) ?? null),
         createdAt:
           updated.createdAt instanceof Date
             ? updated.createdAt.toISOString()
@@ -592,8 +588,7 @@ export async function updateAdminBookingStatus(
             ? updated.updatedAt.toISOString()
             : String(updated.updatedAt),
         itemsCount: items.length,
-        latestPaymentStatus:
-          (latestOrders[0]?.status as string | undefined) ?? null,
+        latestPaymentStatus: (latestOrders[0]?.status as string | undefined) ?? null,
         latestOrderRef: (latestOrders[0]?.orderRef as string | undefined) ?? null,
         user: {
           id: String(u.id ?? ""),
@@ -650,35 +645,41 @@ export async function listAdminInventory(
 
   const skip = (query.page - 1) * query.pageSize;
 
-  const [hotelsTotal, hotelsActive, transportsTotal, transportsActive, hotelsRaw, transportsRaw] =
-    await Promise.all([
-      client.sandboxHotel.count({ where: hotelWhere }),
-      client.sandboxHotel.count({ where: { ...hotelWhere, isActive: true } }),
-      client.sandboxTransport.count({ where: transportWhere }),
-      client.sandboxTransport.count({ where: { ...transportWhere, isActive: true } }),
-      query.type === "transport"
-        ? Promise.resolve([])
-        : client.sandboxHotel.findMany({
-            where: hotelWhere,
-            orderBy: [{ name: "asc" }],
-            skip,
-            take: query.pageSize,
-            include: {
-              destination: { select: { slug: true, name: true, state: true } },
-            },
-          }),
-      query.type === "hotel"
-        ? Promise.resolve([])
-        : client.sandboxTransport.findMany({
-            where: transportWhere,
-            orderBy: [{ code: "asc" }],
-            skip,
-            take: query.pageSize,
-            include: {
-              destination: { select: { slug: true, name: true, state: true } },
-            },
-          }),
-    ]);
+  const [
+    hotelsTotal,
+    hotelsActive,
+    transportsTotal,
+    transportsActive,
+    hotelsRaw,
+    transportsRaw,
+  ] = await Promise.all([
+    client.sandboxHotel.count({ where: hotelWhere }),
+    client.sandboxHotel.count({ where: { ...hotelWhere, isActive: true } }),
+    client.sandboxTransport.count({ where: transportWhere }),
+    client.sandboxTransport.count({ where: { ...transportWhere, isActive: true } }),
+    query.type === "transport"
+      ? Promise.resolve([])
+      : client.sandboxHotel.findMany({
+          where: hotelWhere,
+          orderBy: [{ name: "asc" }],
+          skip,
+          take: query.pageSize,
+          include: {
+            destination: { select: { slug: true, name: true, state: true } },
+          },
+        }),
+    query.type === "hotel"
+      ? Promise.resolve([])
+      : client.sandboxTransport.findMany({
+          where: transportWhere,
+          orderBy: [{ code: "asc" }],
+          skip,
+          take: query.pageSize,
+          include: {
+            destination: { select: { slug: true, name: true, state: true } },
+          },
+        }),
+  ]);
 
   return {
     hotels: hotelsRaw.map(formatHotelRow),
@@ -764,7 +765,11 @@ export async function updateAdminInventoryItem(
       },
     });
     if (!existing) {
-      throw new AppError(404, "TRANSPORT_NOT_FOUND", "Sandbox transport route not found.");
+      throw new AppError(
+        404,
+        "TRANSPORT_NOT_FOUND",
+        "Sandbox transport route not found."
+      );
     }
 
     const nextFare = input.baseFarePaise ?? input.pricePerPersonPaise;

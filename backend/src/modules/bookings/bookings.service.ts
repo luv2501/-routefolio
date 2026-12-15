@@ -291,7 +291,10 @@ function toBookingDto(record: BookingRecordShape): BookingDto {
   };
 }
 
-function computeHoldRemainingSeconds(record: BookingRecordShape, now: Date): number | null {
+function computeHoldRemainingSeconds(
+  record: BookingRecordShape,
+  now: Date
+): number | null {
   if (record.status !== "HELD" || !record.holdExpiresAt) {
     return null;
   }
@@ -378,7 +381,12 @@ export async function createHeldBooking(
   });
 
   if (existing) {
-    const [freshExisting] = await expireStaleHeldBookings(client, safeUserId, [existing], now);
+    const [freshExisting] = await expireStaleHeldBookings(
+      client,
+      safeUserId,
+      [existing],
+      now
+    );
     const resolved = freshExisting!;
     return {
       booking: toBookingDto(resolved),
@@ -571,10 +579,7 @@ export async function createHeldBooking(
       expiresInSeconds: computeHoldRemainingSeconds(created, now),
     };
   } catch (error) {
-    if (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === "P2002"
-    ) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
       const target = String(error.meta?.target ?? "");
       if (target.includes("idempotency_key")) {
         const replayedRecord = await client.booking.findFirst({
@@ -838,9 +843,7 @@ export async function cancelOwnedBooking(
       status: "CANCELLED",
       updatedAt: now,
       paymentOrders: orders.map((po) =>
-        openOrderIds.includes(po.id)
-          ? { ...po, status: "CANCELLED", updatedAt: now }
-          : po
+        openOrderIds.includes(po.id) ? { ...po, status: "CANCELLED", updatedAt: now } : po
       ),
     };
 

@@ -289,11 +289,7 @@ export async function createPaymentOrder(
     );
   }
   if (booking.status === "CANCELLED") {
-    throw new AppError(
-      409,
-      "BOOKING_CANCELLED",
-      "Cancelled bookings cannot be paid."
-    );
+    throw new AppError(409, "BOOKING_CANCELLED", "Cancelled bookings cannot be paid.");
   }
   if (booking.status !== "HELD") {
     throw new AppError(
@@ -323,7 +319,9 @@ export async function createPaymentOrder(
           bookingRef: booking.bookingRef,
           status: booking.status,
           totalPaise: booking.totalPaise,
-          holdExpiresAt: booking.holdExpiresAt ? booking.holdExpiresAt.toISOString() : null,
+          holdExpiresAt: booking.holdExpiresAt
+            ? booking.holdExpiresAt.toISOString()
+            : null,
         },
       };
     }
@@ -509,7 +507,8 @@ export async function simulatePaymentOutcome(
     );
   }
 
-  const effectiveMethod: MockPaymentMethod | string = input.mockMethod ?? order.mockMethod;
+  const effectiveMethod: MockPaymentMethod | string =
+    input.mockMethod ?? order.mockMethod;
 
   return client.$transaction(async (tx) => {
     const orderUpdated = await tx.paymentOrder.updateMany({

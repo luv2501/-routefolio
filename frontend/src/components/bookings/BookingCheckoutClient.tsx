@@ -107,9 +107,7 @@ export function BookingCheckoutClient() {
       4
     )
   );
-  const [roundTrip, setRoundTrip] = useState<boolean>(
-    () => roundTripParam !== "false"
-  );
+  const [roundTrip, setRoundTrip] = useState<boolean>(() => roundTripParam !== "false");
   const [checkInDate, setCheckInDate] = useState<string>(() =>
     checkInParam && ISO_DATE_RE.test(checkInParam) ? checkInParam : ""
   );
@@ -126,8 +124,8 @@ export function BookingCheckoutClient() {
 
   const attemptKeyRef = useRef<string>(createBookingAttemptKey());
 
-  const leadTravelerName = leadTravelerNameDraft ?? (user?.displayName ?? "");
-  const contactEmailNote = contactEmailDraft ?? (user?.email ?? "");
+  const leadTravelerName = leadTravelerNameDraft ?? user?.displayName ?? "";
+  const contactEmailNote = contactEmailDraft ?? user?.email ?? "";
 
   const fullReturnUrl = useMemo(() => {
     const qs = searchParams.toString();
@@ -240,7 +238,16 @@ export function BookingCheckoutClient() {
     if (!heldBooking) {
       attemptKeyRef.current = createBookingAttemptKey();
     }
-  }, [effectiveHotelId, effectiveTransportId, nights, travelers, rooms, roundTrip, checkInDate, heldBooking]);
+  }, [
+    effectiveHotelId,
+    effectiveTransportId,
+    nights,
+    travelers,
+    rooms,
+    roundTrip,
+    checkInDate,
+    heldBooking,
+  ]);
 
   const remainingSeconds =
     heldBooking?.status === "HELD" && heldBooking.holdExpiresAt
@@ -313,9 +320,7 @@ export function BookingCheckoutClient() {
       setReplayedNotice(result.replayed);
     } catch (err) {
       setSubmitError(
-        err instanceof Error
-          ? err.message
-          : "Could not place simulated booking hold."
+        err instanceof Error ? err.message : "Could not place simulated booking hold."
       );
     } finally {
       setSubmitting(false);
@@ -480,11 +485,13 @@ export function BookingCheckoutClient() {
           ) : null}
         </div>
         <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-          {heldBooking ? "Simulated Booking Hold Summary" : "Review & Hold Your Selection"}
+          {heldBooking
+            ? "Simulated Booking Hold Summary"
+            : "Review & Hold Your Selection"}
         </h1>
         <p className="max-w-2xl text-sm text-ink-muted">
-          Everything here uses preview inventory and sample test pricing.
-          No real airline tickets, hotel rooms, or bank charges are processed.
+          Everything here uses preview inventory and sample test pricing. No real airline
+          tickets, hotel rooms, or bank charges are processed.
         </p>
       </div>
 
@@ -492,9 +499,7 @@ export function BookingCheckoutClient() {
       {heldBooking ? (
         <Card
           className={
-            isExpired
-              ? "border-warning/40 bg-warning-bg"
-              : "border-brand/40 bg-sage/50"
+            isExpired ? "border-warning/40 bg-warning-bg" : "border-brand/40 bg-sage/50"
           }
         >
           <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -579,7 +584,10 @@ export function BookingCheckoutClient() {
                 <div className="rounded-lg border border-border-subtle bg-muted-surface p-4 space-y-1.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <Building2 className="h-4 w-4 text-brand shrink-0" aria-hidden="true" />
+                      <Building2
+                        className="h-4 w-4 text-brand shrink-0"
+                        aria-hidden="true"
+                      />
                       <div>
                         <p className="text-sm font-semibold text-ink">
                           {quote.hotel.name}
@@ -608,7 +616,10 @@ export function BookingCheckoutClient() {
                 <div className="rounded-lg border border-border-subtle bg-muted-surface p-4 space-y-1.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <TrainFront className="h-4 w-4 text-brand shrink-0" aria-hidden="true" />
+                      <TrainFront
+                        className="h-4 w-4 text-brand shrink-0"
+                        aria-hidden="true"
+                      />
                       <div>
                         <p className="text-sm font-semibold text-ink">
                           {quote.transport.carrierName} · {quote.transport.code}
@@ -616,11 +627,15 @@ export function BookingCheckoutClient() {
                         <p className="text-xs text-ink-muted">
                           {formatTransportModeLabel(quote.transport.mode)} ·{" "}
                           {quote.transport.originCity}
-                          {quote.transport.originCode ? ` (${quote.transport.originCode})` : ""}{" "}
+                          {quote.transport.originCode
+                            ? ` (${quote.transport.originCode})`
+                            : ""}{" "}
                           →{" "}
                           {quote.transport.arrivalCity ??
                             quote.transport.destination.name}
-                          {quote.transport.arrivalCode ? ` (${quote.transport.arrivalCode})` : ""}{" "}
+                          {quote.transport.arrivalCode
+                            ? ` (${quote.transport.arrivalCode})`
+                            : ""}{" "}
                           · {formatTransportDuration(quote.transport.durationMins)}
                         </p>
                       </div>
@@ -688,7 +703,10 @@ export function BookingCheckoutClient() {
 
                   <label className="space-y-1.5">
                     <span className="flex items-center gap-1.5 text-xs font-medium text-ink">
-                      <CalendarDays className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
+                      <CalendarDays
+                        className="h-3.5 w-3.5 text-ink-muted"
+                        aria-hidden="true"
+                      />
                       <span>Check-in Date</span>
                     </span>
                     <Input
@@ -708,9 +726,7 @@ export function BookingCheckoutClient() {
                       disabled={Boolean(heldBooking)}
                       value={nights}
                       onChange={(e) =>
-                        setNights(
-                          Math.min(14, Math.max(1, Number(e.target.value) || 1))
-                        )
+                        setNights(Math.min(14, Math.max(1, Number(e.target.value) || 1)))
                       }
                     />
                   </label>
@@ -747,9 +763,7 @@ export function BookingCheckoutClient() {
                         disabled={Boolean(heldBooking)}
                         value={rooms}
                         onChange={(e) =>
-                          setRooms(
-                            Math.min(4, Math.max(1, Number(e.target.value) || 1))
-                          )
+                          setRooms(Math.min(4, Math.max(1, Number(e.target.value) || 1)))
                         }
                       />
                     </label>
@@ -778,7 +792,11 @@ export function BookingCheckoutClient() {
                 {!heldBooking ? (
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                     <Link
-                      href={linkedTrip ? `/trips/${encodeURIComponent(linkedTrip.id)}` : "/discover"}
+                      href={
+                        linkedTrip
+                          ? `/trips/${encodeURIComponent(linkedTrip.id)}`
+                          : "/discover"
+                      }
                       className={buttonClasses({ variant: "outline", size: "sm" })}
                     >
                       Change Selection
@@ -857,10 +875,13 @@ export function BookingCheckoutClient() {
               </div>
 
               <div className="rounded-md border border-border-subtle bg-surface p-3 text-[11px] text-ink-muted flex items-start gap-2">
-                <ShieldCheck className="h-4 w-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                <ShieldCheck
+                  className="h-4 w-4 text-brand shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
                 <span>
-                  Backend recalculates every item from database catalog prices and
-                  holds your booking for 15 minutes with idempotency protection.
+                  Backend recalculates every item from database catalog prices and holds
+                  your booking for 15 minutes with idempotency protection.
                 </span>
               </div>
             </CardContent>

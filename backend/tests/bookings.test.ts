@@ -8,7 +8,10 @@ import {
   createBookingSchema,
   idempotencyKeySchema,
 } from "../src/modules/bookings/bookings.schema.js";
-import type { BookingsDataClient, BookingsTxClient } from "../src/modules/bookings/bookings.service.js";
+import type {
+  BookingsDataClient,
+  BookingsTxClient,
+} from "../src/modules/bookings/bookings.service.js";
 import { computeBffSignature, sha256Hex } from "../src/shared/hmac.js";
 
 const TEST_BFF_SECRET = "test-bookings-bff-secret-min-32-chars-01";
@@ -147,7 +150,8 @@ function createInMemoryBookingsDb(clock: { current: Date }) {
         const match = bookings.find((b) => {
           if (where.id && b.id !== where.id) return false;
           if (where.userId && b.userId !== where.userId) return false;
-          if (where.idempotencyKey && b.idempotencyKey !== where.idempotencyKey) return false;
+          if (where.idempotencyKey && b.idempotencyKey !== where.idempotencyKey)
+            return false;
           if (where.bookingRef && b.bookingRef !== where.bookingRef) return false;
           return true;
         });
@@ -162,7 +166,8 @@ function createInMemoryBookingsDb(clock: { current: Date }) {
       async create({ data }) {
         const bookingId = crypto.randomUUID();
         const nestedItems =
-          (data.items as { create?: Array<Record<string, unknown>> } | undefined)?.create ?? [];
+          (data.items as { create?: Array<Record<string, unknown>> } | undefined)
+            ?.create ?? [];
         const record = {
           id: bookingId,
           userId: String(data.userId),
@@ -193,7 +198,7 @@ function createInMemoryBookingsDb(clock: { current: Date }) {
         return structuredClone(record);
       },
       async updateMany({ where, data }) {
-        const ids = ((where.id as { in?: string[] } | undefined)?.in ?? []);
+        const ids = (where.id as { in?: string[] } | undefined)?.in ?? [];
         const lte = (where.holdExpiresAt as { lte?: Date } | undefined)?.lte;
         let count = 0;
         for (const b of bookings) {
@@ -412,10 +417,17 @@ test("Booking engine recalculates integer paise server-side, deduplicates Idempo
 
   // 3. Cross-user isolation: User B cannot read User A's booking or attach User A's trip
   await assert.rejects(
-    () => getOwnedBookingById(authB, created.booking.id, { prisma, now: () => clock.current }),
+    () =>
+      getOwnedBookingById(authB, created.booking.id, {
+        prisma,
+        now: () => clock.current,
+      }),
     (err: unknown) => (err as { code?: string }).code === "BOOKING_NOT_FOUND"
   );
-  const userBListBefore = await listOwnedBookings(authB, { prisma, now: () => clock.current });
+  const userBListBefore = await listOwnedBookings(authB, {
+    prisma,
+    now: () => clock.current,
+  });
   assert.equal(userBListBefore.bookings.length, 0);
 
   await assert.rejects(
@@ -473,7 +485,10 @@ test("Booking engine recalculates integer paise server-side, deduplicates Idempo
 
   // Showcase fixture actor is strictly blocked
   await assert.rejects(() =>
-    listOwnedBookings(makeAuth(SHOWCASE_FIXTURE_USER_ID), { prisma, now: () => clock.current })
+    listOwnedBookings(makeAuth(SHOWCASE_FIXTURE_USER_ID), {
+      prisma,
+      now: () => clock.current,
+    })
   );
 
   // 4. Lazy HELD -> EXPIRED transition after 15 minutes
