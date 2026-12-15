@@ -473,7 +473,7 @@ export function BookingCheckoutClient() {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="warning" icon={<Info className="h-3.5 w-3.5" />}>
-            Simulated Sandbox Booking — No Real Reservations or Charges
+            Preview Reservation — No Real Charges
           </Badge>
           {linkedTrip ? (
             <Badge variant="sage">Linked Trip · {linkedTrip.title}</Badge>
@@ -483,7 +483,7 @@ export function BookingCheckoutClient() {
           {heldBooking ? "Simulated Booking Hold Summary" : "Review & Hold Your Selection"}
         </h1>
         <p className="max-w-2xl text-sm text-ink-muted">
-          Everything here uses synthetic sandbox inventory and integer-paise test pricing.
+          Everything here uses preview inventory and sample test pricing.
           No real airline tickets, hotel rooms, or bank charges are processed.
         </p>
       </div>
@@ -493,8 +493,8 @@ export function BookingCheckoutClient() {
         <Card
           className={
             isExpired
-              ? "border-warning/60 bg-warning/5"
-              : "border-brand/40 bg-brand-soft/30"
+              ? "border-warning/40 bg-warning-bg"
+              : "border-brand/40 bg-sage/50"
           }
         >
           <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -569,9 +569,9 @@ export function BookingCheckoutClient() {
         <div className="space-y-5 lg:col-span-7">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Selected Sandbox Inventory</CardTitle>
+              <CardTitle className="text-base">Selected Stay &amp; Transit</CardTitle>
               <CardDescription>
-                Prices shown in ₹ are recalculated strictly on the server in integer paise.
+                Prices shown in ₹ are recalculated strictly on the server.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -586,7 +586,7 @@ export function BookingCheckoutClient() {
                         </p>
                         <p className="text-xs text-ink-muted">
                           {quote.hotel.destination.name} · {quote.hotel.locality} ·{" "}
-                          {quote.hotel.tier} tier (Sandbox)
+                          {quote.hotel.tier} tier
                         </p>
                       </div>
                     </div>
@@ -675,7 +675,7 @@ export function BookingCheckoutClient() {
 
                   <label className="space-y-1.5 sm:col-span-2">
                     <span className="text-xs font-medium text-ink">
-                      Sandbox Contact Email (Display Only)
+                      Contact Email (Preview Only)
                     </span>
                     <Input
                       type="email"
@@ -770,7 +770,7 @@ export function BookingCheckoutClient() {
                 ) : null}
 
                 {submitError ? (
-                  <div className="rounded-md border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger">
+                  <div className="rounded-md border border-danger/40 bg-danger-bg px-3 py-2 text-xs text-danger">
                     {submitError}
                   </div>
                 ) : null}
@@ -803,9 +803,9 @@ export function BookingCheckoutClient() {
         <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-20">
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Price Breakdown (Sandbox)</CardTitle>
+              <CardTitle className="text-base">Price Breakdown</CardTitle>
               <CardDescription>
-                All figures converted from backend integer paise (`*_paise`).
+                All figures are calculated in integer paise and shown in ₹.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm tabular-nums">

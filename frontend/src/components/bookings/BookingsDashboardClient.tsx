@@ -28,6 +28,7 @@ import {
 } from "@/components/ui";
 import { formatInrFromPaise } from "@/lib/auth/types";
 import {
+  formatBookingItemTitle,
   listBookingsBff,
   type BookingDto,
   type BookingStatus,
@@ -243,7 +244,7 @@ export function BookingsDashboardClient() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
           <Badge variant="warning" icon={<Info className="h-3.5 w-3.5" />}>
-            Simulated Sandbox Bookings · ₹0 Real Charges
+            Instant Trip Reservations · ₹0 Real Charges
           </Badge>
           <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             My Bookings
@@ -317,8 +318,8 @@ export function BookingsDashboardClient() {
         />
       ) : bookings.length === 0 ? (
         <EmptyState
-          title="No simulated bookings yet"
-          description="Select a stay or intercity corridor in Discovery, or build a trip plan first to place a 15-minute sandbox hold."
+          title="No reservations yet"
+          description="Select a stay or intercity corridor in Discovery, or build a trip plan first to reserve a 15-minute hold."
           action={
             <div className="flex flex-wrap justify-center gap-2">
               <Link
@@ -390,10 +391,12 @@ export function BookingsDashboardClient() {
                           </span>
                         ) : null}
                       </div>
-                      <CardTitle className="text-base">
-                        {hotelItem?.titleSnapshot ||
-                          transportItem?.titleSnapshot ||
-                          "Sandbox Travel Booking"}
+                      <CardTitle className="text-base break-words">
+                        {hotelItem
+                          ? formatBookingItemTitle(hotelItem.titleSnapshot)
+                          : transportItem
+                            ? formatBookingItemTitle(transportItem.titleSnapshot)
+                            : "Travel Reservation"}
                       </CardTitle>
                       <CardDescription className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
                         <span className="inline-flex items-center gap-1">
@@ -419,7 +422,7 @@ export function BookingsDashboardClient() {
                         {formatInrFromPaise(booking.totalPaise)}
                       </span>
                       {remainingSeconds !== null && remainingSeconds > 0 ? (
-                        <span className="inline-flex items-center gap-1 rounded bg-brand-soft/40 px-2 py-0.5 text-[11px] font-semibold text-brand">
+                        <span className="inline-flex items-center gap-1 rounded bg-sage px-2 py-0.5 text-[11px] font-semibold text-sage-fg">
                           <Clock className="h-3 w-3" aria-hidden="true" />
                           <span>Expires in {formatCountdown(remainingSeconds)}</span>
                         </span>
@@ -431,13 +434,15 @@ export function BookingsDashboardClient() {
                 <CardContent className="space-y-4 pt-0">
                   <div className="grid gap-2 sm:grid-cols-2">
                     {hotelItem ? (
-                      <div className="flex items-start justify-between gap-2 rounded-lg border border-border-subtle bg-muted-surface px-3 py-2 text-xs">
-                        <span className="flex items-start gap-2 text-ink-muted">
+                      <div className="flex min-w-0 items-start justify-between gap-2 rounded-lg border border-border-subtle bg-muted-surface px-3 py-2 text-xs">
+                        <span className="flex min-w-0 items-start gap-2 text-ink-muted">
                           <Building2
                             className="h-3.5 w-3.5 text-brand shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
-                          <span className="text-ink">{hotelItem.titleSnapshot}</span>
+                          <span className="text-ink break-words">
+                            {formatBookingItemTitle(hotelItem.titleSnapshot)}
+                          </span>
                         </span>
                         <span className="font-semibold text-ink tabular-nums shrink-0">
                           {formatInrFromPaise(hotelItem.lineTotalPaise)}
@@ -446,13 +451,15 @@ export function BookingsDashboardClient() {
                     ) : null}
 
                     {transportItem ? (
-                      <div className="flex items-start justify-between gap-2 rounded-lg border border-border-subtle bg-muted-surface px-3 py-2 text-xs">
-                        <span className="flex items-start gap-2 text-ink-muted">
+                      <div className="flex min-w-0 items-start justify-between gap-2 rounded-lg border border-border-subtle bg-muted-surface px-3 py-2 text-xs">
+                        <span className="flex min-w-0 items-start gap-2 text-ink-muted">
                           <TrainFront
                             className="h-3.5 w-3.5 text-brand shrink-0 mt-0.5"
                             aria-hidden="true"
                           />
-                          <span className="text-ink">{transportItem.titleSnapshot}</span>
+                          <span className="text-ink break-words">
+                            {formatBookingItemTitle(transportItem.titleSnapshot)}
+                          </span>
                         </span>
                         <span className="font-semibold text-ink tabular-nums shrink-0">
                           {formatInrFromPaise(transportItem.lineTotalPaise)}

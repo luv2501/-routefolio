@@ -888,6 +888,7 @@ export function SavedTripDetailClient({ tripId }: SavedTripDetailClientProps) {
           <div className={cn(mobileTab !== "copilot" && "hidden lg:block")}>
             <CopilotPanel
               destinationName={trip.destination.name}
+              days={days}
               hasGeneratedPlan={days.length > 0}
               busy={copilotBusy}
               error={copilotError}

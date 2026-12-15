@@ -120,7 +120,7 @@ export function SiteNavbar() {
               </span>
             ) : !user ? (
               <span className="hidden lg:inline-flex">
-                <Badge variant="sage">Sandbox Demo</Badge>
+                <Badge variant="sage">Preview Mode</Badge>
               </span>
             ) : null
           ) : null}
@@ -320,7 +320,7 @@ export function SiteNavbar() {
           </nav>
 
           <div className="flex items-center justify-between gap-2 border-t border-border-subtle pt-3 text-xs text-ink-muted">
-            <span>Sandbox preview · Sample stay &amp; travel estimates</span>
+            <span>Preview mode · No real charges</span>
             {!isLoading && user?.isDemo ? <Badge variant="sage">Demo Only</Badge> : null}
           </div>
         </div>

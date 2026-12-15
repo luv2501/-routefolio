@@ -134,6 +134,13 @@ export interface CreateBookingResult {
   expiresInSeconds: number | null;
 }
 
+export function formatBookingItemTitle(titleSnapshot: string): string {
+  return titleSnapshot
+    .replace(/\s+\b(?:trn|htl)-[a-z0-9-]+\b/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 export function createBookingAttemptKey(): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     return `rf_hold_${crypto.randomUUID()}`;

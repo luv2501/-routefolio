@@ -1857,6 +1857,7 @@ export function PlannerWorkspaceClient() {
                 <div className={cn(mobileTab !== "copilot" && "hidden lg:block")}>
                   <CopilotPanel
                     destinationName={generatedPlan.destination.name}
+                    days={activeDays}
                     hasGeneratedPlan={activeDays.length > 0}
                     busy={copilotBusy}
                     error={copilotError}

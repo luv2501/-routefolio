@@ -79,7 +79,7 @@ export function AdminAuditLogsClient() {
                   setPage(1);
                 }}
                 placeholder="Filter exact action (e.g. BOOKING_HELD)"
-                className="h-9 w-64 text-xs"
+                className="h-9 w-full sm:w-64 text-xs"
               />
               <select
                 aria-label="Filter by resource type"

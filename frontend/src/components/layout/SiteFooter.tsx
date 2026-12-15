@@ -21,8 +21,7 @@ export function SiteFooter() {
               Carving routes, creating memories.
             </p>
             <p className="max-w-xs text-[11px] leading-relaxed text-ink-muted">
-              Sandbox preview environment. Stay and travel estimates are a guide only;
-              test bookings carry no real charges.
+              Preview mode · No real charges. Stay and travel estimates are a guide only.
             </p>
           </div>
 
@@ -132,23 +131,25 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-2.5 border-t border-border-subtle pt-6 text-[11px] text-ink-muted lg:flex-row lg:items-center">
-          <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+        <div className="flex flex-col justify-between gap-2.5 border-t border-border-subtle pt-6 text-[11px] text-ink-muted sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="font-medium text-ink-muted">© 2026 Routefolio.</span>
-            <span aria-hidden="true" className="hidden sm:inline text-border-strong">
+            <span aria-hidden="true" className="text-border-strong">
               ·
             </span>
-            <span>
-              Interactive maps via MapLibre &amp; OpenFreeMap (OpenStreetMap). External
-              directions link to Google Maps.
-            </span>
+            <span>Preview mode · No real charges.</span>
           </div>
-          <Link
-            href="/legal/photo-credits"
-            className="rf-focus shrink-0 rounded underline underline-offset-2 hover:text-ink transition-colors"
-          >
-            Credits &amp; Licenses
-          </Link>
+          <p className="font-medium text-ink-muted shrink-0">
+            Made with ❤️ by{" "}
+            <a
+              href="https://github.com/luv2501"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rf-focus rounded font-semibold text-ink underline underline-offset-2 hover:text-brand transition-colors"
+            >
+              Luv
+            </a>
+          </p>
         </div>
       </div>
     </footer>

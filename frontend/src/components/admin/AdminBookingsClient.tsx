@@ -148,7 +148,7 @@ export function AdminBookingsClient() {
         </Card>
 
         {actionMsg ? (
-          <div className="rounded-lg border border-brand/40 bg-brand-soft/30 px-4 py-2.5 text-xs font-medium text-ink">
+          <div className="rounded-lg border border-brand/40 bg-sage px-4 py-2.5 text-xs font-medium text-sage-fg">
             {actionMsg}
           </div>
         ) : null}

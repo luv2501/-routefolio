@@ -168,7 +168,7 @@ export function AdminInventoryClient() {
   return (
     <AdminPortalShell
       title="Sandbox Inventory Controls"
-      description="Toggle active availability and adjust integer-paise rates (*_paise) for sandbox hotels and intercity transport routes. Every edit writes an audit_logs entry."
+      description="Toggle active availability and adjust integer-paise rates for sandbox hotels and intercity transport routes. Every edit logs an audit entry."
     >
       <div className="space-y-5">
         <Card>
@@ -209,7 +209,7 @@ export function AdminInventoryClient() {
         </Card>
 
         {feedback ? (
-          <div className="rounded-lg border border-brand/40 bg-brand-soft/30 px-4 py-2.5 text-xs font-medium text-ink">
+          <div className="rounded-lg border border-brand/40 bg-sage px-4 py-2.5 text-xs font-medium text-sage-fg">
             {feedback}
           </div>
         ) : null}
@@ -261,7 +261,7 @@ export function AdminInventoryClient() {
                                 [h.id]: e.target.value,
                               }))
                             }
-                            className="h-9 w-36 text-xs tabular-nums"
+                            className="h-9 w-full sm:w-36 text-xs tabular-nums"
                           />
                           <Button
                             type="button"
@@ -343,7 +343,7 @@ export function AdminInventoryClient() {
                                 [t.id]: e.target.value,
                               }))
                             }
-                            className="h-9 w-36 text-xs tabular-nums"
+                            className="h-9 w-full sm:w-36 text-xs tabular-nums"
                           />
                           <Button
                             type="button"

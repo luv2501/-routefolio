@@ -42,6 +42,7 @@ import {
 import { formatInrFromPaise } from "@/lib/auth/types";
 import {
   cancelBookingBff,
+  formatBookingItemTitle,
   getBookingByIdBff,
   type BookingDto,
   type BookingStatus,
@@ -307,16 +308,16 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
         </Link>
       </div>
 
-      {/* Simulated Receipt Disclosure */}
-      <div className="rounded-xl border border-warning/40 bg-warning/10 p-4 flex items-start gap-3">
+      {/* Preview Receipt Disclosure */}
+      <div className="rounded-xl border border-warning/40 bg-warning-bg p-4 flex items-start gap-3">
         <Info className="h-5 w-5 text-warning shrink-0 mt-0.5" aria-hidden="true" />
         <div className="space-y-1">
           <p className="text-sm font-bold text-ink">
-            Simulated Sandbox Booking Receipt — Zero Real Reservations or Charges
+            Reservation Receipt &amp; Summary — No Real Charges
           </p>
           <p className="text-xs text-ink-muted">
-            This receipt records your Routefolio sandbox workflow state and integer-paise
-            calculations. No real tickets, hotel confirmations, or bank transactions exist.
+            This preview receipt records your reservation details and calculated INR totals.
+            No real tickets, hotel confirmations, or bank charges exist.
           </p>
         </div>
       </div>
@@ -382,7 +383,7 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
 
       {/* Live Hold Countdown or Refund Status Callouts */}
       {canPay && remainingSeconds !== null ? (
-        <Card className="border-brand/40 bg-brand-soft/25">
+        <Card className="border-brand/40 bg-sage/50">
           <CardContent className="flex items-center justify-between gap-3 p-4">
             <div className="flex items-center gap-2.5 text-sm text-ink">
               <Clock className="h-4 w-4 text-brand shrink-0" aria-hidden="true" />
@@ -408,7 +409,7 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
               </p>
               <p className="text-xs text-ink-muted">
                 {refundBanner?.note ??
-                  "Simulated refund event logged cleanly for your cancelled sandbox payment."}
+                  "Simulated refund logged cleanly for your cancelled preview payment."}
                 {refundOrderRef ? ` (Payment Order ${refundOrderRef})` : ""}
               </p>
             </div>
@@ -434,7 +435,7 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
                             0,
                             10
                           )} to ${linkedTrip.endDate.slice(0, 10)} (${linkedTrip.travelersCount} travelers)`
-                        : "Open the associated itinerary & interactive map"}
+                        : "Open the associated trip plan & interactive map"}
                     </div>
                   </div>
                 </div>
@@ -450,7 +451,7 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-base">Itemized Reservations (Sandbox)</CardTitle>
+              <CardTitle className="text-base">Itemized Stay &amp; Transit</CardTitle>
               <CardDescription>
                 Exact quantities and per-unit rates snapped on hold creation.
               </CardDescription>
@@ -463,11 +464,11 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
                     key={item.id}
                     className="flex items-start justify-between gap-3 rounded-lg border border-border-subtle bg-muted-surface p-3.5"
                   >
-                    <div className="flex items-start gap-2.5">
+                    <div className="flex min-w-0 items-start gap-2.5">
                       <Icon className="h-4 w-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />
-                      <div className="space-y-0.5">
-                        <p className="text-xs font-semibold text-ink">
-                          {item.titleSnapshot}
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="text-xs font-semibold text-ink break-words">
+                          {formatBookingItemTitle(item.titleSnapshot)}
                         </p>
                         <p className="text-[11px] text-ink-muted tabular-nums">
                           {item.quantity} × {formatInrFromPaise(item.unitPricePaise)}
@@ -549,7 +550,7 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
             <CardHeader>
               <CardTitle className="text-base">Price Breakdown</CardTitle>
               <CardDescription>
-                Server-recalculated INR amounts from integer paise (`*_paise`).
+                Server-calculated INR amounts from integer paise.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm tabular-nums">
@@ -578,7 +579,7 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
               <div className="rounded-md border border-border-subtle bg-surface p-3 text-[11px] text-ink-muted flex items-start gap-2">
                 <ShieldCheck className="h-4 w-4 text-brand shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  Ownership-verified sandbox booking record ({booking.bookingRef}).
+                  Preview reservation record ({booking.bookingRef}) · No real charges.
                 </span>
               </div>
             </CardContent>
@@ -614,7 +615,7 @@ export function BookingDetailClient({ bookingId }: { bookingId: string }) {
             </label>
 
             {cancelError ? (
-              <div className="rounded-md border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger">
+              <div className="rounded-md border border-danger/40 bg-danger-bg px-3 py-2 text-xs text-danger">
                 {cancelError}
               </div>
             ) : null}

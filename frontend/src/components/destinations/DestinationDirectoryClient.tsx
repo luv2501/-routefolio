@@ -315,7 +315,7 @@ export function DestinationDirectoryClient() {
             icon={<Info className="h-3.5 w-3.5" />}
             className="self-start py-1 whitespace-normal text-left max-w-full"
           >
-            Sample sandbox estimates · Not live pricing
+            Sample travel estimates · No real charges
           </Badge>
         </div>
       </header>

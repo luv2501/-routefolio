@@ -34,6 +34,7 @@ import {
 import { formatInrFromPaise } from "@/lib/auth/types";
 import {
   createPaymentOrderBff,
+  formatBookingItemTitle,
   getBookingByIdBff,
   simulatePaymentBff,
   type BookingDto,
@@ -52,7 +53,7 @@ const PAYMENT_METHODS: Array<{
   {
     id: "SIM_UPI",
     label: "Simulated UPI",
-    caption: "Instant sandbox collect approval (no VPA required)",
+    caption: "Instant collect approval (no VPA required)",
     icon: Smartphone,
   },
   {
@@ -70,7 +71,7 @@ const PAYMENT_METHODS: Array<{
   {
     id: "SIM_WALLET",
     label: "Simulated Wallet",
-    caption: "Test wallet debit inside sandbox",
+    caption: "Test wallet debit in preview mode",
     icon: Wallet,
   },
 ];
@@ -383,7 +384,7 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-6">
       {/* Unambiguous Zero-Real-Money Disclosure */}
-      <div className="rounded-xl border border-warning/40 bg-warning/10 p-4 flex items-start gap-3">
+      <div className="rounded-xl border border-warning/40 bg-warning-bg p-4 flex items-start gap-3">
         <Info className="h-5 w-5 text-warning shrink-0 mt-0.5" aria-hidden="true" />
         <div className="space-y-1">
           <p className="text-sm font-bold text-ink">
@@ -448,9 +449,9 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
       {statusFeedback ? (
         <Card
           className={cn(
-            statusFeedback.tone === "success" && "border-brand/50 bg-brand-soft/30",
-            statusFeedback.tone === "danger" && "border-danger/50 bg-danger/10",
-            statusFeedback.tone === "warning" && "border-warning/50 bg-warning/10"
+            statusFeedback.tone === "success" && "border-success/40 bg-success-bg",
+            statusFeedback.tone === "danger" && "border-danger/40 bg-danger-bg",
+            statusFeedback.tone === "warning" && "border-warning/40 bg-warning-bg"
           )}
         >
           <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -541,7 +542,7 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
                     className={cn(
                       "rf-focus flex items-start gap-3 rounded-lg border p-3.5 text-left transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-60",
                       active
-                        ? "border-brand bg-brand-soft/40"
+                        ? "border-brand bg-sage text-sage-fg"
                         : "border-border-subtle bg-surface hover:border-border-strong"
                     )}
                   >
@@ -570,13 +571,13 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
             <CardHeader>
               <CardTitle className="text-base">Deterministic Outcome Controls</CardTitle>
               <CardDescription>
-                Simulate how the booking &amp; payment order state machines behave under each
-                outcome inside PostgreSQL.
+                Test how your booking and payment statuses update under each simulated
+                outcome.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {actionError ? (
-                <div className="rounded-md border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger">
+                <div className="rounded-md border border-danger/40 bg-danger-bg px-3 py-2 text-xs text-danger">
                   {actionError}
                 </div>
               ) : null}
@@ -678,7 +679,7 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
             <CardHeader>
               <CardTitle className="text-base">Amount Summary</CardTitle>
               <CardDescription>
-                Authoritative total computed in backend integer paise (`*_paise`).
+                Server-calculated total in integer paise, displayed in ₹.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm tabular-nums">
@@ -688,9 +689,11 @@ export function SimulatedPaymentClient({ bookingId }: { bookingId: string }) {
                     key={item.id}
                     className="flex items-start justify-between gap-2 text-xs"
                   >
-                    <span className="flex items-center gap-1.5 text-ink-muted">
-                      <Building2 className="h-3.5 w-3.5 text-brand shrink-0" aria-hidden="true" />
-                      <span>{item.titleSnapshot}</span>
+                    <span className="flex min-w-0 items-start gap-1.5 text-ink-muted">
+                      <Building2 className="h-3.5 w-3.5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                      <span className="break-words">
+                        {formatBookingItemTitle(item.titleSnapshot)}
+                      </span>
                     </span>
                     <span className="font-medium text-ink shrink-0">
                       {formatInrFromPaise(item.lineTotalPaise)}

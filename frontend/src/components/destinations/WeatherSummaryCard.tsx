@@ -196,23 +196,6 @@ export function WeatherSummaryCard({
             ))}
           </div>
         ) : null}
-
-        {weather.requestedRange.note ? (
-          <p className="text-[11px] leading-relaxed text-ink-muted">
-            {weather.requestedRange.note}
-          </p>
-        ) : null}
-
-        <div className="text-[10px] text-ink-subtle">
-          <a
-            href={weather.attributionUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:underline"
-          >
-            {weather.attribution}
-          </a>
-        </div>
       </CardContent>
     </Card>
   );

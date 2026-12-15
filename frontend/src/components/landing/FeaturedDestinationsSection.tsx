@@ -50,8 +50,7 @@ export function FeaturedDestinationsSection() {
             Somewhere worth going.
           </h2>
           <p className="text-sm text-ink-muted">
-            Handpicked Indian destinations with sample 3-night stay and travel estimates
-            (2 adults, sandbox guide).
+            Handpicked Indian destinations with sample 3-night stay and travel estimates for 2 travelers.
           </p>
         </div>
 

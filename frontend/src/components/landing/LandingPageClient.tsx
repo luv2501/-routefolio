@@ -101,7 +101,7 @@ export function LandingPageClient() {
                     Start AI trip planner
                   </Link>
                   <span className="text-xs text-ink-muted">
-                    Sandbox booking &amp; test checkout · No real charges
+                    Preview booking &amp; instant checkout · No real charges
                   </span>
                 </div>
               </div>
@@ -148,12 +148,12 @@ export function LandingPageClient() {
                       Jaipur Rail + Courtyard Stay
                     </div>
                     <div className="text-[11px] text-ink-muted">
-                      Sample sandbox estimate · 3 nights · 2 adults
+                      Sample stay &amp; rail estimate · 3 nights · 2 travelers
                     </div>
                   </div>
                   <div className="shrink-0 text-right space-y-0.5">
                     <div className="font-bold text-ink tabular-nums">₹12,400</div>
-                    <Badge variant="info">SANDBOX</Badge>
+                    <Badge variant="info">PREVIEW</Badge>
                   </div>
                 </Card>
 

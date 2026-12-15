@@ -1370,7 +1370,7 @@ export function DiscoverWorkspaceClient() {
             <div className="flex flex-wrap items-center gap-2.5 text-xs text-ink-muted sm:text-sm">
               <span className="font-semibold text-ink tabular-nums">
                 {loading
-                  ? "Searching sandbox options..."
+                  ? "Searching stays and routes..."
                   : `${totalCount} ${
                       activeTab === "STAYS"
                         ? totalCount === 1
@@ -1479,7 +1479,7 @@ export function DiscoverWorkspaceClient() {
           {/* Results Area */}
           {error ? (
             <ErrorState
-              title="Could not load sandbox discovery results"
+              title="Could not load discovery results"
               message={error}
               onRetry={() => setRetryNonce((n) => n + 1)}
             />
@@ -1493,7 +1493,7 @@ export function DiscoverWorkspaceClient() {
             hotelItems.length === 0 ? (
               <EmptyState
                 icon={<BedDouble className="h-5 w-5" />}
-                title="No sandbox stays match your filters"
+                title="No stays match your filters"
                 description="Try increasing your maximum price per night, removing an amenity filter, or exploring all 100 Indian destinations."
                 action={
                   <Button type="button" variant="outline" onClick={resetAllFilters}>
@@ -1647,7 +1647,7 @@ export function DiscoverWorkspaceClient() {
           ) : transportItems.length === 0 ? (
             <EmptyState
               icon={modeIcon(activeTab, "h-5 w-5")}
-              title={`No sandbox ${formatTransportModeLabel(activeTab).toLowerCase()} routes match your filters`}
+              title={`No ${formatTransportModeLabel(activeTab).toLowerCase()} routes match your filters`}
               description="Direct routes may vary by origin hub or fare ceiling. Try selecting Any departure city or another travel mode."
               action={
                 <Button type="button" variant="outline" onClick={resetAllFilters}>
@@ -1954,7 +1954,7 @@ export function DiscoverWorkspaceClient() {
             <div className="flex flex-wrap items-center justify-between gap-2.5 md:justify-end">
               <div className="text-left md:text-right">
                 <div className="text-[10px] uppercase tracking-wide text-ink-muted">
-                  Sandbox Estimate
+                  Estimated Total
                 </div>
                 <div className="font-display text-lg font-bold text-ink tabular-nums sm:text-xl">
                   {quoteBusy
@@ -2043,7 +2043,7 @@ export function DiscoverWorkspaceClient() {
             <>
               <DialogHeader>
                 <div className="flex flex-wrap items-center gap-1.5 pb-1">
-                  <Badge variant="neutral">Sandbox Property</Badge>
+                  <Badge variant="neutral">Preview Stay</Badge>
                   <Badge variant="sage">{formatStayTierLabel(hotelDetail.tier)}</Badge>
                 </div>
                 <DialogTitle>{hotelDetail.name}</DialogTitle>
@@ -2140,7 +2140,7 @@ export function DiscoverWorkspaceClient() {
             <>
               <DialogHeader>
                 <div className="flex flex-wrap items-center gap-1.5 pb-1">
-                  <Badge variant="neutral">Sandbox Corridor</Badge>
+                  <Badge variant="neutral">Preview Corridor</Badge>
                   <Badge
                     variant="sage"
                     icon={modeIcon(transportDetail.mode, "h-3 w-3")}
@@ -2287,11 +2287,11 @@ export function DiscoverWorkspaceClient() {
             <DialogTitle>
               Compare{" "}
               {compareModalType === "HOTEL"
-                ? `Sandbox Stays (${compareHotels.length})`
-                : `Sandbox Routes (${compareTransports.length})`}
+                ? `Stays (${compareHotels.length})`
+                : `Routes (${compareTransports.length})`}
             </DialogTitle>
             <DialogDescription>
-              Side-by-side comparison using live sandbox estimates for {computedNights}{" "}
+              Side-by-side comparison using sample estimates for {computedNights}{" "}
               nights and {travelers} traveler{travelers === 1 ? "" : "s"}.
             </DialogDescription>
           </DialogHeader>
