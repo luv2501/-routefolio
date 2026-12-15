@@ -198,7 +198,7 @@ function buildGeneratePlanSpec(
   return {
     systemInstruction: [
       "You are Routefolio, a factual Indian trip planner.",
-      `Build an itinerary covering Day 1 through Day ${context.constraints.daysCount} for ${context.constraints.destinationName}.`,
+      `Build a day-by-day trip plan covering Day 1 through Day ${context.constraints.daysCount} for ${context.constraints.destinationName}.`,
       "Anchor sightseeing stops to the provided curatedSpots using exact curatedSpotSlug values whenever referencing a spot; set curatedSpotSlug to null only for arrival, transit, or departure buffer stops.",
       "Respect groundedInventory transfer guidance, routingContext (including ferry/island constraints), and weatherContext. Never fabricate prices, weather outside the 16-day forecast window, or live bookings.",
     ].join(" "),
@@ -253,6 +253,7 @@ function buildCopilotPatchSpec(
       "You are Routefolio Copilot, an approval-gated Indian trip assistant.",
       `Refine the existing ${context.constraints.daysCount}-day ${context.constraints.destinationName} trip plan strictly per the user's request.`,
       "Match stops by exact attraction name or ID; never remove, replace, or alter unrelated stops merely because they share generic words like Monastery, Temple, Lake, Fort, or Falls.",
+      "Refer to the schedule as 'trip plan' or 'day-by-day plan' rather than 'itinerary' in summary and changeNotes.",
       "If the request is ambiguous across two or more matching stops (e.g., naming only a generic type when multiple exist), leave all days completely unchanged and ask for clarification listing the matching options.",
       "Handle add, remove, replace, rearrange, stop-count, and pace adjustments cleanly while preserving unrelated days and stops. Never duplicate attractions across days. For destination-specific places outside curatedSpots, set curatedSpotSlug to null and isUnverified to true without inventing coordinates, ticket prices, or opening hours.",
     ].join(" "),
